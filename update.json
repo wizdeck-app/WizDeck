@@ -1,1 +1,5 @@
-{"version": "0.4.6", "url": "https://github.com/wizdeck-app/WizDeck/releases/download/v0.4.6/WizDeck-v0.4.6.zip", "notes": "La Y ya no abre el HUD fuera de WizDeck: solo dentro de la app. Salir cierra del todo y el atajo global para M1/M2 viene desactivado."}
+{
+  "version": "0.4.7",
+  "url": "https://github.com/wizdeck-app/WizDeck/releases/download/v0.4.7/WizDeck-v0.4.7.zip",
+  "notes": "Las actualizaciones ya se aplican de verdad: nuevo flujo estilo consola con pantalla de nueva versión, descarga con porcentaje sin bloquearte, menú de reiniciar ahora o más tarde y aviso al terminar. Si algo falla, WizDeck te lo dice en pantalla en vez de quedarse en la versión anterior en silencio."
+}
