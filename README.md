@@ -40,7 +40,7 @@ También funciona con pantalla táctil, ratón y teclado. Incluye un modo seguro
 3. Si Windows muestra el aviso de SmartScreen («Windows protegió tu PC»), pulsa «Más información» y después «Ejecutar de todas formas». Aparece porque la app todavía no está firmada con un certificado comercial.
 4. Para actualizar, usa el botón de Ajustes → Actualizaciones y soporte. No borres `%AppData%\WizDeck`: ahí viven los ajustes, perfiles por juego, favoritos y portadas.
 
-Para probar las novedades antes que nadie, elige el canal **Beta** en Ajustes → Actualizaciones y soporte. El canal **Estable** va más despacio a propósito.
+WizDeck se actualiza desde su único canal **Beta** en Ajustes → Actualizaciones y soporte.
 
 ## En desarrollo
 
