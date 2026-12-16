@@ -4,7 +4,7 @@ Interfaz tipo consola para portátiles Windows, desarrollada y probada en una RO
 
 Estoy construyendo WizDeck para encender la consola y jugar sin pasar por el escritorio ni abrir cinco lanzadores distintos. Reúne los juegos instalados de Steam, Epic, Xbox/Game Pass, Ubisoft Connect y EA app en una sola biblioteca navegable con el mando, con un panel rápido para energía, pantalla, red, música y ajustes del sistema.
 
-> **Estado:** beta pública en desarrollo activo. La uso a diario en mi consola y publico versiones pequeñas y frecuentes. El canal Beta recibe las novedades primero; el canal Estable solo recibe versiones ya probadas.
+> **Estado:** beta pública en desarrollo activo. La uso a diario en mi consola y publico versiones pequeñas y frecuentes. WizDeck tiene un único canal Beta, donde publico las versiones de prueba.
 
 ## Qué hace hoy
 
@@ -17,7 +17,7 @@ Estoy construyendo WizDeck para encender la consola y jugar sin pasar por el esc
 - **Pantalla y red sin salir de la app** — resolución 1080p/900p/720p, 60/120 Hz, brillo, volumen y salidas de audio, wifi con contraseña mediante teclado propio y Bluetooth.
 - **Música** — canciones locales, sesiones multimedia de Windows y listas de Spotify/YouTube Music mediante sus API oficiales. Sin bloqueadores para saltarse anuncios de esos servicios: sin anuncios solo con Premium o con música propia.
 - **Navegador integrado** — WebView2 con pestañas, favoritos, teclado propio y bloqueador de anuncios/rastreadores para la web en general.
-- **Actualizaciones desde la app** — canales Beta y Estable separados, descarga con progreso y aplicación solo tras confirmación. Cambiar de canal nunca baja de versión.
+- **Actualizaciones desde la app** — canal Beta único, descarga con progreso y aplicación solo tras confirmación.
 - **Arranque protegido** — modo seguro automático si un arranque anterior no llegó a abrir la ventana, instancia única y registro de diagnóstico local.
 
 ## Controles
