@@ -749,7 +749,7 @@
           <li><span class="num">2</span><div><b>Te escribimos</b><span>Te llega un correo y listo. Sin estar pendiente de nada más.</span></div></li>
           <li><span class="num">3</span><div><b>Y según lo que elijas</b><span>Si quieres probar la Beta, cuando te toque te mandamos tu código personal y te quedas dentro para las siguientes versiones. Si solo quieres novedades, te avisamos del lanzamiento y de lo importante, sin acceso a la Beta.</span></div></li>
         </ol>
-        <p class="req">Necesitas una ROG Ally con Windows 11.</p>
+        <p class="req">WizDeck nace para ROG Ally con Windows 11. Si usas otra handheld con Windows 11, déjanos cuál y lo tendremos en cuenta.</p>
       </div>
 
       <form class="wait-form" id="waitlist-form" novalidate>
@@ -765,14 +765,32 @@
           <label for="waitlist-console">Tu consola</label>
           <select id="waitlist-console" name="model" required aria-required="true" aria-describedby="waitlist-console-error">
             <option value="">Selecciona tu consola</option>
-            <option value="rc73xa">ROG Xbox Ally X</option>
-            <option value="rc73ya">ROG Xbox Ally</option>
-            <option value="rc72la">ROG Ally X (2024)</option>
-            <option value="rc71l">ROG Ally / Ally X (2023-2024)</option>
-            <option value="otra">Otra handheld ASUS</option>
+            <optgroup label="ROG Ally">
+              <option value="rc73xa">ROG Xbox Ally X</option>
+              <option value="rc73ya">ROG Xbox Ally</option>
+              <option value="rc72la">ROG Ally X (2024)</option>
+              <option value="rc71l">ROG Ally / Ally X (2023-2024)</option>
+              <option value="otra">Otra Ally</option>
+            </optgroup>
+            <optgroup label="Otra handheld con Windows 11">
+              <option value="handheld-legion-go">Lenovo Legion Go</option>
+              <option value="handheld-msi-claw">MSI Claw</option>
+              <option value="handheld-ayaneo">AYANEO</option>
+              <option value="handheld-gpd-win">GPD Win</option>
+              <option value="handheld-onexplayer">OneXPlayer</option>
+              <option value="handheld-aokzoe">AOKZOE</option>
+              <option value="handheld-otra">Otra handheld con Windows 11</option>
+            </optgroup>
             <option value="no-tengo">Aún no tengo ninguna</option>
           </select>
           <p class="field-error" id="waitlist-console-error" hidden>Elige tu consola, que necesitamos saber el modelo.</p>
+          <p class="privacy" id="waitlist-handheld-note" hidden>Apuntarte con otra consola no te promete acceso a la Beta en ella: la Beta de momento es para ROG Ally. Quedas apuntado para avisos y para que sepamos dónde hay ganas de WizDeck.</p>
+        </div>
+
+        <div class="form-field" id="waitlist-device-field" hidden>
+          <label for="waitlist-device">Modelo exacto <span id="waitlist-device-optional">(opcional)</span></label>
+          <input id="waitlist-device" name="device_detail" type="text" maxlength="60" autocomplete="off" placeholder="Por ejemplo: Legion Go 2" aria-describedby="waitlist-device-error" />
+          <p class="field-error" id="waitlist-device-error" hidden>Escribe la marca y el modelo exactos, en corto.</p>
         </div>
 
         <fieldset class="form-field">
@@ -825,7 +843,7 @@
         </details>
         <details>
           <summary>¿En qué modelos funciona?</summary>
-          <p>En las ROG Ally con Windows 11. WizDeck reconoce tu modelo y se ajusta a lo que puede hacer. Si algo no está probado en el tuyo, te lo dice en vez de fingir.</p>
+          <p>En las ROG Ally con Windows 11. WizDeck reconoce tu modelo y se ajusta a lo que puede hacer. Si tienes otra handheld con Windows 11, puedes dejar tu interés en la lista de espera y lo tendremos en cuenta, sin prometer soporte ni fechas.</p>
         </details>
         <details>
           <summary>¿Sustituye a Armoury Crate?</summary>
@@ -901,6 +919,20 @@
     var emailError=document.getElementById("waitlist-email-error");
     var consoleSelect=document.getElementById("waitlist-console");
     var consoleError=document.getElementById("waitlist-console-error");
+    var deviceField=document.getElementById("waitlist-device-field");
+    var deviceInput=document.getElementById("waitlist-device");
+    var deviceError=document.getElementById("waitlist-device-error");
+    var deviceOptional=document.getElementById("waitlist-device-optional");
+    var handheldNote=document.getElementById("waitlist-handheld-note");
+    function syncDevice(){
+      var v=consoleSelect.value;
+      var handheld=v.indexOf("handheld-")===0;
+      deviceField.hidden=!handheld;
+      handheldNote.hidden=!handheld;
+      deviceOptional.hidden=(v==="handheld-otra");
+      deviceInput.required=(v==="handheld-otra");
+      if(!handheld){deviceInput.value="";markInvalid(deviceInput,deviceError,false);}
+    }
     var consent=document.getElementById("waitlist-consent");
     var consentError=document.getElementById("waitlist-consent-error");
     var waitAlert=document.getElementById("waitlist-alert");
@@ -911,21 +943,25 @@
       else{input.removeAttribute("aria-invalid")}
     }
     emailInput.addEventListener("input",function(){markInvalid(emailInput,emailError,false)});
-    consoleSelect.addEventListener("change",function(){markInvalid(consoleSelect,consoleError,false)});
+    consoleSelect.addEventListener("change",function(){markInvalid(consoleSelect,consoleError,false);syncDevice();});
+    deviceInput.addEventListener("input",function(){markInvalid(deviceInput,deviceError,false)});
+    syncDevice();
     consent.addEventListener("change",function(){markInvalid(consent,consentError,false)});
     waitForm.addEventListener("submit",function(event){
       event.preventDefault();
       var emailInvalid=!emailInput.value.trim()||!emailInput.checkValidity();
       var consoleInvalid=!consoleSelect.value;
+      var deviceInvalid=consoleSelect.value==="handheld-otra"&&deviceInput.value.trim().length<2;
       var consentInvalid=!consent.checked;
       markInvalid(emailInput,emailError,emailInvalid);
       markInvalid(consoleSelect,consoleError,consoleInvalid);
+      markInvalid(deviceInput,deviceError,deviceInvalid);
       markInvalid(consent,consentError,consentInvalid);
-      if(emailInvalid||consoleInvalid||consentInvalid){
+      if(emailInvalid||consoleInvalid||deviceInvalid||consentInvalid){
         waitAlert.textContent="Falta algo: tu correo, tu consola o marcar la casilla.";
         waitAlert.hidden=false;
         waitStatus.hidden=true;
-        (emailInvalid?emailInput:(consoleInvalid?consoleSelect:consent)).focus();
+        (emailInvalid?emailInput:(consoleInvalid?consoleSelect:(deviceInvalid?deviceInput:consent))).focus();
         return;
       }
       waitAlert.hidden=true;
@@ -939,6 +975,7 @@
         body:JSON.stringify({
           email:emailInput.value.trim(),
           model:consoleSelect.value,
+          device_detail:deviceInput.value.trim()||undefined,
           interest:(waitForm.querySelector('input[name="interest"]:checked')||{}).value||"beta",
           consent:consent.checked,
           website:(waitForm.querySelector('input[name="website"]')||{}).value||"",
@@ -949,7 +986,7 @@
         waitStatus.textContent=res.ok
           ? (res.o.message||"Mira tu correo y confirma para guardar tu sitio.")
           : (res.o.error||"Uy, algo ha fallado. Prueba otra vez.");
-        if(res.ok){waitForm.reset();if(window.turnstile)turnstile.reset();}
+        if(res.ok){waitForm.reset();syncDevice();if(window.turnstile)turnstile.reset();}
       }).catch(function(){
         waitStatus.textContent="No hemos podido conectar. Prueba en unos minutos.";
       }).finally(function(){btn.disabled=false;});
