@@ -458,6 +458,22 @@
   }
   @media (min-width:981px) and (max-width:1180px){.cards6{grid-template-columns:repeat(2,1fr)}}
   @media (prefers-reduced-motion:reduce){.gal-shot{transition:none}html{scroll-behavior:auto}}
+
+  /* corrección móvil 2026-12-20 tarde: paneles legibles, menú completo, vídeo con controles */
+  .panel-media{max-width:560px;margin-left:auto!important;margin-right:auto!important;width:100%}
+  .video-controls{display:flex;align-items:center;gap:14px;margin-top:16px;padding:12px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(13,18,48,.72)}
+  .video-controls button{font:inherit;font-weight:850;color:#fff;cursor:pointer;min-height:48px;min-width:112px;padding:10px 18px;border-radius:999px;border:0;background:linear-gradient(100deg,#1f6bff,#7c4dff)}
+  .video-controls input[type=range]{flex:1;min-width:0;accent-color:#38bdf8;height:28px;cursor:pointer}
+  .video-controls output{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:750;white-space:nowrap}
+  @media (max-width:760px){
+    nav.main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;overflow:visible;padding-bottom:4px}
+    nav.main a{justify-content:center;text-align:center;min-height:40px;padding:7px 2px;font-size:.86rem;white-space:nowrap}
+    .cover-wrap{padding-bottom:10px}
+    .hero-console img{height:calc((100vw - 32px)/1.82);aspect-ratio:1.82/1}
+    #galeria{padding-top:46px}
+    .video-controls{gap:10px;padding:10px 12px;border-radius:20px}
+    .video-controls button{min-width:96px;padding:10px 12px}
+  }
 </style>
 
 <script type="application/ld+json">
@@ -597,8 +613,8 @@
         </ul>
         <p class="note">Integración con Muse: <strong>en desarrollo</strong>. No se anuncia como disponible hasta que funcione de verdad en la consola.</p>
       </div>
-      <figure class="media reveal" style="margin-left:0;margin-right:0">
-        <img src="assets/web/wizhud-rendimiento.jpg?v=20261220" alt="Captura real de WizHUD en Rendimiento, con el perfil de energía." loading="lazy" decoding="async" />
+      <figure class="media panel-media reveal">
+        <img src="assets/web/wizhud-rendimiento.jpg?v=20261220" alt="Panel real de WizHUD en Rendimiento, ampliado desde una captura de la aplicación, con el perfil de energía." loading="lazy" decoding="async" />
       </figure>
     </div>
   </section>
@@ -606,8 +622,8 @@
   <!-- WIZMUSIC -->
   <section class="chapter" id="wizmusic">
     <div class="wrap split rev">
-      <figure class="media reveal" style="margin-left:0;margin-right:0">
-        <img src="assets/web/wizmusic-sin-radio.jpg?v=20261220-1630" alt="Captura real de WizMusic dentro de WizHUD, con el reproductor local y su cola." loading="lazy" decoding="async" />
+      <figure class="media panel-media reveal">
+        <img src="assets/web/wizmusic-panel.jpg?v=20261220-1645" alt="Panel real de WizMusic dentro de WizHUD, ampliado desde una captura de la aplicación, con el reproductor local y su cola." loading="lazy" decoding="async" />
       </figure>
       <div class="reveal">
         <p class="label">WizMusic</p>
@@ -650,7 +666,8 @@
         <p class="sub">Navegación real de la aplicación dentro de la consola: eliges un juego, le das a Jugar y en partida abres WizHUD con un botón. Estamos montando la presentación larga de 45 a 60 segundos desde este mismo material real.</p>
       </div>
       <figure class="media reveal" style="margin-left:0;margin-right:0">
-        <div class="console-video"><img src="assets/consola-wizdeck.jpg?v=20261220-0350" alt="ROG Xbox Ally X con WizDeck en pantalla" loading="lazy" decoding="async" /><video src="assets/jugar-wizdeck-navegacion.mp4?v=20261220-0400" poster="assets/jugar-navegacion-poster.jpg?v=20261220-0400" muted loop playsinline preload="none" disablepictureinpicture aria-label="Vídeo real de WizDeck: eliges un juego, le das a Jugar y en partida abres WizHUD con un botón."></video></div>
+        <div class="console-video"><img src="assets/consola-wizdeck.jpg?v=20261220-0350" alt="ROG Xbox Ally X con WizDeck en pantalla" loading="lazy" decoding="async" /><video src="assets/jugar-wizdeck-navegacion.mp4?v=20261220-0400" poster="assets/jugar-navegacion-poster.jpg?v=20261220-0400" controls autoplay muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Vídeo real de WizDeck: eliges un juego, le das a Jugar y en partida abres WizHUD con un botón."></video></div>
+        <div class="video-controls"><button type="button" id="video-toggle" aria-label="Pausar el vídeo">Pausar</button><input type="range" id="video-progress" min="0" max="100" step="0.1" value="0" aria-label="Progreso del vídeo" /><output id="video-time" aria-live="off">0:00 / 0:26</output></div>
       </figure>
       <p class="caption">Vídeo actual de navegación real (25,9 s). La presentación de 45–60 s reutilizará material real y capturas de la aplicación.</p>
     </div>
@@ -823,8 +840,8 @@
   var galViews={
     inicio:{src:"assets/web/wiz-immersion.jpg?v=20261220-1630",alt:"Captura real de la pantalla de inicio de WizDeck, diseño Wiz Immersion, con un juego destacado a pantalla completa.",cap:"Inicio: tu juego destacado bien arriba, con arte grande y tus recientes abajo."},
     biblioteca:{src:"assets/web/wiz-grid.jpg?v=20261220-1630",alt:"Captura real de la biblioteca de WizDeck en rejilla, con filtros por tienda y estado.",cap:"Biblioteca: toda tu colección junta, con filtros por tienda, favoritos e instalados."},
-    wizhud:{src:"assets/web/wizhud-inicio.jpg?v=20261220-1630",alt:"Captura real del panel WizHUD en su pantalla de inicio.",cap:"WizHUD: el panel en partida, compacto y con el juego protagonista."},
-    wizmusic:{src:"assets/web/wizmusic-sin-radio.jpg?v=20261220-1630",alt:"Captura real de WizMusic dentro de WizHUD, con el reproductor local y su cola.",cap:"WizMusic: música local y podcasts sin salir de WizDeck."},
+    wizhud:{src:"assets/web/wizhud-inicio-ampliado.jpg?v=20261220-1645",alt:"Panel real de WizHUD ampliado desde una captura de la aplicación, en su pantalla de inicio.",cap:"WizHUD: panel real ampliado para que se lea; en la consola aparece compacto sobre el juego."},
+    wizmusic:{src:"assets/web/wizmusic-ampliado.jpg?v=20261220-1645",alt:"Panel real de WizMusic ampliado desde una captura de la aplicación, con el reproductor local y su cola.",cap:"WizMusic: panel real ampliado para que se lea; música local y podcasts sin salir de WizDeck."},
     gameview:{src:"assets/web/gameview.jpg?v=20261220-1630",alt:"Captura real de GameView, la ficha completa de un juego en WizDeck.",cap:"GameView: la ficha completa de cada juego, con guías solo si las pides."},
     perfiles:{src:"assets/web/perfiles.jpg?v=20261220-1630",alt:"Captura real de la configuración de perfiles por juego en WizDeck.",cap:"Configuración y perfiles: energía, resolución y escalado guardados por juego."}
   };
@@ -927,12 +944,17 @@
   var vids=document.querySelectorAll('.console-video video');
   var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function play(v){
-    if(reduced || document.hidden){ return; }
+    if(reduced || document.hidden || manualPause){ return; }
     v.muted=true; v.defaultMuted=true; v.playsInline=true;
     var p=v.play(); if(p && p.catch){ p.catch(function(){}); }
   }
+  var manualPause=false;
   vids.forEach(function(v){
-    v.removeAttribute("controls"); v.muted=true; v.defaultMuted=true; v.playsInline=true;
+    v.setAttribute("controls",""); v.muted=true; v.defaultMuted=true; v.playsInline=true;
+    v.addEventListener("pause",function(){ if(v.dataset.userPause==="1"){manualPause=true;} syncVideo(); });
+    v.addEventListener("play",function(){ manualPause=false; v.dataset.userPause=""; syncVideo(); });
+    v.addEventListener("timeupdate",syncVideo);
+    v.addEventListener("loadedmetadata",syncVideo);
     if(reduced){ v.removeAttribute("autoplay"); v.pause(); return; }
     v.addEventListener("loadeddata",function(){ play(v); });
     v.addEventListener("canplay",function(){ play(v); });
@@ -945,6 +967,11 @@
     },{threshold:0.05});
     vids.forEach(function(v){ io.observe(v); });
   }
+  var toggle=document.getElementById("video-toggle"),prog=document.getElementById("video-progress"),out=document.getElementById("video-time");
+  function fmt(t){ if(!isFinite(t))return "0:00"; t=Math.max(0,Math.floor(t)); return Math.floor(t/60)+":"+String(t%60).padStart(2,"0"); }
+  function syncVideo(){ var v=vids[0]; if(!v||!toggle)return; var paused=v.paused; toggle.textContent=paused?"Reproducir":"Pausar"; toggle.setAttribute("aria-label",paused?"Reproducir el vídeo":"Pausar el vídeo"); if(v.duration){ prog.value=(v.currentTime/v.duration*100).toFixed(1); out.textContent=fmt(v.currentTime)+" / "+fmt(v.duration); } }
+  if(toggle&&prog){ toggle.addEventListener("click",function(){ var v=vids[0]; if(v.paused){ manualPause=false; v.dataset.userPause=""; play(v); } else { v.dataset.userPause="1"; manualPause=true; v.pause(); } syncVideo(); });
+    prog.addEventListener("input",function(){ var v=vids[0]; if(v.duration){ v.currentTime=prog.value/100*v.duration; syncVideo(); } }); }
   document.addEventListener("visibilitychange",function(){
     if(!document.hidden){ vids.forEach(play); }
   });
