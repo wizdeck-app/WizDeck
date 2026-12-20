@@ -395,12 +395,6 @@
     nav.main::-webkit-scrollbar{display:none}
     nav.main a{flex:0 0 auto;min-height:40px;padding:7px 11px;font-size:.92rem;
       border-radius:999px;background:rgba(122,162,255,.08)}
-    nav.main a:nth-child(3){order:1}
-    nav.main a:nth-child(4){order:2}
-    nav.main a:nth-child(6){order:3}
-    nav.main a:nth-child(1){order:4}
-    nav.main a:nth-child(2){order:5}
-    nav.main a:nth-child(5){order:6}
     nav.main a.active::after{display:none}
     .cover-wrap{padding:20px 16px 22px}
     .hero{grid-template-columns:minmax(0,1fr)}
@@ -436,6 +430,34 @@
     body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
     footer{padding-bottom:30px}
   }
+
+  /* propuesta aprobada 2026-12-20: galería, diseños, tarjetas */
+  .chapter{padding:110px 0 0}
+  .split{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:center}
+  .split.rev{grid-template-columns:1.15fr 1fr}
+  .split .media{margin-top:0}
+  ul.tick{list-style:none;padding:0;margin:22px 0 0}
+  ul.tick li{padding:10px 0 10px 34px;position:relative;color:#dbe4ff;font-size:1.06rem;line-height:1.45}
+  ul.tick li::before{content:"✓";position:absolute;left:0;color:var(--cyan);font-weight:900}
+  .note{border:1px dashed rgba(245,158,11,.55);background:rgba(245,158,11,.08);border-radius:16px;
+    padding:16px 20px;color:#fde68a;margin-top:22px;line-height:1.55}
+  .cards6{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px}
+  .card6{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+    border:1px solid rgba(140,175,255,.28);border-radius:22px;padding:26px}
+  .card6 h3{margin:0 0 10px;font-size:1.3rem}
+  .card6 p{color:var(--muted);line-height:1.55;margin:0}
+  .state{display:inline-block;margin-top:16px;font-size:.74rem;font-weight:900;letter-spacing:.08em;
+    text-transform:uppercase;padding:6px 11px;border-radius:999px;background:rgba(63,224,255,.13);color:#67e8f9}
+  .state.dev{background:rgba(245,158,11,.13);color:#fbbf24}
+  .switcher button{min-height:52px;padding:12px 20px;font-size:1rem}
+  .gal-shot{transition:opacity .25s ease}
+  @media (max-width:980px){
+    .split,.split.rev{grid-template-columns:1fr;gap:26px}
+    .cards6{grid-template-columns:1fr}
+    .chapter{padding:76px 0 0}
+  }
+  @media (min-width:981px) and (max-width:1180px){.cards6{grid-template-columns:repeat(2,1fr)}}
+  @media (prefers-reduced-motion:reduce){.gal-shot{transition:none}html{scroll-behavior:auto}}
 </style>
 
 <script type="application/ld+json">
@@ -461,11 +483,11 @@
     </a>
     <nav class="main" aria-label="Secciones">
       <a class="active" href="#inicio" aria-current="page">Inicio</a>
-      <a href="#caracteristicas">Características</a>
-      <a href="#lista-espera">Lista de espera</a>
+      <a href="#disenos">Diseños</a>
+      <a href="#wizhud">WizHUD</a>
+      <a href="#wizmusic">WizMusic</a>
       <a href="#novedades">Novedades</a>
-      <a href="#soporte">Documentación</a>
-      <a href="#soporte">Soporte</a>
+      <a href="#preguntas">Preguntas</a>
     </nav>
     <div class="social">
       <a href="https://github.com/wizdeck-app/WizDeck" target="_blank" rel="noopener" aria-label="WizDeck en GitHub">
@@ -500,7 +522,7 @@
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="m3.5 6 1.2 1.2L7 4.9M3.5 12l1.2 1.2L7 10.9M3.5 18l1.2 1.2L7 16.9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               <span class="btn-copy">Únete a la lista de espera<small>Gratis · acceso privado por turnos</small></span>
             </a>
-            <a class="btn ghost" href="#film">Ver cómo funciona ↓</a>
+            <a class="btn ghost" href="#galeria">Ver cómo funciona ↓</a>
           </div>
           <div class="hero-trust" aria-label="Cómo es el acceso">
             <span><i></i>Beta privada en pruebas</span>
@@ -513,226 +535,128 @@
         </figure>
       </div>
 
-      <div class="feature-grid" id="caracteristicas">
-        <article class="feature-card">
-          <div class="card-head">
-            <span class="card-icon"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="6" width="15" height="15" rx="4" stroke="currentColor" stroke-width="3"/><rect x="27" y="6" width="15" height="15" rx="4" stroke="currentColor" stroke-width="3"/><rect x="6" y="27" width="15" height="15" rx="4" stroke="currentColor" stroke-width="3"/><rect x="27" y="27" width="15" height="15" rx="4" stroke="currentColor" stroke-width="3"/></svg></span>
-            <div>
-              <h2>Biblioteca Unificada</h2>
-              <p>Steam, Xbox, Epic, EA y Ubisoft en la misma pantalla. Se acabó abrir cinco aplicaciones para encontrar un juego.</p>
-            </div>
-          </div>
-          <div class="store-badges" aria-label="Tiendas integradas">
-            <span class="store-badge"><i style="background:#66c0f4;color:#66c0f4"></i>Steam</span>
-            <span class="store-badge"><i style="background:#52b043;color:#52b043"></i>Xbox</span>
-            <span class="store-badge"><i style="background:#f4f6ff;color:#f4f6ff"></i>Epic</span>
-            <span class="store-badge"><i style="background:#ff4747;color:#ff4747"></i>EA</span>
-            <span class="store-badge"><i style="background:#4db2ff;color:#4db2ff"></i>Ubisoft</span>
-          </div>
-        </article>
-
-        <article class="feature-card">
-          <div class="card-head">
-            <span class="card-icon"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M8 36a18 18 0 1 1 32 0" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M24 34 34 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="34" r="3.5" fill="currentColor"/><path d="M10 29h4M16 17l3 3M32 17l-3 3M38 29h-4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>
-            <div>
-              <h2>WizHUD</h2>
-              <p>En mitad de la partida, un botón y lo tienes todo: energía, pantalla, mando, luces y música. Sin salir del juego.</p>
-            </div>
-          </div>
-          <img class="card-shot" src="assets/web/wizhud-mando.jpg?v=20261220" alt="Captura real del panel WizHUD en la sección Mando" loading="lazy" decoding="async" />
-        </article>
-
-        <article class="feature-card">
-          <div class="card-head">
-            <span class="card-icon"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M19 38V12l20-5v25" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="13" cy="38" r="6" stroke="currentColor" stroke-width="3"/><circle cx="33" cy="32" r="6" stroke="currentColor" stroke-width="3"/></svg></span>
-            <div>
-              <h2>WizMusic</h2>
-              <p>Tu música y tus podcasts mientras juegas, sin coger el móvil. Spotify y YouTube Music se abren tal cual, en su reproductor.</p>
-            </div>
-          </div>
-          <img class="card-shot music-shot" src="assets/web/wizmusic.jpg?v=20261220" alt="Captura real de WizMusic dentro de WizHUD, con el reproductor local" loading="lazy" decoding="async" />
-        </article>
       </div>
-
-      <div class="trait-bar" aria-label="Más características de WizDeck">
-        <div class="trait">
-          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M14 15h20a10 10 0 0 1 9.7 12.2l-1.4 4.8a6 6 0 0 1-10.5 2.4L29.2 31H18.8l-2.6 3.4A6 6 0 0 1 5.7 32L4.3 27.2A10 10 0 0 1 14 15Z" stroke="currentColor" stroke-width="3"/><path d="M15 22v8M11 26h8M34 23h.01M37.5 27.5h.01" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
-          <div><b>Modo Consola</b><span>Pensada para el mando, no para el ratón</span></div>
-        </div>
-        <div class="trait">
-          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 6v17" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M14.5 13.5a15 15 0 1 0 19 0" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
-          <div><b>Perfiles por Juego</b><span>Cada juego recuerda cómo te gusta jugarlo</span></div>
-        </div>
-        <div class="trait">
-          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="18" stroke="currentColor" stroke-width="3"/><path d="M20 16.5v15l13-7.5z" fill="currentColor"/></svg>
-          <div><b>Suspensión y Reanudar</b><span>Duerme la consola y sigue donde estabas</span></div>
-        </div>
-        <div class="trait">
-          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="6" stroke="currentColor" stroke-width="3"/><path d="M24 5v7M24 36v7M5 24h7M36 24h7M10.5 10.5l5 5M32.5 32.5l5 5M37.5 10.5l-5 5M15.5 32.5l-5 5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
-          <div><b>Rendimiento</b><span>Energía, resolución y escalado a tu manera</span></div>
-        </div>
-        <a class="waitlist-cta" href="#lista-espera">
-          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M17 11h24M17 24h24M17 37h24" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="m5 11 2.5 2.5L12 9M5 24l2.5 2.5L12 22M5 37l2.5 2.5L12 35" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span><b>Lista de espera por correo</b><span>Cómo entrar →</span></span>
-        </a>
-      </div>
-    </div>
   </section>
 
-  <!-- PELÍCULA DE SCROLL -->
-  <section class="film" id="film" aria-label="Recorrido visual por WizDeck">
-    <div class="film-sticky" id="film-sticky">
-      <div class="film-scene" data-name="Biblioteca">
-        <div class="scene-text"><p>Organiza</p><h2>Tu biblioteca, de un vistazo.</h2></div>
-        <img class="shot-wide" src="assets/web/vision-filas.jpg?v=20261220" alt="Captura real de WizDeck Vision en presentación Filas." />
-      </div>
-      <div class="film-scene" data-name="Descubrir">
-        <div class="scene-text"><p>Descubre</p><h2>Guías y novedades, solo si las pides.</h2></div>
-        <img class="shot-wide" src="assets/web/gameview-guias.jpg?v=20261220" alt="Captura real de la ficha de un juego con sus guías y novedades abiertas." loading="lazy" decoding="async" />
-      </div>
-      <div class="film-scene" data-name="Jugar">
-        <div class="scene-text"><p>Juega</p><h2>Le das a Jugar y ya está.</h2></div>
-        <div class="console-video"><img src="assets/consola-wizdeck.jpg?v=20261220-0350" alt="ROG Xbox Ally X con WizDeck en pantalla" loading="lazy" decoding="async" /><video src="assets/jugar-wizdeck-navegacion.mp4?v=20261220-0400" poster="assets/jugar-navegacion-poster.jpg?v=20261220-0400" muted loop playsinline preload="none" disablepictureinpicture aria-label="Vídeo real de WizDeck: eliges un juego, le das a Jugar y en partida abres WizHUD con un botón."></video></div>
-      </div>
-      <div class="film-scene" data-name="WizHUD">
-        <div class="scene-text"><p>En partida</p><h2>Un botón y lo tienes a mano.</h2></div>
-        <img class="shot-portrait" src="assets/web/wizhud-mando.jpg?v=20261220" alt="Captura real del panel WizHUD en la sección Mando." loading="lazy" decoding="async" />
-      </div>
-      <div class="film-scene" data-name="Rendimiento">
-        <div class="scene-text"><p>Rendimiento</p><h2>Energía y escalado con cabeza.</h2></div>
-        <img class="shot-portrait" src="assets/web/wizhud-rendimiento.jpg?v=20261220" alt="Captura real de WizHUD en Rendimiento, con el perfil de energía y el TDP personalizado." loading="lazy" decoding="async" />
-      </div>
-      <div class="film-scene" data-name="Sueño">
-        <div class="scene-text"><p>Sueño</p><h2>Duerme. Despierta. Sigue jugando.</h2></div>
-        <img class="shot-wide" src="assets/web/menu-apagar.jpg?v=20261220" alt="Captura real del menú de apagar y sueño de WizDeck." loading="lazy" decoding="async" />
-      </div>
-      <div class="player" role="group" aria-label="Controles del recorrido">
-        <span class="scene-name" id="scene-name">Biblioteca</span>
-        <button type="button" id="film-pause" aria-pressed="false">Pausa</button>
-        <button type="button" id="film-restart" aria-label="Reiniciar el recorrido">↺</button>
-        <button type="button" id="film-full" aria-label="Ver el recorrido en pantalla completa">⛶</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- BIBLIOTECA -->
-  <section class="chapter" id="biblioteca">
+  <!-- GALERÍA REAL -->
+  <section class="chapter" id="galeria">
     <div class="wrap">
       <div class="reveal">
-        <p class="label">Organiza</p>
-        <h2>Todos tus juegos. Una sola pantalla.</h2>
-        <p class="sub">Da igual dónde compraste cada juego: Steam, Epic, Xbox, Ubisoft o EA. En WizDeck aparecen juntos, con su carátula de verdad y el nombre que toca. Los instalados se ven a todo color; los comprados que aún no has bajado, un poco atenuados. Y cuatro formas de verlos —Arte, Paneles, Colecciones y Filas— para que elijas la que te entra por los ojos.</p>
-        <div class="switcher" role="group" aria-label="Presentación de la biblioteca">
-          <button type="button" data-view="arte" aria-pressed="true">Arte</button>
-          <button type="button" data-view="paneles" aria-pressed="false">Paneles</button>
-          <button type="button" data-view="colecciones" aria-pressed="false">Colecciones</button>
-          <button type="button" data-view="filas" aria-pressed="false">Filas</button>
+        <p class="label">Galería real</p>
+        <h2>Así se ve WizDeck. Sin maquetas.</h2>
+        <p class="sub">Capturas reales de la aplicación. Toca cada pestaña y mira la pantalla de verdad: inicio, biblioteca, WizHUD, música, ficha del juego y perfiles.</p>
+        <div class="switcher" role="group" aria-label="Pantallas de WizDeck">
+          <button type="button" data-gal="inicio" aria-pressed="true">Inicio</button>
+          <button type="button" data-gal="biblioteca" aria-pressed="false">Biblioteca</button>
+          <button type="button" data-gal="wizhud" aria-pressed="false">WizHUD</button>
+          <button type="button" data-gal="wizmusic" aria-pressed="false">WizMusic</button>
+          <button type="button" data-gal="gameview" aria-pressed="false">GameView</button>
+          <button type="button" data-gal="perfiles" aria-pressed="false">Perfiles</button>
         </div>
       </div>
       <figure class="media reveal" style="margin-left:0;margin-right:0">
-        <img id="lib-shot" width="1600" height="900" decoding="async" src="assets/web/vision-arte.jpg?v=20261220" alt="Captura real de WizDeck Vision en presentación Arte, con carátulas grandes en fila." />
+        <img class="gal-shot" id="gal-shot" width="1600" height="900" decoding="async" src="assets/web/wiz-immersion.jpg?v=20261220-1630" alt="Captura real de la pantalla de inicio de WizDeck, diseño Wiz Immersion, con un juego destacado a pantalla completa." />
       </figure>
-      <p class="caption" id="lib-caption" aria-live="polite">Arte: carátulas grandes y tu último juego bien arriba. Así se ve la Beta, tal cual.</p>
+      <p class="caption" id="gal-caption" aria-live="polite">Inicio: tu juego destacado bien arriba, con arte grande y tus recientes abajo.</p>
     </div>
   </section>
 
-  <!-- DESCUBRIR -->
-  <section class="chapter" id="descubrir">
+  <!-- CUATRO DISEÑOS -->
+  <section class="chapter" id="disenos">
     <div class="wrap">
       <div class="reveal">
-        <p class="label">Descubre</p>
-        <h2>¿No sabes a qué jugar hoy?</h2>
-        <p class="sub">Busca un juego una vez y WizDeck te enseña en qué tiendas está y a qué precio, cuando la tienda lo muestra. Si ya lo tienes comprado, te lo dice claramente para que no pagues dos veces. Y la compra, siempre en la tienda oficial.</p>
-      </div>
-      <div class="media reveal">
-        <div class="wall">
-          <figure><img src="assets/web/caratula-cyberpunk-2077.jpg?v=20261220" alt="Carátula de Cyberpunk 2077" loading="lazy" decoding="async" /><figcaption>Steam · Epic · Xbox</figcaption></figure>
-          <figure><img src="assets/web/caratula-forza-horizon-5.jpg?v=20261220" alt="Carátula de Forza Horizon 5" loading="lazy" decoding="async" /><figcaption>Xbox · Steam</figcaption></figure>
-          <figure><img src="assets/web/caratula-elden-ring.jpg?v=20261220" alt="Carátula de Elden Ring" loading="lazy" decoding="async" /><figcaption>Steam · Xbox</figcaption></figure>
-          <figure><img src="assets/web/caratula-halo-infinite.jpg?v=20261220" alt="Carátula de Halo Infinite" loading="lazy" decoding="async" /><figcaption>Xbox · Steam</figcaption></figure>
-          <figure><img src="assets/web/caratula-god-of-war-ragnarok.jpg?v=20261220" alt="Carátula de God of War Ragnarök" loading="lazy" decoding="async" /><figcaption>Steam · Epic</figcaption></figure>
-          <figure><img src="assets/web/caratula-baldurs-gate-3.jpg?v=20261220" alt="Carátula de Baldur's Gate 3" loading="lazy" decoding="async" /><figcaption>Steam · Xbox</figcaption></figure>
-          <figure><img src="assets/web/caratula-hades-ii.jpg?v=20261220" alt="Carátula de Hades II" loading="lazy" decoding="async" /><figcaption>Steam · Epic · Xbox</figcaption></figure>
-          <figure><img src="assets/web/caratula-the-witcher-3.jpg?v=20261220" alt="Carátula de The Witcher 3: Wild Hunt" loading="lazy" decoding="async" /><figcaption>Steam · Epic · Xbox</figcaption></figure>
+        <p class="label">Cuatro formas de empezar</p>
+        <h2>Elige cómo quieres ver tu biblioteca.</h2>
+        <p class="sub">Cuatro experiencias de inicio, un mismo WizDeck. Cambia de diseño cuando quieras, desde Ajustes, y todo sigue en su sitio.</p>
+        <div class="switcher" role="group" aria-label="Diseños de inicio de WizDeck">
+          <button type="button" data-des="immersion" aria-pressed="true">Wiz Immersion</button>
+          <button type="button" data-des="grid" aria-pressed="false">Wiz Grid</button>
+          <button type="button" data-des="library" aria-pressed="false">Wiz Library</button>
+          <button type="button" data-des="focus" aria-pressed="false">Wiz Focus</button>
         </div>
       </div>
-      <p class="caption">Y ojo con esto: «Comprado» solo sale en la tienda donde lo compraste de verdad, con su carátula exacta. Nada de líos.</p>
-    </div>
-  </section>
-
-  <!-- JUGAR / GAMEVIEW -->
-  <section class="chapter" id="jugar">
-    <div class="wrap">
-      <div class="reveal">
-        <p class="label">Juega</p>
-        <h2>Le das a Jugar y ya está.</h2>
-        <p class="sub">Esto es lo que más se nota en el día a día: cada juego guarda su perfil —energía, resolución y escalado— y al darle a Jugar se aplica solo. Sin menús, sin acordarte de qué tocaste la última vez. Al salir, todo vuelve a como estaba. Las guías y novedades están en la ficha, pero solo si las pides tú.</p>
-      </div>
       <figure class="media reveal" style="margin-left:0;margin-right:0">
-        <div class="console-video"><img src="assets/consola-wizdeck.jpg?v=20261220-0350" alt="ROG Xbox Ally X con WizDeck en pantalla" loading="lazy" decoding="async" /><video src="assets/jugar-wizdeck-navegacion.mp4?v=20261220-0400" poster="assets/jugar-navegacion-poster.jpg?v=20261220-0400" muted loop playsinline preload="none" disablepictureinpicture aria-label="Vídeo real de WizDeck: eliges un juego, le das a Jugar y en partida abres WizHUD con un botón."></video></div>
+        <img class="gal-shot" id="des-shot" width="1600" height="900" loading="lazy" decoding="async" src="assets/web/wiz-immersion.jpg?v=20261220-1630" alt="Captura real del diseño Wiz Immersion: juego destacado cinematográfico con carrusel de recientes." />
       </figure>
-      <p class="caption">El perfil Recomendado se aplica solo. Y si un día tocas algo a mano, manda lo tuyo: pasa a Manual y WizDeck no te lo pisa.</p>
+      <p class="caption" id="des-caption" aria-live="polite">Wiz Immersion — Cinematográfico: un juego destacado a pantalla completa y tus recientes abajo para cambiar en un toque.</p>
     </div>
   </section>
 
   <!-- WIZHUD -->
   <section class="chapter" id="wizhud">
-    <div class="wrap">
+    <div class="wrap split">
       <div class="reveal">
-        <p class="label">Nuevo en la Beta</p>
-        <h2>WizHUD, sin salir de la partida.</h2>
-        <p class="sub">Estás jugando y quieres bajar el brillo, cambiar de canción o tocar las luces. Pulsas el botón Armoury Crate y aparece WizHUD encima del juego: energía, pantalla, mando, RGB y música. Pulsas otra vez y sigues jugando. Así de simple.</p>
-      </div>
-      <div class="switcher" role="group" aria-label="Secciones de WizHUD">
-        <button type="button" data-hud="rendimiento" aria-pressed="false">Rendimiento</button>
-        <button type="button" data-hud="pantalla" aria-pressed="true">Pantalla</button>
-        <button type="button" data-hud="mando" aria-pressed="false">Mando</button>
-        <button type="button" data-hud="rgb" aria-pressed="false">RGB</button>
-        <button type="button" data-hud="musica" aria-pressed="false">Música</button>
-      </div>
-      <div class="media hud-media reveal">
-        <img class="bg" src="assets/web/caratula-cyberpunk-2077.jpg?v=20261220" alt="" aria-hidden="true" loading="lazy" decoding="async" />
-        <img class="panel-img" id="hud-shot" src="assets/web/wizhud-pantalla.jpg?v=20261220" alt="Captura real del panel WizHUD en la sección Pantalla, con frecuencia, resolución y superresolución." loading="lazy" decoding="async" />
-        <div class="hud-note">
-          <b>Sin humo</b>
-          <p>Si una función no está confirmada en tu modelo de Ally, WizDeck te lo dice tal cual. Preferimos decir «esto aún no» antes que fingir que funciona. Las capturas del panel son de la Beta anterior, v0.7.68; la actual en pruebas es la v0.7.69.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SUEÑO -->
-  <section class="chapter" id="sueno">
-    <div class="wrap">
-      <div class="reveal">
-        <p class="label">Juega</p>
-        <h2>Duerme. Despierta. Sigue jugando.</h2>
-        <p class="sub">Como en una consola de verdad: dejas el juego en marcha, duermes la Ally y al despertar sigues en el mismo punto. Y si te preocupa la batería, WizDeck mide lo que gasta durmiendo, con cifras reales.</p>
+        <p class="label">WizHUD</p>
+        <h2>Sin salir de la partida.</h2>
+        <p class="sub">Estás jugando y quieres bajar el brillo, cambiar de canción o tocar la energía. Pulsas el botón Armoury Crate y aparece WizHUD encima del juego. Pulsas otra vez y sigues jugando.</p>
+        <ul class="tick">
+          <li>Rendimiento y energía a mano, sin abrir menús de Windows.</li>
+          <li>Pantalla, mando, audio y música en un panel compacto.</li>
+          <li>Acceso rápido pensado para el mando, no para el ratón.</li>
+          <li>Si una función no está confirmada en tu modelo de Ally, te lo dice tal cual. Sin humo.</li>
+        </ul>
+        <p class="note">Integración con Muse: <strong>en desarrollo</strong>. No se anuncia como disponible hasta que funcione de verdad en la consola.</p>
       </div>
       <figure class="media reveal" style="margin-left:0;margin-right:0">
-        <img src="assets/web/menu-apagar.jpg?v=20261220" alt="Captura real de WizDeck con el menú de apagar, reiniciar y modo escritorio sobre la pantalla principal." loading="lazy" decoding="async" />
+        <img src="assets/web/wizhud-rendimiento.jpg?v=20261220" alt="Captura real de WizHUD en Rendimiento, con el perfil de energía." loading="lazy" decoding="async" />
       </figure>
-      <p class="caption">Apagar, reiniciar o ir al escritorio sin soltar el mando ni buscar el ratón.</p>
     </div>
   </section>
 
-  <!-- TU ALLY -->
-  <section class="chapter" id="ally">
+  <!-- WIZMUSIC -->
+  <section class="chapter" id="wizmusic">
+    <div class="wrap split rev">
+      <figure class="media reveal" style="margin-left:0;margin-right:0">
+        <img src="assets/web/wizmusic-sin-radio.jpg?v=20261220-1630" alt="Captura real de WizMusic dentro de WizHUD, con el reproductor local y su cola." loading="lazy" decoding="async" />
+      </figure>
+      <div class="reveal">
+        <p class="label">WizMusic</p>
+        <h2>Tu música, sin tocar el móvil.</h2>
+        <p class="sub">Música local y podcasts dentro de WizDeck, con cola y controles desde WizHUD mientras juegas.</p>
+        <ul class="tick">
+          <li>Reproductor y controles multimedia integrados.</li>
+          <li>Si suena Spotify o YouTube Music, WizDeck muestra y controla lo que ya está sonando.</li>
+          <li>Sin descargas raras ni atajos: cada servicio funciona como debe, en su reproductor.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUNCIONALIDADES -->
+  <section class="chapter" id="caracteristicas">
     <div class="wrap">
       <div class="reveal">
-        <p class="label">Hecho para tu Ally</p>
-        <h2>Windows 11 por dentro. Consola por fuera.</h2>
-        <p class="sub">Sabemos lo que es tener una portátil con Windows 11: potencia de sobra, pero un escritorio pensado para ratón. WizDeck detecta tu modelo de ROG Ally y te enseña solo lo que tu máquina puede hacer de verdad: energía a tu medida, 1080p, 900p o 720p con un solo escalador y Wiz Pulse solo si lo quieres: apagado, no gasta nada.</p>
+        <p class="label">Funcionalidades</p>
+        <h2>Todo lo que hace, dicho claro.</h2>
+        <p class="sub">Cada tarjeta lleva su estado real. Lo que está en la Beta, lo que sigue en validación y lo que aún está en desarrollo, sin mezclar.</p>
       </div>
-      <figure class="media ally-media reveal" style="margin-left:0;margin-right:0">
-        <img src="assets/web/rog-xbox-ally-x-frente.jpg?v=20261220" alt="Foto de una ROG Xbox Ally X negra de frente, con los sticks con anillos RGB encendidos." loading="lazy" decoding="async" />
-      </figure>
-      <p class="caption">ROG Xbox Ally X. WizDeck funciona en la familia ROG Ally con Windows 11.</p>
+      <div class="cards6">
+        <article class="card6 reveal"><h3>Biblioteca unificada</h3><p>Steam, Xbox, Epic, EA y Ubisoft juntos, con su carátula exacta. «Comprado» solo en la tienda donde lo compraste de verdad.</p><span class="state">En la Beta</span></article>
+        <article class="card6 reveal"><h3>Detección automática</h3><p>WizDeck reconoce tu modelo de ROG Ally y tus juegos instalados, y te enseña solo lo que tu máquina puede hacer.</p><span class="state">En la Beta</span></article>
+        <article class="card6 reveal"><h3>Perfiles por juego</h3><p>Cada juego guarda energía, resolución y escalado. Al darle a Jugar se aplica solo; al salir, todo vuelve a como estaba.</p><span class="state">En la Beta</span></article>
+        <article class="card6 reveal"><h3>Control de rendimiento</h3><p>Perfiles de energía y escalado con cabeza. El control fino sigue en validación en hardware real, modelo a modelo.</p><span class="state dev">En validación</span></article>
+        <article class="card6 reveal"><h3>Modo consola</h3><p>Arranca en WizDeck, navega con el mando y duerme y despierta en el mismo punto, como una consola.</p><span class="state">En la Beta</span></article>
+        <article class="card6 reveal"><h3>Integración con Muse</h3><p>La idea está en marcha, pero todavía no forma parte de la Beta. Cuando esté, se contará aquí.</p><span class="state dev">En desarrollo</span></article>
+      </div>
     </div>
   </section>
 
+  <!-- VÍDEO -->
+  <section class="chapter" id="video">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="label">Vídeo</p>
+        <h2>WizDeck en movimiento.</h2>
+        <p class="sub">Navegación real de la aplicación dentro de la consola: eliges un juego, le das a Jugar y en partida abres WizHUD con un botón. Estamos montando la presentación larga de 45 a 60 segundos desde este mismo material real.</p>
+      </div>
+      <figure class="media reveal" style="margin-left:0;margin-right:0">
+        <div class="console-video"><img src="assets/consola-wizdeck.jpg?v=20261220-0350" alt="ROG Xbox Ally X con WizDeck en pantalla" loading="lazy" decoding="async" /><video src="assets/jugar-wizdeck-navegacion.mp4?v=20261220-0400" poster="assets/jugar-navegacion-poster.jpg?v=20261220-0400" muted loop playsinline preload="none" disablepictureinpicture aria-label="Vídeo real de WizDeck: eliges un juego, le das a Jugar y en partida abres WizHUD con un botón."></video></div>
+      </figure>
+      <p class="caption">Vídeo actual de navegación real (25,9 s). La presentación de 45–60 s reutilizará material real y capturas de la aplicación.</p>
+    </div>
+  </section>
 
-  <!-- NOVEDADES -->
+<!-- NOVEDADES -->
   <div class="wrap">
     <section class="chapter" id="novedades" aria-labelledby="novedades-title">
       <span class="tag">Novedades</span>
@@ -883,8 +807,8 @@
       <p class="legal">Proyecto independiente, sin afiliación con ASUS, ROG, Xbox ni Microsoft. Todas las marcas y carátulas pertenecen a sus respectivos dueños. Las capturas son de la Beta, con carátulas y nombres reales; el panel WizHUD mostrado es de la v0.7.68 y la Beta actual en pruebas es la v0.7.69.</p>
     </div>
     <nav class="foot-links" aria-label="Enlaces">
-      <a href="#biblioteca">Biblioteca</a>
-      <a href="#descubrir">Descubrir</a>
+      <a href="#galeria">Galería</a>
+      <a href="#disenos">Diseños</a>
       <a href="#wizhud">WizHUD</a>
       <a href="#lista-espera">Lista de espera</a>
       <a href="https://www.facebook.com/profile.php?id=61597461668616" target="_blank" rel="noopener">Facebook</a>
@@ -896,103 +820,34 @@
 
 <script>
 (function(){
-  var views={
-    arte:{src:"assets/web/vision-arte.jpg?v=20261220",alt:"Captura real de WizDeck Vision en presentación Arte, con carátulas grandes en fila.",cap:"Arte: carátulas grandes y tu último juego bien arriba. Así se ve la Beta, tal cual."},
-    paneles:{src:"assets/web/vision-paneles.jpg?v=20261220",alt:"Captura real de WizDeck Vision en presentación Paneles, con el arte del juego a pantalla completa.",cap:"Paneles: el arte de tu juego ocupando la pantalla, como en una consola."},
-    colecciones:{src:"assets/web/vision-colecciones.jpg?v=20261220",alt:"Captura real de WizDeck Vision en presentación Colecciones, agrupando los juegos.",cap:"Colecciones: tus juegos ordenados a tu manera, sin perderte entre tiendas."},
-    filas:{src:"assets/web/vision-filas.jpg?v=20261220",alt:"Captura real de WizDeck Vision en presentación Filas, con la lista de juegos en filas.",cap:"Filas: para bibliotecas grandes, todo claro y de un vistazo."}
+  var galViews={
+    inicio:{src:"assets/web/wiz-immersion.jpg?v=20261220-1630",alt:"Captura real de la pantalla de inicio de WizDeck, diseño Wiz Immersion, con un juego destacado a pantalla completa.",cap:"Inicio: tu juego destacado bien arriba, con arte grande y tus recientes abajo."},
+    biblioteca:{src:"assets/web/wiz-grid.jpg?v=20261220-1630",alt:"Captura real de la biblioteca de WizDeck en rejilla, con filtros por tienda y estado.",cap:"Biblioteca: toda tu colección junta, con filtros por tienda, favoritos e instalados."},
+    wizhud:{src:"assets/web/wizhud-inicio.jpg?v=20261220-1630",alt:"Captura real del panel WizHUD en su pantalla de inicio.",cap:"WizHUD: el panel en partida, compacto y con el juego protagonista."},
+    wizmusic:{src:"assets/web/wizmusic-sin-radio.jpg?v=20261220-1630",alt:"Captura real de WizMusic dentro de WizHUD, con el reproductor local y su cola.",cap:"WizMusic: música local y podcasts sin salir de WizDeck."},
+    gameview:{src:"assets/web/gameview.jpg?v=20261220-1630",alt:"Captura real de GameView, la ficha completa de un juego en WizDeck.",cap:"GameView: la ficha completa de cada juego, con guías solo si las pides."},
+    perfiles:{src:"assets/web/perfiles.jpg?v=20261220-1630",alt:"Captura real de la configuración de perfiles por juego en WizDeck.",cap:"Configuración y perfiles: energía, resolución y escalado guardados por juego."}
   };
-  var shot=document.getElementById("lib-shot"),cap=document.getElementById("lib-caption");
-  var btns=document.querySelectorAll("[data-view]");
-  btns.forEach(function(b){
-    b.addEventListener("click",function(){
-      btns.forEach(function(x){x.setAttribute("aria-pressed","false")});
-      b.setAttribute("aria-pressed","true");
-      var v=views[b.getAttribute("data-view")];
-      shot.src=v.src;shot.alt=v.alt;cap.textContent=v.cap;
-    });
-  });
-  /* pestañas WizHUD con recortes reales */
-  var hudViews={
-    rendimiento:{src:"assets/web/wizhud-rendimiento.jpg?v=20261220",alt:"Captura real de WizHUD en Rendimiento, con el perfil de energía."},
-    pantalla:{src:"assets/web/wizhud-pantalla.jpg?v=20261220",alt:"Captura real del panel WizHUD en la sección Pantalla, con frecuencia, resolución y superresolución."},
-    mando:{src:"assets/web/wizhud-mando.jpg?v=20261220",alt:"Captura real de WizHUD en Mando, con el dibujo de la consola y sus controles."},
-    rgb:{src:"assets/web/wizhud-mando.jpg?v=20261220",alt:"Captura real de WizHUD con los colores RGB de los sticks."},
-    musica:{src:"assets/web/wizmusic.jpg?v=20261220",alt:"Captura real de WizHUD en Música, con el reproductor."}
+  var desViews={
+    immersion:{src:"assets/web/wiz-immersion.jpg?v=20261220-1630",alt:"Captura real del diseño Wiz Immersion: juego destacado cinematográfico con carrusel de recientes.",cap:"Wiz Immersion — Cinematográfico: un juego destacado a pantalla completa y tus recientes abajo para cambiar en un toque."},
+    grid:{src:"assets/web/wiz-grid.jpg?v=20261220-1630",alt:"Captura real del diseño Wiz Grid: rejilla de portadas con filtros laterales.",cap:"Wiz Grid — Rejilla: toda la colección en cuadrícula, con filtros por plataforma, favoritos e instalados."},
+    library:{src:"assets/web/wiz-library.jpg?v=20261220-1630",alt:"Captura real del diseño Wiz Library: filas por categorías con carátulas.",cap:"Wiz Library — Por categorías: filas de continuar jugando, favoritos, instalados y tiendas."},
+    focus:{src:"assets/web/wiz-focus.jpg?v=20261220-1630",alt:"Captura real del diseño Wiz Focus: lista lateral y portada grande del juego elegido.",cap:"Wiz Focus — Lista y portada: lista a la izquierda y el juego en grande a la derecha, con su información."}
   };
-  var hudShot=document.getElementById("hud-shot");
-  var hudBtns=document.querySelectorAll("[data-hud]");
-  hudBtns.forEach(function(b){
-    b.addEventListener("click",function(){
-      hudBtns.forEach(function(x){x.setAttribute("aria-pressed","false")});
-      b.setAttribute("aria-pressed","true");
-      var v=hudViews[b.getAttribute("data-hud")];
-      hudShot.src=v.src;hudShot.alt=v.alt;
-    });
-  });
-
-  /* película de scroll */
-  var film=document.getElementById("film");
-  var scenes=film.querySelectorAll(".film-scene");
-  var sceneName=document.getElementById("scene-name");
-  var pauseBtn=document.getElementById("film-pause");
-  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(reduced){
-    film.classList.add("static");
-  }else{
-    var paused=false,frozen=0,filmVisible=false;
-    function progress(){
-      var r=film.getBoundingClientRect();
-      var total=film.offsetHeight-window.innerHeight;
-      var p=total>0?(-r.top)/total:0;
-      return Math.max(0,Math.min(1,p));
-    }
-    function render(){
-      var p=paused?frozen:progress();
-      var pos=p*(scenes.length-1);
-      var idx=Math.round(pos);
-      scenes.forEach(function(sc,i){
-        var d=Math.abs(pos-i);
-        var o=Math.max(0,1-d*1.6);
-        sc.style.opacity=o;
-        sc.style.transform="scale("+(1-Math.min(d,1)*0.045)+") translateY("+(Math.min(d,1)*26)+"px)";
-        sc.style.pointerEvents=(i===idx)?"auto":"none";
+  function switcher(attr,views,shotId,capId){
+    var shot=document.getElementById(shotId),cap=document.getElementById(capId);
+    var btns=document.querySelectorAll("["+attr+"]");
+    btns.forEach(function(b){
+      b.addEventListener("click",function(){
+        btns.forEach(function(x){x.setAttribute("aria-pressed","false")});
+        b.setAttribute("aria-pressed","true");
+        var v=views[b.getAttribute(attr)];
+        shot.src=v.src;shot.alt=v.alt;cap.textContent=v.cap;
       });
-      sceneName.textContent=scenes[idx].getAttribute("data-name");
-    }
-    var ticking=false;
-    function onScroll(){
-      if(!filmVisible||ticking)return;
-      ticking=true;
-      requestAnimationFrame(function(){render();ticking=false});
-    }
-    window.addEventListener("scroll",onScroll,{passive:true});
-    window.addEventListener("resize",onScroll);
-    if("IntersectionObserver" in window){
-      new IntersectionObserver(function(es){
-        filmVisible=es[0].isIntersecting;
-        if(filmVisible)render();
-      },{threshold:0}).observe(film);
-    }else{filmVisible=true}
-    pauseBtn.addEventListener("click",function(){
-      paused=!paused;
-      if(paused)frozen=progress();
-      pauseBtn.textContent=paused?"Reanudar":"Pausa";
-      pauseBtn.setAttribute("aria-pressed",paused?"true":"false");
-      render();
     });
-    document.getElementById("film-restart").addEventListener("click",function(){
-      paused=false;pauseBtn.textContent="Pausa";pauseBtn.setAttribute("aria-pressed","false");
-      window.scrollTo({top:film.offsetTop,behavior:"smooth"});
-    });
-    document.getElementById("film-full").addEventListener("click",function(){
-      var el=document.getElementById("film-sticky");
-      if(document.fullscreenElement){document.exitFullscreen()}
-      else if(el.requestFullscreen){el.requestFullscreen().catch(function(){})}
-    });
-    render();
   }
-
+  switcher("data-gal",galViews,"gal-shot","gal-caption");
+  switcher("data-des",desViews,"des-shot","des-caption");
 
   /* lista de espera por correo en wizdeck.es */
   var waitForm=document.getElementById("waitlist-form");
