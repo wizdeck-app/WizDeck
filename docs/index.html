@@ -14,17 +14,17 @@
 <meta property="og:url" content="https://wizdeck.es/" />
 <meta property="og:title" content="WizDeck — Tu ROG Ally, como una consola" />
 <meta property="og:description" content="Enciende. Elige. Juega. Tus juegos en una pantalla, todo con el mando y sin escritorio de por medio. Beta privada, lista de espera abierta." />
-<meta property="og:image" content="https://wizdeck.es/assets/web/wizdeck-social.jpg" />
+<meta property="og:image" content="https://wizdeck.es/assets/web/wizdeck-social-escritorio.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:type" content="image/jpeg" />
-<meta property="og:image:alt" content="Consola portátil con WizDeck en pantalla" />
+<meta property="og:image:alt" content="¿Escritorio en tu Ally? Eso se acabó. Consola portátil con WizDeck y tus juegos en pantalla" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:site" content="@WizDeckApp" />
 <meta name="twitter:title" content="WizDeck — Tu ROG Ally, como una consola" />
 <meta name="twitter:description" content="Enciende. Elige. Juega. Toda tu biblioteca en una pantalla y todo con el mando. Beta privada: apúntate a la lista." />
-<meta name="twitter:image" content="https://wizdeck.es/assets/web/wizdeck-social.jpg" />
-<meta name="twitter:image:alt" content="Consola portátil con WizDeck en pantalla" />
+<meta name="twitter:image" content="https://wizdeck.es/assets/web/wizdeck-social-escritorio.jpg" />
+<meta name="twitter:image:alt" content="¿Escritorio en tu Ally? Eso se acabó. Consola portátil con WizDeck y tus juegos en pantalla" />
 <link rel="preload" as="image" href="assets/consola-wizdeck.jpg?v=20261220-0350" fetchpriority="high" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%2304050d%27%2F%3E%3Cpath%20d%3D%27M8%2014h9l4%2020%206-14%205%2013%205-19h11L39%2050h-8l-4-11-4%2011H15z%27%20fill%3D%27%238b5cf6%27%2F%3E%3C%2Fsvg%3E" />
 <title>WizDeck — Tu ROG Ally como una consola | Lista de espera</title>
@@ -500,17 +500,28 @@
     nav.main a{font-size:1rem}
     .hero{grid-template-columns:minmax(340px,.85fr) minmax(0,1.25fr);gap:26px}
   }
+
+  /* cartel destacado 2026-12-20: imagen elegida por Sergio */
+  .poster{padding:110px 0 0}
+  .poster figure{margin:34px 0 0;border-radius:28px;overflow:hidden;
+    border:1px solid rgba(140,175,255,.35);
+    box-shadow:0 44px 110px rgba(0,0,0,.65),0 0 80px rgba(124,58,237,.28);background:var(--panel)}
+  .poster img{width:100%;height:auto}
+  .poster .poster-cta{margin-top:26px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .poster .poster-cta p{margin:0;color:var(--muted)}
+  @media (max-width:980px){.poster{padding-top:76px}}
+  @media (max-width:560px){.poster figure{border-radius:20px;margin-top:24px}}
 </style>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":"https://wizdeck.es/#web","url":"https://wizdeck.es/","name":"WizDeck","inLanguage":"es-ES"},
-{"@type":"SoftwareApplication","name":"WizDeck","applicationCategory":"GameApplication","operatingSystem":"Windows 11","url":"https://wizdeck.es/","image":"https://wizdeck.es/assets/web/wizdeck-social.jpg","description":"WizDeck pone tus juegos de Steam, Xbox, Epic, EA y Ubisoft en una pantalla de tu ROG Ally, todo con el mando y sin pasar por el escritorio. Beta privada: se entra por lista de espera.","softwareVersion":"0.7.69 Beta"},
+{"@type":"SoftwareApplication","name":"WizDeck","applicationCategory":"GameApplication","operatingSystem":"Windows 11","url":"https://wizdeck.es/","image":"https://wizdeck.es/assets/web/wizdeck-social-escritorio.jpg","description":"WizDeck pone tus juegos de Steam, Xbox, Epic, EA y Ubisoft en una pantalla de tu ROG Ally, todo con el mando y sin pasar por el escritorio. Beta privada: se entra por lista de espera.","softwareVersion":"0.7.69 Beta"},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"¿Cómo me apunto a la lista de espera de WizDeck?","acceptedAnswer":{"@type":"Answer","text":"En wizdeck.es: dejas tu correo y tu consola, eliges probar la Beta o solo novedades y confirmas el mensaje que te enviamos. Si vas a por la Beta, cuando te toque te mandamos tu código."}},
 {"@type":"Question","name":"¿WizDeck es gratis?","acceptedAnswer":{"@type":"Answer","text":"Sí. Apuntarte no cuesta nada y solo hace falta tu correo. Sin pagos escondidos ni suscripciones."}},
 {"@type":"Question","name":"¿En qué modelos funciona WizDeck?","acceptedAnswer":{"@type":"Answer","text":"En la familia ROG Ally con Windows 11. WizDeck reconoce tu modelo y se adapta a lo que tu consola puede hacer; si algo no está confirmado en tu modelo, te lo dice en vez de fingir."}},
-{"@type":"Question","name":"¿Puedo descargar ya la Beta?","acceptedAnswer":{"@type":"Answer","text":"Todavía no hay descarga pública. La Beta es privada y el acceso se facilita por turnos desde la lista de espera, con código personal por correo."}}
+{"@type":"Question","name":"¿Puedo probar ya la Beta?","acceptedAnswer":{"@type":"Answer","text":"Todavía no está abierta a todo el mundo. La Beta es privada y el acceso se facilita por turnos desde la lista de espera, con código personal por correo."}}
 ]}]}
 </script>
 </head>
@@ -705,7 +716,7 @@
     <section class="chapter" id="novedades" aria-labelledby="novedades-title">
       <span class="tag">Novedades</span>
       <h2 id="novedades-title">Beta actual: v0.7.69</h2>
-      <p class="lead">Salió el 20 de diciembre de 2026 para el grupo privado y se sigue probando en consolas de verdad. Aún no hay descarga pública: se entra por turnos desde la lista de espera. Esto es lo que trae, y lo seguimos puliendo con lo que nos cuentan los que ya la prueban.</p>
+      <p class="lead">Salió el 20 de diciembre de 2026 para el grupo privado y se sigue probando en consolas de verdad. Aún no está abierta a todo el mundo: se entra por turnos desde la lista de espera. Esto es lo que trae, y lo seguimos puliendo con lo que nos cuentan los que ya la prueban.</p>
       <div class="feature-grid">
         <article class="feature-card"><h3>Instalación y rendimiento</h3><p>Un solo instalador con todo lo necesario, y «Desinstalar todo» en Ajustes para dejar la consola como estaba. Al jugar, lo de fondo baja de prioridad sin cerrar nada tuyo. El ajuste fino de energía y el límite de carga se siguen probando modelo a modelo.</p></article>
         <article class="feature-card"><h3>Interfaz</h3><p>Inicio más limpio, sin tapar las carátulas. Biblioteca y GameView con menos ruido, ajustes más claros y sección de audio completa. El salto con LB/RB se sigue afinando con las pruebas.</p></article>
@@ -714,7 +725,7 @@
       <p>
         <a class="btn" href="#lista-espera">Únete a la lista de espera</a>
       </p>
-      <p class="req">Necesitas una ROG Ally con Windows 11. La Beta se abre por turnos desde la lista de espera. Todavía no hay descarga pública.</p>
+      <p class="req">Necesitas una ROG Ally con Windows 11. La Beta se abre por turnos desde la lista de espera. Todavía no está abierta a todo el mundo.</p>
     </section>
   </div>
 
@@ -736,6 +747,22 @@
         <a class="btn ghost" href="#preguntas">Preguntas frecuentes</a>
         <a class="btn ghost" href="#lista-espera">Lista de espera</a>
       </p>
+    </section>
+  </div>
+
+  <!-- CARTEL DESTACADO -->
+  <div class="wrap">
+    <section class="chapter poster reveal" id="se-acabo" aria-labelledby="se-acabo-title">
+      <p class="label">Beta privada · Gratis</p>
+      <h2 id="se-acabo-title">¿Escritorio en tu Ally? Eso se acabó.</h2>
+      <p class="sub">Enciendes la consola y tus juegos ya están ahí, en una sola pantalla. Elige con el mando y a jugar, como debe ser en una portátil.</p>
+      <figure>
+        <img src="assets/web/escritorio-ally-se-acabo.jpg?v=20261220-1845" srcset="assets/web/escritorio-ally-se-acabo-640.jpg?v=20261220-1845 640w, assets/web/escritorio-ally-se-acabo.jpg?v=20261220-1845 1280w" sizes="(max-width: 760px) calc(100vw - 48px), 1232px" width="1280" height="720" loading="lazy" decoding="async" alt="Cartel de WizDeck: una ROG Xbox Ally con tu biblioteca en pantalla y el lema «¿Escritorio en tu Ally? Eso se acabó»" />
+      </figure>
+      <div class="poster-cta">
+        <a class="btn" href="#lista-espera">Quiero entrar en la Beta</a>
+        <p>Gratis, por turnos y con tu código personal por correo.</p>
+      </div>
     </section>
   </div>
 
@@ -840,7 +867,7 @@
           <p>Sí. Primero confirmas con el correo que te llega. Después, si elegiste la Beta, te escribimos cuando te toque con tu código. Si elegiste solo novedades, solo cuando haya algo que contar. Tu correo no se comparte con nadie.</p>
         </details>
         <details>
-          <summary>¿Puedo descargar ya la Beta?</summary>
+          <summary>¿Puedo probar ya la Beta?</summary>
           <p>Todavía no, y ojo con cualquier sitio que diga que sí. La Beta es privada y se entra por turnos desde esta lista, con un código personal que te llega por correo. Una vez dentro, las siguientes versiones te llegan con ese mismo código.</p>
         </details>
         <details>
