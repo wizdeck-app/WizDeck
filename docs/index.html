@@ -372,6 +372,66 @@
     .faq{padding-top:84px}
   }
   @media (prefers-reduced-motion:reduce){.mobile-cta{transition:none}}
+
+  /* corrección visual móvil 2026-12-20: capturas completas, sin recortes */
+  .film-scene>img{aspect-ratio:auto;object-fit:contain;height:auto}
+  .film-scene>img.shot-wide{width:min(100%,1180px)}
+  .film-scene>img.shot-portrait{width:auto;max-width:min(92vw,520px);max-height:62svh}
+  .chapter .media:not(.hud-media)>img{aspect-ratio:auto;object-fit:contain;height:auto}
+  .console-video>img{aspect-ratio:auto;object-fit:fill}
+  @media (max-width:760px){
+    section[id]{scroll-margin-top:118px}
+    .bar{grid-template-columns:1fr auto;gap:2px 12px;padding:8px 14px 6px}
+    .logo{font-size:1.28rem;min-height:44px;gap:8px}
+    .logo-mark{width:34px;height:27px}
+    .social{gap:2px}
+    .social a{width:38px;height:38px}
+    .social svg{width:22px;height:22px}
+    nav.main{order:3;grid-column:1/-1;display:flex;flex-wrap:nowrap;gap:4px;
+      overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+      padding-bottom:2px}
+    nav.main::-webkit-scrollbar{display:none}
+    nav.main a{flex:0 0 auto;min-height:40px;padding:7px 11px;font-size:.92rem;
+      border-radius:999px;background:rgba(122,162,255,.08)}
+    nav.main a:nth-child(3){order:1}
+    nav.main a:nth-child(4){order:2}
+    nav.main a:nth-child(6){order:3}
+    nav.main a:nth-child(1){order:4}
+    nav.main a:nth-child(2){order:5}
+    nav.main a:nth-child(5){order:6}
+    nav.main a.active::after{display:none}
+    .cover-wrap{padding:20px 16px 22px}
+    .hero-console{margin-top:6px}
+    .hero-console img{aspect-ratio:2.02/1;object-fit:cover;object-position:center 41%;
+      border-radius:20px}
+    .feature-grid{margin-top:18px}
+    .card-shot{width:min(100%,320px);height:auto;aspect-ratio:auto;object-fit:contain;
+      margin-left:auto;margin-right:auto}
+    .film{margin-top:56px}
+    .film-scene{padding:88px 14px 96px}
+    .film-scene .scene-text{margin-bottom:18px}
+    .film-scene .scene-text h2{font-size:clamp(1.9rem,8.4vw,2.6rem)}
+    .film-scene>img.shot-wide{width:100%}
+    .film-scene>img.shot-portrait{max-width:86vw;max-height:52svh}
+    .film-scene .console-video{width:100%}
+    .player{bottom:16px;padding:8px 10px 8px 16px;max-width:calc(100% - 20px)}
+    .player .scene-name{max-width:32vw;margin-right:4px}
+    .player button{min-height:42px;padding:8px 13px}
+    .film.static .film-scene{padding:44px 14px 6px}
+    .chapter{padding-top:68px}
+    .media{margin-top:30px;border-radius:20px}
+    .hud-media{min-height:730px}
+    .hud-media .panel-img{top:18px;width:min(380px,88%)}
+    .hud-media .hud-note{left:14px;right:14px;bottom:16px}
+    .switcher button{padding:10px 16px}
+    .waitlist{margin-top:76px;padding:30px 18px}
+    .faq{padding-top:72px}
+    .consent{align-items:center;font-weight:650;line-height:1.45}
+    .consent input{width:28px;height:28px;margin-top:0}
+    .choice input{width:24px;height:24px}
+    body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+    footer{padding-bottom:30px}
+  }
 </style>
 
 <script type="application/ld+json">
@@ -520,11 +580,11 @@
     <div class="film-sticky" id="film-sticky">
       <div class="film-scene" data-name="Biblioteca">
         <div class="scene-text"><p>Organiza</p><h2>Tu biblioteca, de un vistazo.</h2></div>
-        <img src="assets/web/vision-filas.jpg?v=20261220" alt="Captura real de WizDeck Vision en presentación Filas." />
+        <img class="shot-wide" src="assets/web/vision-filas.jpg?v=20261220" alt="Captura real de WizDeck Vision en presentación Filas." />
       </div>
       <div class="film-scene" data-name="Descubrir">
         <div class="scene-text"><p>Descubre</p><h2>Guías y novedades, solo si las pides.</h2></div>
-        <img src="assets/web/gameview-guias.jpg?v=20261220" alt="Captura real de la ficha de un juego con sus guías y novedades abiertas." loading="lazy" decoding="async" />
+        <img class="shot-wide" src="assets/web/gameview-guias.jpg?v=20261220" alt="Captura real de la ficha de un juego con sus guías y novedades abiertas." loading="lazy" decoding="async" />
       </div>
       <div class="film-scene" data-name="Jugar">
         <div class="scene-text"><p>Juega</p><h2>Le das a Jugar y ya está.</h2></div>
@@ -532,15 +592,15 @@
       </div>
       <div class="film-scene" data-name="WizHUD">
         <div class="scene-text"><p>En partida</p><h2>Un botón y lo tienes a mano.</h2></div>
-        <img src="assets/web/wizhud-mando.jpg?v=20261220" alt="Captura real del panel WizHUD." loading="lazy" style="width:auto;max-height:62vh" />
+        <img class="shot-portrait" src="assets/web/wizhud-mando.jpg?v=20261220" alt="Captura real del panel WizHUD en la sección Mando." loading="lazy" decoding="async" />
       </div>
       <div class="film-scene" data-name="Rendimiento">
         <div class="scene-text"><p>Rendimiento</p><h2>Energía y escalado con cabeza.</h2></div>
-        <img src="assets/web/wizmusic.jpg?v=20261220" alt="Captura real de WizMusic dentro de WizHUD." loading="lazy" decoding="async" />
+        <img class="shot-portrait" src="assets/web/wizhud-rendimiento.jpg?v=20261220" alt="Captura real de WizHUD en Rendimiento, con el perfil de energía y el TDP personalizado." loading="lazy" decoding="async" />
       </div>
       <div class="film-scene" data-name="Sueño">
         <div class="scene-text"><p>Sueño</p><h2>Duerme. Despierta. Sigue jugando.</h2></div>
-        <img src="assets/web/menu-apagar.jpg?v=20261220" alt="Captura real del menú de apagar y sueño de WizDeck." loading="lazy" decoding="async" />
+        <img class="shot-wide" src="assets/web/menu-apagar.jpg?v=20261220" alt="Captura real del menú de apagar y sueño de WizDeck." loading="lazy" decoding="async" />
       </div>
       <div class="player" role="group" aria-label="Controles del recorrido">
         <span class="scene-name" id="scene-name">Biblioteca</span>
@@ -628,10 +688,10 @@
       </div>
       <div class="media hud-media reveal">
         <img class="bg" src="assets/web/caratula-cyberpunk-2077.jpg?v=20261220" alt="" aria-hidden="true" loading="lazy" decoding="async" />
-        <img class="panel-img" id="hud-shot" src="assets/web/wizhud-mando.jpg?v=20261220" alt="Captura real del panel WizHUD en la sección Mando, con las luces RGB y el remapeo." loading="lazy" decoding="async" />
+        <img class="panel-img" id="hud-shot" src="assets/web/wizhud-pantalla.jpg?v=20261220" alt="Captura real del panel WizHUD en la sección Pantalla, con frecuencia, resolución y superresolución." loading="lazy" decoding="async" />
         <div class="hud-note">
           <b>Sin humo</b>
-          <p>Si una función no está confirmada en tu modelo de Ally, WizDeck te lo dice tal cual. Preferimos decir «esto aún no» antes que fingir que funciona.</p>
+          <p>Si una función no está confirmada en tu modelo de Ally, WizDeck te lo dice tal cual. Preferimos decir «esto aún no» antes que fingir que funciona. Las capturas del panel son de la Beta anterior, v0.7.68; la actual en pruebas es la v0.7.69.</p>
         </div>
       </div>
     </div>
@@ -658,7 +718,7 @@
       <div class="reveal">
         <p class="label">Hecho para tu Ally</p>
         <h2>Windows 11 por dentro. Consola por fuera.</h2>
-        <p class="sub">Sabemos lo que es tener una portátil con Windows 11: potencia de sobra, pero un escritorio pensado para ratón. WizDeck detecta tu modelo de ROG Ally y te enseña solo lo que tu máquina puede hacer de verdad: energía a tu medida, 1080p, 900p o 720p con un solo escalador y Wiz Pulse solo si lo quieres —apagado, no gasta nada—.</p>
+        <p class="sub">Sabemos lo que es tener una portátil con Windows 11: potencia de sobra, pero un escritorio pensado para ratón. WizDeck detecta tu modelo de ROG Ally y te enseña solo lo que tu máquina puede hacer de verdad: energía a tu medida, 1080p, 900p o 720p con un solo escalador y Wiz Pulse solo si lo quieres: apagado, no gasta nada.</p>
       </div>
       <figure class="media ally-media reveal" style="margin-left:0;margin-right:0">
         <img src="assets/web/rog-xbox-ally-x-frente.jpg?v=20261220" alt="Foto de una ROG Xbox Ally X negra de frente, con los sticks con anillos RGB encendidos." loading="lazy" decoding="async" />
@@ -807,7 +867,7 @@
     </section>
   </div>
 </main>
-<a class="mobile-cta" id="mobile-cta" href="#lista-espera"><span>Únete a la lista de espera<small>Gratis · Beta privada por turnos</small></span></a>
+<a class="mobile-cta oculto" id="mobile-cta" href="#lista-espera"><span>Únete a la lista de espera<small>Gratis · Beta privada por turnos</small></span></a>
 
 <footer>
   <div class="wrap foot">
@@ -816,7 +876,7 @@
         <svg class="logo-mark" viewBox="0 0 42 34" aria-hidden="true"><path d="M1 2h9l5 19L20 8l5 13 5-19h11L30 32h-8l-4-11-4 11H6z" fill="#8b5cf6"/></svg>
         <span>WizDeck</span>
       </a>
-      <p class="legal">Proyecto independiente, sin afiliación con ASUS, ROG, Xbox ni Microsoft. Todas las marcas y carátulas pertenecen a sus respectivos dueños. Las capturas son de la Beta actual, con carátulas y nombres reales.</p>
+      <p class="legal">Proyecto independiente, sin afiliación con ASUS, ROG, Xbox ni Microsoft. Todas las marcas y carátulas pertenecen a sus respectivos dueños. Las capturas son de la Beta, con carátulas y nombres reales; el panel WizHUD mostrado es de la v0.7.68 y la Beta actual en pruebas es la v0.7.69.</p>
     </div>
     <nav class="foot-links" aria-label="Enlaces">
       <a href="#biblioteca">Biblioteca</a>
@@ -851,7 +911,7 @@
   /* pestañas WizHUD con recortes reales */
   var hudViews={
     rendimiento:{src:"assets/web/wizhud-rendimiento.jpg?v=20261220",alt:"Captura real de WizHUD en Rendimiento, con el perfil de energía."},
-    pantalla:{src:"assets/web/wizhud-pantalla.jpg?v=20261220",alt:"Captura real del panel WizHUD en la sección Mando, con las luces RGB y el remapeo."},
+    pantalla:{src:"assets/web/wizhud-pantalla.jpg?v=20261220",alt:"Captura real del panel WizHUD en la sección Pantalla, con frecuencia, resolución y superresolución."},
     mando:{src:"assets/web/wizhud-mando.jpg?v=20261220",alt:"Captura real de WizHUD en Mando, con el dibujo de la consola y sus controles."},
     rgb:{src:"assets/web/wizhud-mando.jpg?v=20261220",alt:"Captura real de WizHUD con los colores RGB de los sticks."},
     musica:{src:"assets/web/wizmusic.jpg?v=20261220",alt:"Captura real de WizHUD en Música, con el reproductor."}
@@ -1035,11 +1095,32 @@
 
 <script>
 (function(){
-  var cta=document.getElementById("mobile-cta"),form=document.getElementById("lista-espera");
-  if(!cta||!form||!("IntersectionObserver" in window))return;
-  new IntersectionObserver(function(es){
-    cta.classList.toggle("oculto",es[0].isIntersecting);
-  },{threshold:.08}).observe(form);
+  var cta=document.getElementById("mobile-cta");
+  var heroCta=document.querySelector(".hero-cta");
+  var film=document.getElementById("film");
+  var form=document.getElementById("lista-espera");
+  var footer=document.querySelector("footer");
+  if(!cta||!heroCta)return;
+  function visible(el){
+    if(!el)return false;
+    var r=el.getBoundingClientRect();
+    return r.bottom>0&&r.top<window.innerHeight;
+  }
+  var ticking=false;
+  function update(){
+    ticking=false;
+    var pasadoHero=heroCta.getBoundingClientRect().bottom<72;
+    var taparia=visible(film)||visible(form)||visible(footer);
+    cta.classList.toggle("oculto",!(pasadoHero&&!taparia));
+  }
+  function onScroll(){
+    if(ticking)return;
+    ticking=true;
+    requestAnimationFrame(update);
+  }
+  window.addEventListener("scroll",onScroll,{passive:true});
+  window.addEventListener("resize",onScroll);
+  update();
 })();
 </script>
 </body>
