@@ -137,13 +137,21 @@
   .film-scene .scene-text h2{margin:10px 0 0;font-size:clamp(2rem,5.4vw,4rem);letter-spacing:-.03em;font-weight:900;line-height:1.02}
 
   /* vídeo dentro de la consola aprobada */
-  .console-video{position:relative;width:100%;max-width:1180px;margin:0 auto;line-height:0}
-  .console-video>img{width:100%;max-width:none;max-height:none;display:block;object-fit:fill;border-radius:24px;
-    border:1px solid rgba(140,175,255,.35);box-shadow:0 44px 110px rgba(0,0,0,.7),0 0 70px rgba(63,120,255,.2)}
-  .console-video>video{position:absolute;left:29.58%;top:23.61%;width:40.83%;height:40.28%;
-    max-width:none;max-height:none;object-fit:cover;border:0;border-radius:3px;box-shadow:none;background:#000}
-  .media .console-video{max-width:none}
-  .media .console-video>img{border:0;border-radius:0;box-shadow:none}
+  .console-video{position:relative;width:100%;max-width:1180px;aspect-ratio:5/3;margin:0 auto;line-height:0;
+    overflow:hidden;border-radius:24px;border:1px solid rgba(140,175,255,.35);
+    box-shadow:0 44px 110px rgba(0,0,0,.7),0 0 70px rgba(63,120,255,.2);background:#050816}
+  .film-scene .console-video{width:min(100%,1180px,113.333vh)}
+  .console-video>img{position:absolute;inset:0;width:100%!important;height:100%!important;
+    max-width:none!important;max-height:none!important;display:block;object-fit:fill;border:0;
+    border-radius:inherit;box-shadow:none}
+  .film-scene .console-video>video,.media .console-video>video,.console-video>video{
+    position:absolute;left:29.58%;top:23.61%;width:40.83%!important;height:40.28%!important;
+    max-width:none!important;max-height:none!important;display:block;object-fit:fill;border:0;
+    border-radius:3px;box-shadow:none;background:#000}
+  .console-video>video::-webkit-media-controls-start-playback-button,
+  .console-video>video::-webkit-media-controls-overlay-play-button{
+    display:none!important;-webkit-appearance:none}
+  .media .console-video{max-width:none;border:0;border-radius:0;box-shadow:none}
   .player{position:absolute;left:50%;transform:translateX(-50%);bottom:max(26px,env(safe-area-inset-bottom,0px));
     z-index:5;display:flex;align-items:center;gap:8px;padding:10px 12px 10px 22px;border-radius:999px;
     border:1px solid var(--line);background:rgba(7,10,28,.78);backdrop-filter:blur(16px);
@@ -451,7 +459,7 @@
       </div>
       <div class="film-scene" data-name="Jugar">
         <div class="scene-text"><p>Juega</p><h2>Le das a Jugar y ya está.</h2></div>
-        <div class="console-video"><img src="assets/consola-wizdeck.jpg" alt="ROG Xbox Ally X con WizDeck en pantalla" loading="lazy" /><video src="assets/jugar-wizdeck-consola.mp4" poster="assets/jugar-consola-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo real de WizDeck: eliges un juego, le das a Jugar y en partida abres WizHUD con un botón."></video></div>
+        <div class="console-video"><img src="assets/consola-wizdeck.jpg?v=20261220-0350" alt="ROG Xbox Ally X con WizDeck en pantalla" loading="lazy" /><video src="assets/jugar-wizdeck-consola.mp4?v=20261220-0350" poster="assets/jugar-consola-poster.jpg?v=20261220-0350" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="Vídeo real de WizDeck: eliges un juego, le das a Jugar y en partida abres WizHUD con un botón."></video></div>
       </div>
       <div class="film-scene" data-name="WizHUD">
         <div class="scene-text"><p>En partida</p><h2>Un botón y lo tienes a mano.</h2></div>
@@ -528,7 +536,7 @@
         <p class="sub">Esto es lo que más se nota en el día a día: cada juego guarda su perfil —energía, resolución y escalado— y al darle a Jugar se aplica solo. Sin menús, sin acordarte de qué tocaste la última vez. Al salir, todo vuelve a como estaba. Las guías y novedades están en la ficha, pero solo si las pides tú.</p>
       </div>
       <figure class="media reveal" style="margin-left:0;margin-right:0">
-        <div class="console-video"><img src="assets/consola-wizdeck.jpg" alt="ROG Xbox Ally X con WizDeck en pantalla" loading="lazy" /><video src="assets/jugar-wizdeck-consola.mp4" poster="assets/jugar-consola-poster.jpg" controls muted loop playsinline preload="none" aria-label="Vídeo real de WizDeck: eliges un juego, le das a Jugar y en partida abres WizHUD con un botón."></video></div>
+        <div class="console-video"><img src="assets/consola-wizdeck.jpg?v=20261220-0350" alt="ROG Xbox Ally X con WizDeck en pantalla" loading="lazy" /><video src="assets/jugar-wizdeck-consola.mp4?v=20261220-0350" poster="assets/jugar-consola-poster.jpg?v=20261220-0350" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="Vídeo real de WizDeck: eliges un juego, le das a Jugar y en partida abres WizHUD con un botón."></video></div>
       </figure>
       <p class="caption">El perfil Recomendado se aplica solo. Y si un día tocas algo a mano, manda lo tuyo: pasa a Manual y WizDeck no te lo pisa.</p>
     </div>
@@ -902,20 +910,29 @@
 (function(){
   var vids=document.querySelectorAll('.console-video video');
   var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function play(v){
+    if(reduced || document.hidden){ return; }
+    v.muted=true; v.defaultMuted=true; v.playsInline=true;
+    var p=v.play(); if(p && p.catch){ p.catch(function(){}); }
+  }
   vids.forEach(function(v){
-    if(reduced){ v.removeAttribute("autoplay"); v.pause(); }
+    v.removeAttribute("controls"); v.muted=true; v.defaultMuted=true; v.playsInline=true;
+    if(reduced){ v.removeAttribute("autoplay"); v.pause(); return; }
+    v.addEventListener("loadeddata",function(){ play(v); });
+    v.addEventListener("canplay",function(){ play(v); });
   });
   if("IntersectionObserver" in window && !reduced){
     var io=new IntersectionObserver(function(entries){
       entries.forEach(function(e){
-        var v=e.target;
-        if(!v.hasAttribute("controls")){
-          if(e.isIntersecting){ v.play().catch(function(){}); } else { v.pause(); }
-        }
+        if(e.isIntersecting){ play(e.target); } else { e.target.pause(); }
       });
-    },{threshold:0.25});
+    },{threshold:0.05});
     vids.forEach(function(v){ io.observe(v); });
   }
+  document.addEventListener("visibilitychange",function(){
+    if(!document.hidden){ vids.forEach(play); }
+  });
+  window.addEventListener("pageshow",function(){ vids.forEach(play); });
 })();
 </script>
 </body>
