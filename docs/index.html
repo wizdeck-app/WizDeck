@@ -642,9 +642,9 @@
       <div>
         <span class="tag">Lista de espera</span>
         <h2 id="lista-espera-title">Cómo entrar</h2>
-        <p class="lead">La lista es por correo y en nuestro dominio, wizdeck.es. Nada de cuentas de GitHub ni listas públicas con tu nombre. El registro se abrirá en cuanto esté activo el correo de confirmación; hasta entonces no guardamos ningún correo. Sin fechas prometidas: cuando te toque, te escribimos.</p>
+        <p class="lead">La lista es por correo y en nuestro dominio, wizdeck.es. Nada de cuentas de GitHub ni listas públicas con tu nombre. Déjanos tu correo, confirma el mensaje que te enviamos y tu sitio queda guardado. Sin fechas prometidas: cuando te toque, te escribimos con tu código personal de acceso.</p>
         <ol class="steps">
-          <li><span class="num">1</span><div><b>Únete</b><span>Cuando se abra el registro, déjanos tu correo, tu consola y qué quieres probar.</span></div></li>
+          <li><span class="num">1</span><div><b>Únete</b><span>Déjanos tu correo, tu consola y qué quieres probar, y confirma el correo que te enviamos.</span></div></li>
           <li><span class="num">2</span><div><b>Te avisamos por correo</b><span>El aviso llegará a tu bandeja, sin cuentas de GitHub ni registros públicos.</span></div></li>
           <li><span class="num">3</span><div><b>Pruebas cuando te toque</b><span>Cuando llegue tu turno, te escribiremos a ese correo.</span></div></li>
         </ol>
@@ -653,22 +653,23 @@
 
       <form class="wait-form" id="waitlist-form" novalidate>
         <p class="form-alert" id="waitlist-alert" role="alert" tabindex="-1" hidden></p>
-        <p class="form-alert" role="note">Registro aún no activo: se abrirá muy pronto en wizdeck.es. Todavía no escribas tu correo aquí, porque aún no se guardaría.</p>
 
         <div class="form-field">
           <label for="waitlist-email">Tu correo</label>
-          <input id="waitlist-email" disabled name="correo" type="email" autocomplete="email" inputmode="email" placeholder="tu@correo.com" aria-required="true" aria-describedby="waitlist-email-error" />
+          <input id="waitlist-email" name="email" required type="email" autocomplete="email" inputmode="email" placeholder="tu@correo.com" aria-required="true" aria-describedby="waitlist-email-error" />
           <p class="field-error" id="waitlist-email-error" hidden>Escribe un correo válido para poder avisarte.</p>
         </div>
 
         <div class="form-field">
           <label for="waitlist-console">Tu consola</label>
-          <select id="waitlist-console" disabled name="consola" aria-required="true" aria-describedby="waitlist-console-error">
+          <select id="waitlist-console" name="model" required aria-required="true" aria-describedby="waitlist-console-error">
             <option value="">Selecciona tu consola</option>
-            <option value="ROG Xbox Ally X">ROG Xbox Ally X</option>
-            <option value="ROG Ally X">ROG Ally X</option>
-            <option value="ROG Ally">ROG Ally</option>
-            <option value="Otra ASUS ROG Ally">Otra ASUS ROG Ally</option>
+            <option value="rc73xa">ROG Xbox Ally X</option>
+            <option value="rc73ya">ROG Xbox Ally</option>
+            <option value="rc72la">ROG Ally X (2024)</option>
+            <option value="rc71l">ROG Ally / Ally X (2023-2024)</option>
+            <option value="otra">Otra handheld ASUS</option>
+            <option value="no-tengo">Aún no tengo ninguna</option>
           </select>
           <p class="field-error" id="waitlist-console-error" hidden>Elige tu consola para que sepamos qué modelo tienes.</p>
         </div>
@@ -676,26 +677,24 @@
         <fieldset class="form-field">
           <legend>Qué quieres</legend>
           <div class="choice-grid">
-            <label class="choice"><input type="radio" name="interes" value="Probar la Beta" checked disabled /> Probar la Beta</label>
-            <label class="choice"><input type="radio" name="interes" value="Solo novedades" disabled /> Solo novedades</label>
+            <label class="choice"><input type="radio" name="interest" value="beta" checked /> Probar la Beta</label>
+            <label class="choice"><input type="radio" name="interest" value="novedades" /> Solo novedades</label>
           </div>
         </fieldset>
 
         <div class="form-field">
-          <label for="waitlist-comment">Algo que quieras contarnos (opcional)</label>
-          <textarea id="waitlist-comment" disabled name="comentario" maxlength="500" placeholder="Por ejemplo: qué juegas o qué te gustaría ver en WizDeck"></textarea>
-        </div>
-
-        <div class="form-field">
           <label class="consent" for="waitlist-consent">
-            <input id="waitlist-consent" type="checkbox" disabled aria-required="true" aria-describedby="waitlist-consent-error" />
+            <input id="waitlist-consent" type="checkbox" name="consent" required aria-required="true" aria-describedby="waitlist-consent-error" />
             <span>Acepto que WizDeck use mi correo y estos datos solo para avisarme de la lista de espera.</span>
           </label>
           <p class="field-error" id="waitlist-consent-error" hidden>Marca esta casilla para que podamos avisarte por correo.</p>
         </div>
 
-        <button class="btn" type="submit" disabled>Registro aún no activo</button>
-        <p class="privacy">Cuando se abra, será gratis y tu correo no se publicará ni se compartirá: solo se usará para avisarte cuando te toque, y podrás pedir que lo borremos.</p>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAG4XzDeB7YiOHbWm" data-theme="dark"></div>
+        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+        <button class="btn" type="submit">Únete a la lista de espera</button>
+        <p class="privacy">Es gratis y tu correo no se publicará ni se compartirá: solo se usará para avisarte cuando te toque, y podrás darte de baja desde cualquier correo.</p>
         <p class="form-status" id="waitlist-status" aria-live="polite" hidden></p>
       </form>
     </section>
@@ -890,8 +889,30 @@
         return;
       }
       waitAlert.hidden=true;
-      waitStatus.textContent="El registro por correo aún no está activado: no se ha guardado ni enviado tu correo. Vuelve muy pronto a wizdeck.es para quedar en la lista.";
+      waitStatus.textContent="Enviando…";
       waitStatus.hidden=false;
+      var btn=waitForm.querySelector('button[type="submit"]');
+      btn.disabled=true;
+      fetch("https://api.wizdeck.es/api/waitlist",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+          email:emailInput.value.trim(),
+          model:consoleSelect.value,
+          interest:(waitForm.querySelector('input[name="interest"]:checked')||{}).value||"beta",
+          consent:consent.checked,
+          website:(waitForm.querySelector('input[name="website"]')||{}).value||"",
+          turnstileToken:(waitForm.querySelector('[name="cf-turnstile-response"]')||{}).value||""
+        })
+      }).then(function(r){return r.json().catch(function(){return{}}).then(function(o){return{ok:r.ok,o:o}})})
+      .then(function(res){
+        waitStatus.textContent=res.ok
+          ? (res.o.message||"Revisa tu correo para confirmar tu sitio.")
+          : (res.o.error||"Algo ha fallado. Inténtalo otra vez.");
+        if(res.ok){waitForm.reset();if(window.turnstile)turnstile.reset();}
+      }).catch(function(){
+        waitStatus.textContent="Sin conexión con la lista. Inténtalo en unos minutos.";
+      }).finally(function(){btn.disabled=false;});
     });
   }
 
