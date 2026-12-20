@@ -595,7 +595,7 @@
         </div>
       </div>
       <figure class="media reveal" style="margin-left:0;margin-right:0">
-        <img class="gal-shot" id="gal-shot" width="1600" height="900" decoding="async" src="assets/web/wiz-immersion.jpg?v=20261220-1630" alt="Pantalla de inicio de WizDeck con un juego destacado" />
+        <img class="gal-shot" id="gal-shot" width="1600" height="900" decoding="async" src="assets/web/wiz-immersion.jpg?v=20261220-1715" alt="Pantalla de inicio de WizDeck con un juego destacado" />
       </figure>
       <p class="caption" id="gal-caption" aria-live="polite">Inicio: el juego que quieras, en grande. Tus recientes, justo debajo.</p>
     </div>
@@ -616,7 +616,7 @@
         </div>
       </div>
       <figure class="media reveal" style="margin-left:0;margin-right:0">
-        <img class="gal-shot" id="des-shot" width="1600" height="900" loading="lazy" decoding="async" src="assets/web/wiz-immersion.jpg?v=20261220-1630" alt="Wiz Immersion: un juego en grande y los recientes debajo" />
+        <img class="gal-shot" id="des-shot" width="1600" height="900" loading="lazy" decoding="async" src="assets/web/wiz-immersion.jpg?v=20261220-1715" alt="Wiz Immersion: un juego en grande y los recientes debajo" />
       </figure>
       <p class="caption" id="des-caption" aria-live="polite">Wiz Immersion: un juego a pantalla completa y tus recientes debajo para cambiar al momento.</p>
     </div>
@@ -686,13 +686,12 @@
       <div class="reveal">
         <p class="label">Vídeo</p>
         <h2>Míralo en marcha.</h2>
-        <p class="sub">Eliges un juego, le das a Jugar y en partida abres WizHUD con un botón. Estamos montando un vídeo un poco más largo, de 45 a 60 segundos, con este mismo material.</p>
+        <p class="sub">Así se mueve WizDeck con el mando: eliges un juego, le das a Jugar y en partida abres WizHUD con un botón.</p>
       </div>
       <figure class="media reveal" style="margin-left:0;margin-right:0">
         <div class="console-video"><img src="assets/consola-wizdeck.jpg?v=20261220-0350" alt="ROG Xbox Ally X con WizDeck en pantalla" loading="lazy" decoding="async" /><video src="assets/jugar-wizdeck-navegacion.mp4?v=20261220-0400" poster="assets/jugar-navegacion-poster.jpg?v=20261220-0400" controls autoplay muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Vídeo de WizDeck: elegir un juego, jugar y abrir WizHUD en partida"></video></div>
         <div class="video-controls"><button type="button" id="video-toggle" aria-label="Pausar el vídeo">Pausar</button><input type="range" id="video-progress" min="0" max="100" step="0.1" value="0" aria-label="Progreso del vídeo" /><output id="video-time" aria-live="off">0:00 / 0:26</output></div>
       </figure>
-      <p class="caption">Vídeo de 26 segundos. El largo, de 45 a 60, está en montaje.</p>
     </div>
   </section>
 
@@ -861,18 +860,18 @@
 <script>
 (function(){
   var galViews={
-    inicio:{src:"assets/web/wiz-immersion.jpg?v=20261220-1630",alt:"Pantalla de inicio de WizDeck con un juego destacado",cap:"Inicio: el juego que quieras, en grande. Tus recientes, justo debajo."},
-    biblioteca:{src:"assets/web/biblioteca.jpg?v=20261220-1700",alt:"Biblioteca de WizDeck con tus juegos y filtros por tienda",cap:"Biblioteca: todos tus juegos juntos, con filtros por tienda e instalados."},
+    inicio:{src:"assets/web/wiz-immersion.jpg?v=20261220-1715",alt:"Pantalla de inicio de WizDeck con un juego destacado",cap:"Inicio: el juego que quieras, en grande. Tus recientes, justo debajo."},
+    biblioteca:{src:"assets/web/biblioteca.jpg?v=20261220-1715",alt:"Biblioteca de WizDeck con tus juegos y filtros por tienda",cap:"Biblioteca: todos tus juegos juntos, con filtros por tienda e instalados."},
     wizhud:{src:"assets/web/wizhud-inicio-ampliado.jpg?v=20261220-1700",alt:"WizHUD abierto encima del juego",cap:"WizHUD se abre encima del juego. Ajustas lo que sea y sigues jugando."},
     wizmusic:{src:"assets/web/wizmusic-ampliado.jpg?v=20261220-1700",alt:"WizMusic con tu música y la cola de reproducción",cap:"WizMusic: tu música y tus podcasts, sin salir del juego."},
-    gameview:{src:"assets/web/gameview.jpg?v=20261220-1700",alt:"Ficha de un juego en WizDeck",cap:"GameView: la ficha de cada juego. Las guías solo aparecen si las pides."},
+    gameview:{src:"assets/web/gameview.jpg?v=20261220-1715",alt:"Ficha de un juego en WizDeck",cap:"GameView: la ficha de cada juego. Las guías solo aparecen si las pides."},
     perfiles:{src:"assets/web/perfiles.jpg?v=20261220-1700",alt:"Ajustes de perfil de un juego",cap:"Perfiles: la energía de tu consola, ajustada a tu gusto."}
   };
   var desViews={
-    immersion:{src:"assets/web/wiz-immersion.jpg?v=20261220-1630",alt:"Wiz Immersion: un juego en grande y los recientes debajo",cap:"Wiz Immersion: un juego a pantalla completa y tus recientes debajo para cambiar al momento."},
-    grid:{src:"assets/web/wiz-grid.jpg?v=20261220-1630",alt:"Wiz Grid: carátulas en rejilla con filtros a la izquierda",cap:"Wiz Grid: toda tu colección en rejilla, con filtros por tienda, favoritos e instalados."},
-    library:{src:"assets/web/wiz-library.jpg?v=20261220-1630",alt:"Wiz Library: filas de juegos por categorías",cap:"Wiz Library: filas para seguir jugando, favoritos, instalados y cada tienda."},
-    focus:{src:"assets/web/wiz-focus.jpg?v=20261220-1630",alt:"Wiz Focus: lista a la izquierda y portada en grande",cap:"Wiz Focus: lista a la izquierda y el juego en grande a la derecha, con todo a mano."}
+    immersion:{src:"assets/web/wiz-immersion.jpg?v=20261220-1715",alt:"Wiz Immersion: un juego en grande y los recientes debajo",cap:"Wiz Immersion: un juego a pantalla completa y tus recientes debajo para cambiar al momento."},
+    grid:{src:"assets/web/wiz-grid.jpg?v=20261220-1715",alt:"Wiz Grid: carátulas en rejilla con filtros a la izquierda",cap:"Wiz Grid: toda tu colección en rejilla, con filtros por tienda, favoritos e instalados."},
+    library:{src:"assets/web/wiz-library.jpg?v=20261220-1715",alt:"Wiz Library: filas de juegos por categorías",cap:"Wiz Library: filas para seguir jugando, favoritos, instalados y cada tienda."},
+    focus:{src:"assets/web/wiz-focus.jpg?v=20261220-1715",alt:"Wiz Focus: lista a la izquierda y portada en grande",cap:"Wiz Focus: lista a la izquierda y el juego en grande a la derecha, con todo a mano."}
   };
   function switcher(attr,views,shotId,capId){
     var shot=document.getElementById(shotId),cap=document.getElementById(capId);
