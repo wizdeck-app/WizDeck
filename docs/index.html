@@ -476,6 +476,28 @@
     .video-controls{gap:10px;padding:10px 12px;border-radius:20px}
     .video-controls button{min-width:96px;padding:10px 12px}
   }
+
+  /* escritorio 2026-12-20: consola completa, menú legible, menos hueco */
+  @media (min-width:981px){
+    .bar{max-width:1400px;min-height:84px;padding:0 36px}
+    .logo{font-size:1.75rem}
+    nav.main{gap:38px}
+    nav.main a{font-size:1.08rem}
+    .cover-wrap{max-width:1400px;padding:34px 36px 40px}
+    .hero{grid-template-columns:minmax(400px,.82fr) minmax(0,1.35fr);gap:40px;min-height:0}
+    .hero-copy{padding:0}
+    .hero h1{font-size:clamp(4.4rem,5.6vw,6.2rem)}
+    .hero-console{align-self:center}
+    .hero-console::before{inset:18% 10% 2%;filter:blur(46px);opacity:.75}
+    .hero-console img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:24px}
+    .wrap{max-width:1280px}
+    .gal-shot,.des-shot{width:100%}
+  }
+  @media (min-width:981px) and (max-width:1180px){
+    nav.main{gap:22px}
+    nav.main a{font-size:1rem}
+    .hero{grid-template-columns:minmax(340px,.85fr) minmax(0,1.25fr);gap:26px}
+  }
 </style>
 
 <script type="application/ld+json">
@@ -613,10 +635,9 @@
           <li>Todo con el mando. Nada de ratón.</li>
           <li>Y si algo no está probado en tu modelo de Ally, te lo dice. Sin inventar.</li>
         </ul>
-        <p class="note">La integración con Muse está <strong>en desarrollo</strong>. Hasta que funcione en la consola, no la vendemos como si estuviera.</p>
       </div>
       <figure class="media panel-media reveal">
-        <img src="assets/web/wizhud-rendimiento.jpg?v=20261220" alt="WizHUD en la parte de rendimiento" loading="lazy" decoding="async" />
+        <img src="assets/web/wizhud-rendimiento.jpg?v=20261220-1700" alt="WizHUD en la parte de rendimiento" loading="lazy" decoding="async" />
       </figure>
     </div>
   </section>
@@ -625,7 +646,7 @@
   <section class="chapter" id="wizmusic">
     <div class="wrap split rev">
       <figure class="media panel-media reveal">
-        <img src="assets/web/wizmusic-panel.jpg?v=20261220-1645" alt="WizMusic dentro de WizHUD" loading="lazy" decoding="async" />
+        <img src="assets/web/wizmusic-panel.jpg?v=20261220-1700" alt="WizMusic dentro de WizHUD" loading="lazy" decoding="async" />
       </figure>
       <div class="reveal">
         <p class="label">WizMusic</p>
@@ -654,7 +675,7 @@
         <article class="card6 reveal"><h3>Perfiles por juego</h3><p>Cada juego guarda su energía, resolución y escalado. Le das a Jugar y se aplica solo. Al salir, todo vuelve a su sitio.</p><span class="state">En la Beta</span></article>
         <article class="card6 reveal"><h3>Control de rendimiento</h3><p>Perfiles de energía y escalado pensados para la Ally. El ajuste fino se sigue probando modelo a modelo.</p><span class="state dev">En validación</span></article>
         <article class="card6 reveal"><h3>Modo consola</h3><p>Enciendes y estás en WizDeck. Todo con el mando, y al despertar sigues donde lo dejaste.</p><span class="state">En la Beta</span></article>
-        <article class="card6 reveal"><h3>Integración con Muse</h3><p>Estamos en ello, pero aún no está en la Beta. Cuando funcione, lo verás aquí.</p><span class="state dev">En desarrollo</span></article>
+        <article class="card6 reveal"><h3>Capturas y clips</h3><p>Foto del juego al momento y grabación con Game Bar, sin salir de la partida.</p><span class="state">En la Beta</span></article>
       </div>
     </div>
   </section>
@@ -841,11 +862,11 @@
 (function(){
   var galViews={
     inicio:{src:"assets/web/wiz-immersion.jpg?v=20261220-1630",alt:"Pantalla de inicio de WizDeck con un juego destacado",cap:"Inicio: el juego que quieras, en grande. Tus recientes, justo debajo."},
-    biblioteca:{src:"assets/web/wiz-grid.jpg?v=20261220-1630",alt:"Biblioteca de WizDeck con las carátulas en rejilla",cap:"Biblioteca: todos tus juegos juntos. Filtra por tienda, favoritos o instalados."},
-    wizhud:{src:"assets/web/wizhud-inicio-ampliado.jpg?v=20261220-1645",alt:"WizHUD abierto encima del juego",cap:"WizHUD se abre encima del juego. Ajustas lo que sea y sigues jugando."},
-    wizmusic:{src:"assets/web/wizmusic-ampliado.jpg?v=20261220-1645",alt:"WizMusic con tu música y la cola de reproducción",cap:"WizMusic: tu música y tus podcasts, sin salir del juego."},
-    gameview:{src:"assets/web/gameview.jpg?v=20261220-1630",alt:"Ficha de un juego en WizDeck",cap:"GameView: la ficha de cada juego. Las guías solo aparecen si las pides."},
-    perfiles:{src:"assets/web/perfiles.jpg?v=20261220-1630",alt:"Ajustes de perfil de un juego",cap:"Perfiles: energía, resolución y escalado guardados para cada juego."}
+    biblioteca:{src:"assets/web/biblioteca.jpg?v=20261220-1700",alt:"Biblioteca de WizDeck con tus juegos y filtros por tienda",cap:"Biblioteca: todos tus juegos juntos, con filtros por tienda e instalados."},
+    wizhud:{src:"assets/web/wizhud-inicio-ampliado.jpg?v=20261220-1700",alt:"WizHUD abierto encima del juego",cap:"WizHUD se abre encima del juego. Ajustas lo que sea y sigues jugando."},
+    wizmusic:{src:"assets/web/wizmusic-ampliado.jpg?v=20261220-1700",alt:"WizMusic con tu música y la cola de reproducción",cap:"WizMusic: tu música y tus podcasts, sin salir del juego."},
+    gameview:{src:"assets/web/gameview.jpg?v=20261220-1700",alt:"Ficha de un juego en WizDeck",cap:"GameView: la ficha de cada juego. Las guías solo aparecen si las pides."},
+    perfiles:{src:"assets/web/perfiles.jpg?v=20261220-1700",alt:"Ajustes de perfil de un juego",cap:"Perfiles: la energía de tu consola, ajustada a tu gusto."}
   };
   var desViews={
     immersion:{src:"assets/web/wiz-immersion.jpg?v=20261220-1630",alt:"Wiz Immersion: un juego en grande y los recientes debajo",cap:"Wiz Immersion: un juego a pantalla completa y tus recientes debajo para cambiar al momento."},
