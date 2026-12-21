@@ -916,7 +916,7 @@
         <p class="sub">Así se mueve WizDeck con el mando: recorre Fénix y Nova, de carátula en carátula, sin salir de tu pantalla de inicio.</p>
       </div>
       <figure class="media reveal" style="margin-left:0;margin-right:0">
-        <div class="console-video"><img src="assets/consola-wizdeck.jpg?v=20261220-0350" alt="ROG Xbox Ally X con WizDeck en pantalla" loading="lazy" decoding="async" /><video src="assets/jugar-wizdeck-web-movimiento.mp4?v=20261221-1625" poster="assets/jugar-web-movimiento-poster.jpg?v=20261221-1625" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="Vídeo de WizDeck en marcha: navegación por los inicios Fénix y Nova"></video></div>
+        <div class="console-video"><img src="assets/consola-wizdeck.jpg?v=20261220-0350" alt="ROG Xbox Ally X con WizDeck en pantalla" loading="lazy" decoding="async" /><video data-src="assets/jugar-wizdeck-web-movimiento.mp4?v=20261221-1625" poster="assets/jugar-web-movimiento-poster.jpg?v=20261221-1625" muted loop playsinline preload="none" disablepictureinpicture aria-label="Vídeo de WizDeck en marcha: navegación por los inicios Fénix y Nova"></video></div>
         <div class="video-controls"><button type="button" id="video-toggle" aria-label="Reproducir el vídeo">Reproducir</button><input type="range" id="video-progress" min="0" max="100" step="0.1" value="0" aria-label="Progreso del vídeo" /><output id="video-time" aria-live="off">0:00 / 0:19</output><button type="button" id="video-full">Verlo entero</button></div>
       </figure>
     </div>
@@ -1268,8 +1268,8 @@
 </script>
 <script>
 (function(){
-  var v=document.querySelector('.console-video video');
-  var box=document.querySelector('.console-video');
+  var v=document.querySelector('#video .console-video video');
+  var box=document.querySelector('#video .console-video');
   var toggle=document.getElementById("video-toggle"),prog=document.getElementById("video-progress"),out=document.getElementById("video-time");
   if(!v)return;
   var manualPause=false,inView=false,retryTimer=null;
@@ -1471,7 +1471,7 @@
     var W=0,H=0,parts=[],running=false,visible=true;
     function resize(){
       var r=canvas.parentElement.getBoundingClientRect();
-      var dpr=Math.min(1.5,window.devicePixelRatio||1);
+      var dpr=Math.min(window.innerWidth<700?1:1.5,window.devicePixelRatio||1);
       W=r.width;H=r.height;
       canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
       ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -1496,8 +1496,7 @@
         ctx.beginPath();
         ctx.arc(p.x,p.y,p.r,0,6.283);
         ctx.fillStyle="rgba("+p.c+","+a.toFixed(3)+")";
-        ctx.shadowColor="rgba("+p.c+",.8)";ctx.shadowBlur=8;
-        ctx.fill();ctx.shadowBlur=0;
+        ctx.fill();
       }
       requestAnimationFrame(draw);
     }
@@ -1558,7 +1557,7 @@
   }
   /* vídeo entero a pantalla completa */
   var full=document.getElementById("video-full");
-  var vid=document.querySelector(".console-video video");
+  var vid=document.querySelector("#video .console-video video");
   if(full&&vid){
     full.addEventListener("click",function(){
       if(vid.requestFullscreen){vid.requestFullscreen().catch(function(){ if(vid.webkitEnterFullscreen)vid.webkitEnterFullscreen(); });}
@@ -1649,6 +1648,14 @@
       new IntersectionObserver(function(es){ es.forEach(function(e){ e.isIntersecting?play():stop(); }); }).observe(face);
     } else play();
   })();
+</script>
+<script>
+(function(){var v=document.querySelector('#video .console-video video');if(!v||!v.dataset.src)return;
+function load(){if(v.dataset.src){v.src=v.dataset.src;delete v.dataset.src;v.load();}}
+if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){if(es[0].isIntersecting){load();o.disconnect();}},{rootMargin:'600px'}).observe(v);}else load();
+var hero=document.querySelector('.hero-console video');
+if(hero&&'IntersectionObserver' in window){new IntersectionObserver(function(es){if(es[0].isIntersecting){var p=hero.play();if(p&&p.catch)p.catch(function(){});}else hero.pause();},{threshold:0.05}).observe(hero);}
+})();
 </script>
 </body>
 </html>
