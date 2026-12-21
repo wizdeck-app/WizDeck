@@ -1089,18 +1089,10 @@
               <option value="rc73xa">ROG Xbox Ally X</option>
               <option value="rc73ya">ROG Xbox Ally</option>
               <option value="rc72la">ROG Ally X (2024)</option>
-              <option value="rc71l">ROG Ally / Ally X (2023-2024)</option>
-              <option value="otra">Otra Ally</option>
+              <option value="rc71l">ROG Ally (2023)</option>
+              <option value="otra">Otra Ally (escribe el modelo)</option>
             </optgroup>
-            <optgroup label="Otra handheld con Windows 11">
-              <option value="handheld-legion-go">Lenovo Legion Go</option>
-              <option value="handheld-msi-claw">MSI Claw</option>
-              <option value="handheld-ayaneo">AYANEO</option>
-              <option value="handheld-gpd-win">GPD Win</option>
-              <option value="handheld-onexplayer">OneXPlayer</option>
-              <option value="handheld-aokzoe">AOKZOE</option>
-              <option value="handheld-otra">Otra marca (escribe el modelo)</option>
-            </optgroup>
+            <option value="handheld-otra">Otra handheld con Windows 11 (escribe el modelo)</option>
             <option value="no-tengo">Aún no tengo ninguna</option>
           </select>
           <p class="field-error" id="waitlist-console-error" hidden>Elige tu consola, que necesitamos saber el modelo.</p>
@@ -1249,11 +1241,13 @@
     function syncDevice(){
       var v=consoleSelect.value;
       var handheld=v.indexOf("handheld-")===0;
-      deviceField.hidden=!handheld;
+      var needsDetail=handheld||v==="otra";
+      deviceField.hidden=!needsDetail;
       handheldNote.hidden=!handheld;
-      deviceOptional.hidden=(v==="handheld-otra");
-      deviceInput.required=(v==="handheld-otra");
-      if(!handheld){deviceInput.value="";markInvalid(deviceInput,deviceError,false);}
+      deviceOptional.hidden=needsDetail;
+      deviceInput.required=needsDetail;
+      deviceInput.placeholder=(v==="otra")?"Por ejemplo: ROG Ally RC71L":"Por ejemplo: Legion Go 2";
+      if(!needsDetail){deviceInput.value="";markInvalid(deviceInput,deviceError,false);}
     }
     var consent=document.getElementById("waitlist-consent");
     var consentError=document.getElementById("waitlist-consent-error");
@@ -1273,7 +1267,7 @@
       event.preventDefault();
       var emailInvalid=!emailInput.value.trim()||!emailInput.checkValidity();
       var consoleInvalid=!consoleSelect.value;
-      var deviceInvalid=consoleSelect.value==="handheld-otra"&&deviceInput.value.trim().length<2;
+      var deviceInvalid=(consoleSelect.value==="handheld-otra"||consoleSelect.value==="otra")&&deviceInput.value.trim().length<2;
       var consentInvalid=!consent.checked;
       markInvalid(emailInput,emailError,emailInvalid);
       markInvalid(consoleSelect,consoleError,consoleInvalid);
