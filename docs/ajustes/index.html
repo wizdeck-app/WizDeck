@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#04050e" />
+<meta name="description" content="Ajustes Ally, por WizDeck: busca cualquier juego y ajusta tu ROG Ally en un minuto. Potencia, resolución, FPS objetivo y escalador por modelo, gratis y sin cuenta." />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<link rel="canonical" href="https://wizdeck.es/ajustes/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Ajustes Ally · por WizDeck" />
+<meta property="og:description" content="¿A qué FPS quieres jugar? Ajusta tu Ally en un minuto, gratis y sin cuenta." />
+<meta property="og:url" content="https://wizdeck.es/ajustes/" />
+<title>Ajustes Ally · por WizDeck — ¿A qué FPS quieres jugar?</title>
+<style>
+  :root{--bg:#04050e;--panel:#0b1026;--panel2:#101736;--line:rgba(140,175,255,.28);--text:#f4f7ff;--muted:#b9c6ee;--faint:#8fa1d6;--cyan:#3fe0ff;--blue:#2563eb;--violet:#a855f7}
+  *{box-sizing:border-box}html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);
+    background:radial-gradient(900px 600px at 85% -10%,rgba(37,99,235,.35),transparent 60%),radial-gradient(800px 600px at -10% 30%,rgba(124,58,237,.28),transparent 60%),var(--bg)}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 18px 70px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0 6px}
+  .brand{display:flex;align-items:center;gap:9px;color:var(--text);text-decoration:none;font-weight:900;font-size:1.15rem}
+  .brand .w{font-size:1.7rem;line-height:1;background:linear-gradient(120deg,var(--violet),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .free{color:#9be7ff;font-weight:800}
+  h1{font-size:clamp(2.3rem,7vw,4.4rem);line-height:1.02;letter-spacing:-.03em;margin:26px 0 10px;max-width:14ch}
+  .sub{color:var(--muted);font-size:clamp(1.02rem,2.6vw,1.25rem);margin:0 0 26px;max-width:42ch}
+  .search{position:relative}
+  .search input{width:100%;padding:17px 20px;border-radius:16px;border:1px solid var(--line);background:rgba(10,14,36,.85);color:var(--text);font-size:1.05rem;outline:none}
+  .search input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(63,224,255,.25)}
+  .hint{color:var(--faint);font-size:.92rem;margin:10px 2px 0}
+  .controls{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px;margin:18px 0 8px}
+  select,.seg button,.mode button{font:inherit;font-weight:800;border-radius:999px;border:1px solid var(--line);background:rgba(16,23,54,.9);color:var(--text);padding:13px 14px;cursor:pointer;min-height:48px}
+  select{width:100%;appearance:none;text-align:center}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .seg button.on,.mode button.on{background:linear-gradient(120deg,#1d7bff,#2563eb);border-color:transparent;color:#fff}
+  .results{display:grid;gap:10px;margin:16px 0}
+  .result{display:flex;gap:14px;align-items:center;text-align:left;width:100%;padding:10px;border-radius:18px;border:1px solid var(--line);background:rgba(11,16,38,.88);color:var(--text);cursor:pointer;font:inherit}
+  .result:hover,.result:focus-visible{border-color:var(--cyan)}
+  .result img{width:132px;aspect-ratio:616/353;object-fit:cover;border-radius:12px;background:#141b3d;flex:0 0 auto}
+  .result b{font-size:1.05rem;line-height:1.25}
+  .result span{display:block;color:var(--faint);font-size:.9rem;margin-top:4px}
+  .featured{margin:26px 0 6px}
+  .featured h2{font-size:1.25rem;margin:0 0 12px}
+  .rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(210px,240px);gap:12px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+  .card{scroll-snap-align:start;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--panel);cursor:pointer;padding:0;color:var(--text);font:inherit;text-align:left}
+  .card img{width:100%;aspect-ratio:616/353;object-fit:cover;display:block;background:#141b3d}
+  .card b{display:block;padding:12px 14px 14px;font-size:.98rem;line-height:1.3}
+  .ficha{margin:28px 0;border:1px solid rgba(63,224,255,.45);border-radius:24px;overflow:hidden;background:linear-gradient(180deg,rgba(16,23,54,.95),rgba(8,11,30,.97));box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .hero{position:relative;aspect-ratio:21/9;background:#141b3d}
+  .hero img{width:100%;height:100%;object-fit:cover;display:block}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(5,7,20,.92))}
+  .hero h2{position:absolute;left:20px;right:20px;bottom:14px;z-index:2;margin:0;font-size:clamp(1.5rem,4.5vw,2.4rem);letter-spacing:-.02em;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+  .body{padding:18px}
+  .mode{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .stat{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:rgba(13,19,48,.8)}
+  .stat small{display:block;color:#9db4ea;font-weight:700;margin-bottom:5px}
+  .stat strong{font-size:clamp(1.15rem,3.4vw,1.55rem)}
+  .keys{margin:20px 0 0}.keys h3{color:#9be7ff;margin:0 0 8px;font-size:1.05rem}
+  .keys ul{margin:0;padding-left:20px;color:#e6ecff;line-height:1.55}
+  .seal{display:inline-flex;gap:8px;align-items:center;margin-top:18px;padding:9px 15px;border-radius:999px;border:1px solid var(--line);font-weight:800;background:rgba(10,14,36,.8)}
+  .note{color:var(--faint);margin:12px 0 0;line-height:1.5}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+  .btn{font:inherit;font-weight:900;border-radius:999px;padding:16px;border:1px solid var(--line);background:rgba(16,23,54,.95);color:var(--text);cursor:pointer;min-height:54px}
+  .btn.primary{background:linear-gradient(120deg,#1d7bff,#2563eb);border-color:transparent;color:#fff}
+  .cta{margin-top:26px;border:1px solid rgba(168,85,247,.55);border-radius:20px;padding:22px;text-align:center;background:rgba(28,16,58,.65)}
+  .cta b{font-size:1.25rem}.cta p{color:var(--muted);margin:8px 0 16px}
+  .cta a{display:inline-block;background:linear-gradient(120deg,#7c3aed,#2563eb);color:#fff;text-decoration:none;font-weight:900;padding:14px 26px;border-radius:999px}
+  footer{margin-top:44px;color:var(--faint);font-size:.9rem;line-height:1.6;border-top:1px solid rgba(140,175,255,.16);padding-top:20px}
+  footer a{color:#c9d6ff}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  @media (max-width:640px){.controls{grid-template-columns:1fr}.seg{grid-template-columns:1fr 1fr}.result img{width:104px}.hero{aspect-ratio:16/10}.actions{grid-template-columns:1fr 1fr}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="../"><span class="w">W</span><span>Ajustes Ally</span></a>
+    <span class="free">Gratis</span>
+  </header>
+
+  <h1>¿A qué FPS quieres jugar?</h1>
+  <p class="sub">Ajusta tu Ally en un minuto. Busca cualquier juego, elige tu modelo y copia el ajuste. Sin cuenta y sin inventar datos.</p>
+
+  <div class="search">
+    <label class="sr" for="q">Busca un juego</label>
+    <input id="q" type="search" placeholder="Busca un juego… Cyberpunk 2077" autocomplete="off" enterkeyhint="search" />
+  </div>
+  <p class="hint" id="hint">Cada juego aparece una sola vez, con su carátula real. Si no sale, escribe su nombre y crea la ficha igual.</p>
+
+  <div class="controls">
+    <label class="sr" for="modelo">Modelo de Ally</label>
+    <select id="modelo">
+      <option value="xbox-x">ROG Xbox Ally X</option>
+      <option value="xbox">ROG Xbox Ally</option>
+      <option value="ally-x">ROG Ally X (2024)</option>
+      <option value="ally">ROG Ally (2023)</option>
+    </select>
+    <div class="seg" role="group" aria-label="Cómo juegas">
+      <button type="button" id="btn-bateria" class="on">Batería</button>
+      <button type="button" id="btn-enchufado">Enchufado</button>
+    </div>
+    <label class="sr" for="exigencia">Exigencia del juego</label>
+    <select id="exigencia">
+      <option value="auto">Exigencia: automática</option>
+      <option value="1">Ligero</option>
+      <option value="2">Medio</option>
+      <option value="3">Exigente</option>
+      <option value="4">Muy exigente</option>
+    </select>
+  </div>
+
+  <div class="results" id="resultados" aria-live="polite"></div>
+
+  <section class="featured" aria-labelledby="destacados-titulo">
+    <h2 id="destacados-titulo">Para empezar</h2>
+    <div class="rail" id="destacados"></div>
+  </section>
+
+  <section class="ficha" id="ficha" aria-labelledby="ficha-titulo"></section>
+
+  <div class="cta">
+    <b>¿Quieres WizDeck en tu Ally?</b>
+    <p>Tu biblioteca entera en una pantalla, todo con el mando. Beta privada, gratis.</p>
+    <a href="../#lista-espera">Únete a la lista de espera</a>
+  </div>
+
+  <footer>
+    <p>Ajustes Ally es parte de <a href="../">WizDeck</a>. Los FPS son objetivo recomendado, no una medición: cada ficha lleva el sello «Recomendado para tu modelo» hasta probarla en una consola real. Carátulas y portadas de la tienda de cada juego.</p>
+    <p>Proyecto independiente, sin afiliación con ASUS, ROG, Xbox ni Microsoft. Las marcas y carátulas son de sus dueños. <a href="../privacidad.html">Privacidad</a> · <a href="../aviso-legal.html">Aviso legal</a></p>
+  </footer>
+</div>
+
+<script>
+"use strict";
+const API = "https://ajustes-api.wizdeck.es";
+const MODELOS = {
+  "xbox-x": { nombre:"ROG Xbox Ally X", silencio:13, rendimiento:17, turboBat:25, turboEnc:35, factor:1.0, autoSR:true },
+  "xbox":   { nombre:"ROG Xbox Ally", silencio:6, rendimiento:15, turboBat:20, turboEnc:20, factor:0.55, autoSR:false },
+  "ally-x": { nombre:"ROG Ally X (2024)", silencio:13, rendimiento:17, turboBat:25, turboEnc:30, factor:0.88, autoSR:false },
+  "ally":   { nombre:"ROG Ally (2023)", silencio:10, rendimiento:15, turboBat:25, turboEnc:30, factor:0.82, autoSR:false }
+};
+const DESTACADOS = [
+  { titulo:"Cyberpunk 2077", steam:"1091500", exigencia:4, idioma:"Voces y subtítulos en español", claves:["Sombras medias","Reflejos bajos","Densidad de gente media","Trazado de rayos apagado"] },
+  { titulo:"The Witcher 3: Wild Hunt", steam:"292030", exigencia:3, idioma:"Subtítulos en español", claves:["Sombras medias","Follaje medio","HairWorks apagado","Trazado de rayos apagado"] },
+  { titulo:"Baldur's Gate 3", steam:"1086940", exigencia:3, idioma:"Subtítulos en español", claves:["Sombras medias","Oclusión ambiental media","Multitud dinámica baja"] },
+  { titulo:"Elden Ring", steam:"1245620", exigencia:3, idioma:"Subtítulos en español", claves:["Sombras medias","Efectos medios","Trazado de rayos apagado","El juego limita a 60 FPS"] },
+  { titulo:"Resident Evil 4", steam:"2050650", exigencia:3, idioma:"Voces y subtítulos en español", claves:["Sombras medias","Reflejos apagados","Texturas altas","Trazado de rayos apagado"] },
+  { titulo:"Dead Island 2", steam:"934700", exigencia:3, idioma:"Subtítulos en español", claves:["Sombras medias","Efectos medios","Distancia de visión media"] },
+  { titulo:"Dying Light 2", steam:"534380", exigencia:4, idioma:"Voces y subtítulos en español", claves:["Sombras medias","Reflejos bajos","Trazado de rayos apagado","Distancia de visión media"] },
+  { titulo:"Forza Horizon 5", steam:"1551360", exigencia:2, idioma:"Voces y subtítulos en español", claves:["Sombras medias","Reflejos medios","Geometría alta"] },
+  { titulo:"Red Dead Redemption 2", steam:"1174180", exigencia:4, idioma:"Subtítulos en español", claves:["Sombras medias","Agua media","Reflejos bajos","Niebla volumétrica media"] },
+  { titulo:"Hogwarts Legacy", steam:"990080", exigencia:4, idioma:"Voces y subtítulos en español", claves:["Sombras medias","Efectos medios","Población media","Trazado de rayos apagado"] }
+];
+const cover = (id) => `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${id}/capsule_616x353.jpg`;
+const header = (id) => `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${id}/header.jpg`;
+
+let estado = { juego:null, modelo:"xbox-x", energia:"bateria", modo:"equilibrado", exigencia:"auto" };
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s||"").replace(/[&<>"']/g, (c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function exigenciaDe(juego){
+  if (estado.exigencia !== "auto") return Number(estado.exigencia);
+  if (juego.exigencia) return juego.exigencia;
+  const req = (juego.requisitosRec || juego.requisitosMin || "").toLowerCase();
+  if (/rtx 40|rtx 30[7-9]0|rx 7[7-9]00|32 gb/.test(req)) return 4;
+  if (/rtx 20|rtx 30[5-6]0|gtx 16|rx 6[6-9]00|16 gb/.test(req)) return 3;
+  if (/gtx 10|rx 5|8 gb/.test(req)) return 2;
+  const g = (juego.generos||[]).join(" ").toLowerCase();
+  if (/carreras|deportes|plataformas|indie/.test(g)) return 2;
+  return 3;
+}
+
+function recomendacion(){
+  const m = MODELOS[estado.modelo], ex = exigenciaDe(estado.juego), enc = estado.energia === "enchufado";
+  const turbo = enc ? m.turboEnc : m.turboBat;
+  let tdp, res, fps, escalador;
+  if (estado.modo === "bateria"){
+    tdp = Math.max(m.silencio, m.rendimiento - 4);
+    res = ex >= 3 ? "720p" : "900p";
+    fps = ex >= 4 ? 30 : ex === 3 ? 40 : 60;
+    escalador = m.autoSR && ex >= 3 ? "Auto SR" : "FSR del juego · Rendimiento";
+  } else if (estado.modo === "calidad"){
+    tdp = turbo;
+    res = "1080p";
+    fps = ex >= 4 ? 30 : ex === 3 ? 45 : 60;
+    escalador = ex >= 3 ? (m.autoSR ? "Auto SR" : "FSR del juego · Calidad") : "Ninguno";
+  } else {
+    tdp = enc ? Math.min(turbo, m.rendimiento + 8) : m.rendimiento;
+    res = ex >= 4 ? "900p" : "1080p";
+    fps = ex >= 4 ? 40 : ex === 3 ? 60 : 60;
+    escalador = ex >= 3 ? (m.autoSR ? "Auto SR" : "FSR del juego · Equilibrado") : "Ninguno";
+  }
+  // Modelos menos potentes: objetivo y resolución conservadores, sin prometer.
+  if (m.factor < 0.7 && ex >= 3){ res = "720p"; fps = Math.min(fps, estado.modo === "calidad" ? 30 : 40); }
+  else if (m.factor < 0.9 && ex >= 4 && estado.modo !== "calidad"){ fps = Math.min(fps, 40); }
+  const hz = fps > 60 ? 120 : 60;
+  return { tdp, res, fps, hz, escalador,
+    baja: ex >= 3 ? "Baja primero las sombras un punto; si sigue justo, el escalador a Rendimiento." : "Baja primero las sombras un punto.",
+    sube: "Sube primero las texturas; si sigue sobrando, pasa a 1080p o quita el límite de FPS." };
+}
+
+function pintarFicha(){
+  const j = estado.juego; if (!j) return;
+  const r = recomendacion(), m = MODELOS[estado.modelo];
+  const claves = (j.claves && j.claves.length) ? j.claves : ["Sombras medias","Reflejos bajos","Efectos medios","Trazado de rayos apagado si existe"];
+  $("ficha").innerHTML = `
+    <div class="hero">${j.portada ? `<img src="${esc(j.portada)}" alt="Portada de ${esc(j.titulo)}" onerror="this.remove()">` : ""}<h2 id="ficha-titulo">${esc(j.titulo)}</h2></div>
+    <div class="body">
+      <div class="mode" role="group" aria-label="Modo de ajuste">
+        ${[["equilibrado","Equilibrado"],["calidad","Calidad"],["bateria","Batería"]].map(([v,t])=>`<button type="button" data-modo="${v}" class="${estado.modo===v?"on":""}">${t}</button>`).join("")}
+      </div>
+      <div class="grid">
+        <div class="stat"><small>Potencia</small><strong>${r.tdp} W</strong></div>
+        <div class="stat"><small>Pantalla</small><strong>${r.res} · ${r.hz} Hz</strong></div>
+        <div class="stat"><small>FPS objetivo · límite</small><strong>${r.fps} FPS</strong></div>
+        <div class="stat"><small>Escalador (solo uno)</small><strong>${esc(r.escalador)}</strong></div>
+      </div>
+      <div class="keys"><h3>Ajustes clave</h3><ul>${claves.map(c=>`<li>${esc(c)}</li>`).join("")}${j.idioma?`<li>${esc(j.idioma)} ✓</li>`:""}</ul></div>
+      <p class="note"><strong>Si no llega:</strong> ${esc(r.baja)}<br><strong>Si sobra:</strong> ${esc(r.sube)}</p>
+      <span class="seal">✓ Recomendado para tu modelo</span>
+      <p class="note">Para ${esc(m.nombre)} en ${estado.energia==="enchufado"?"enchufado":"batería"}. Objetivo recomendado, no medición: pasará a «Probado» cuando se juegue en una consola real.</p>
+      <div class="actions">
+        <button class="btn primary" id="copiar" type="button">Copiar ajustes</button>
+        <button class="btn" id="compartir" type="button">Compartir</button>
+      </div>
+    </div>`;
+  document.querySelectorAll("[data-modo]").forEach(b=>b.onclick=()=>{estado.modo=b.dataset.modo;pintarFicha();guardarURL();});
+  $("copiar").onclick = async () => { await copiarTexto(textoAjuste(r)); $("copiar").textContent="Copiado ✓"; setTimeout(()=>$("copiar").textContent="Copiar ajustes",1800); };
+  $("compartir").onclick = async () => {
+    const url = location.href;
+    if (navigator.share) { try { await navigator.share({ title:"Ajustes Ally · "+j.titulo, text:textoAjuste(r), url }); return; } catch(e){} }
+    await copiarTexto(url); $("compartir").textContent="Enlace copiado ✓"; setTimeout(()=>$("compartir").textContent="Compartir",1800);
+  };
+}
+function textoAjuste(r){
+  const j=estado.juego,m=MODELOS[estado.modelo];
+  return `${j.titulo} en ${m.nombre} (${estado.energia}, modo ${estado.modo}): ${r.tdp} W · ${r.res} a ${r.hz} Hz · objetivo y límite ${r.fps} FPS · escalador: ${r.escalador}. Ajustes Ally, por WizDeck: ${location.href}`;
+}
+async function copiarTexto(t){ try{ await navigator.clipboard.writeText(t); }catch(e){ const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove(); } }
+function guardarURL(){
+  const p=new URLSearchParams({juego:estado.juego.titulo,modelo:estado.modelo,energia:estado.energia,modo:estado.modo});
+  if (estado.juego.steam) p.set("steam",estado.juego.steam);
+  history.replaceState(null,"","?"+p.toString());
+}
+async function elegir(juego, bajar=true){
+  estado.juego = juego;
+  pintarFicha(); guardarURL();
+  if (bajar) $("ficha").scrollIntoView({behavior:"smooth",block:"start"});
+  if (juego.steam && !juego.fichaCargada){
+    try{
+      const d = await (await fetch(`${API}/ficha?steam=${juego.steam}`)).json();
+      if (d && !d.error){
+        juego.generos=d.generos; juego.requisitosMin=d.requisitosMin; juego.requisitosRec=d.requisitosRec;
+        if (d.espanol && (!juego.idioma || d.espanol.includes("Voces"))) juego.idioma=d.espanol;
+        if (d.portada) juego.portada=d.portada;
+        juego.fichaCargada=true;
+        if (estado.juego===juego) pintarFicha();
+      }
+    }catch(e){}
+  }
+}
+
+// Destacados con carátula real
+$("destacados").innerHTML = DESTACADOS.map((j,i)=>`
+  <button class="card" type="button" data-dest="${i}">
+    <img src="${cover(j.steam)}" alt="Carátula de ${esc(j.titulo)}" loading="lazy" onerror="this.src='${header(j.steam)}'">
+    <b>${esc(j.titulo)}</b>
+  </button>`).join("");
+document.querySelectorAll("[data-dest]").forEach(b=>b.onclick=()=>{
+  const j={...DESTACADOS[Number(b.dataset.dest)]}; j.caratula=cover(j.steam); j.portada=header(j.steam); elegir(j);
+});
+
+// Buscador: catálogos en vivo, cada juego una sola vez
+let temporizador=null, ultimaConsulta="";
+$("q").addEventListener("input",()=>{
+  clearTimeout(temporizador);
+  const q=$("q").value.trim();
+  if (q.length<2){ $("resultados").innerHTML=""; $("hint").textContent="Cada juego aparece una sola vez, con su carátula real. Si no sale, escribe su nombre y crea la ficha igual."; return; }
+  $("hint").textContent="Buscando en los catálogos…";
+  temporizador=setTimeout(async()=>{
+    ultimaConsulta=q;
+    try{
+      const d=await (await fetch(`${API}/buscar?q=${encodeURIComponent(q)}`)).json();
+      if (ultimaConsulta!==q) return;
+      const res=d.resultados||[];
+      $("hint").textContent=res.length?`${res.length} juego${res.length===1?"":"s"}, sin repetir. Toca uno para ver su ajuste.`:"No ha salido en los catálogos. Crea la ficha con ese nombre:";
+      $("resultados").innerHTML=res.map((r,i)=>`
+        <button class="result" type="button" data-res="${i}">
+          ${r.caratula?`<img src="${esc(r.caratula)}" alt="Carátula de ${esc(r.titulo)}" loading="lazy" onerror="this.remove()">`:""}
+          <span><b>${esc(r.titulo)}</b><span>Ver ajuste para mi Ally</span></span>
+        </button>`).join("") + `
+        <button class="result" type="button" data-manual="1"><span><b>Crear ficha de «${esc(q)}»</b><span>Aunque no salga en el buscador</span></span></button>`;
+      document.querySelectorAll("[data-res]").forEach(b=>b.onclick=()=>{
+        const r=res[Number(b.dataset.res)];
+        const steam=(r.tiendas||[]).find(t=>t.tienda==="Steam");
+        elegir({titulo:r.titulo,caratula:r.caratula,portada:r.portada,steam:steam?steam.id:""});
+      });
+      document.querySelector("[data-manual]").onclick=()=>elegir({titulo:q,caratula:"",portada:"",steam:""});
+    }catch(e){
+      $("hint").textContent="El buscador no responde ahora mismo. Crea la ficha con ese nombre:";
+      $("resultados").innerHTML=`<button class="result" type="button" id="manual-fallo"><span><b>Crear ficha de «${esc(q)}»</b><span>Con el motor de recomendación</span></span></button>`;
+      $("manual-fallo").onclick=()=>elegir({titulo:q,caratula:"",portada:"",steam:""});
+    }
+  },350);
+});
+
+$("modelo").onchange=()=>{estado.modelo=$("modelo").value;pintarFicha();guardarURL();};
+$("exigencia").onchange=()=>{estado.exigencia=$("exigencia").value;pintarFicha();};
+$("btn-bateria").onclick=()=>{estado.energia="bateria";$("btn-bateria").classList.add("on");$("btn-enchufado").classList.remove("on");pintarFicha();guardarURL();};
+$("btn-enchufado").onclick=()=>{estado.energia="enchufado";$("btn-enchufado").classList.add("on");$("btn-bateria").classList.remove("on");pintarFicha();guardarURL();};
+
+// Arranque: enlace compartido o primer destacado
+(function(){
+  const p=new URLSearchParams(location.search);
+  if (MODELOS[p.get("modelo")]){ estado.modelo=p.get("modelo"); $("modelo").value=estado.modelo; }
+  if (p.get("energia")==="enchufado") $("btn-enchufado").click();
+  if (["equilibrado","calidad","bateria"].includes(p.get("modo"))) estado.modo=p.get("modo");
+  const titulo=p.get("juego"), steam=p.get("steam")||"";
+  const dest=DESTACADOS.find(j=>j.titulo===titulo || (steam && j.steam===steam));
+  if (dest){ const j={...dest}; j.caratula=cover(j.steam); j.portada=header(j.steam); elegir(j,false); }
+  else if (titulo){ elegir({titulo,steam,caratula:steam?cover(steam):"",portada:steam?header(steam):""},false); }
+  else { const j={...DESTACADOS[0]}; j.caratula=cover(j.steam); j.portada=header(j.steam); elegir(j,false); }
+})();
+</script>
+</body>
+</html>
