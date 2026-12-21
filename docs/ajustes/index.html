@@ -73,8 +73,12 @@
   @media (max-width:640px){.controls{grid-template-columns:1fr}.seg{grid-template-columns:1fr 1fr}.result img{width:104px}.hero{aspect-ratio:16/10}.actions{grid-template-columns:1fr 1fr}}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-  .filters{position:sticky;top:0;z-index:20;margin:16px -18px 4px;padding:12px 18px;background:rgba(4,5,14,.88);backdrop-filter:blur(14px);border-block:1px solid rgba(140,175,255,.16)}
+  .filters{position:sticky;top:0;z-index:30;margin:16px -18px 4px;padding:calc(10px + env(safe-area-inset-top)) 18px 10px;background:rgba(4,5,14,.92);backdrop-filter:blur(14px);border-block:1px solid rgba(140,175,255,.16);box-shadow:0 14px 34px rgba(0,0,0,.35)}
   .filters .controls{margin:0}
+  .filters .search{margin:0 0 10px}
+  .filters .search input{padding:13px 16px;border-radius:999px;font-size:1rem}
+  .library-head,.ficha{scroll-margin-top:230px}
+  @media (max-width:640px){.filters{padding-inline:14px;margin-inline:-14px}.filters .search input{padding:12px 15px}.library-head,.ficha{scroll-margin-top:330px}}
   .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 2px;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
   .chip{flex:0 0 auto;font:inherit;font-weight:800;font-size:.92rem;border-radius:999px;border:1px solid var(--line);background:rgba(16,23,54,.9);color:var(--muted);padding:10px 16px;cursor:pointer;min-height:44px}
@@ -123,13 +127,14 @@
   <h1>Ajustes para cada juego de tu Ally</h1>
   <p class="sub">Todos los juegos, ordenados por lanzamiento. Busca o baja para seguir viendo. Elige tu modelo, batería o enchufado, y copia el ajuste en un minuto. Gratis y sin cuenta.</p>
 
+  <p class="hint" id="hint">Cada juego aparece una sola vez, con su carátula real. Si no sale, escribe su nombre y crea la ficha igual.</p>
+
+  <div class="filters">
   <div class="search">
     <label class="sr" for="q">Busca un juego</label>
     <input id="q" type="search" placeholder="Busca un juego… Cyberpunk 2077" autocomplete="off" enterkeyhint="search" />
   </div>
-  <p class="hint" id="hint">Cada juego aparece una sola vez, con su carátula real. Si no sale, escribe su nombre y crea la ficha igual.</p>
-
-  <div class="filters"><div class="controls">
+  <div class="controls">
     <label class="sr" for="modelo">Modelo de Ally</label>
     <select id="modelo">
       <option value="xbox-x">ROG Xbox Ally X</option>
