@@ -594,10 +594,10 @@
   .desktop-mock::after{content:"";position:absolute;inset:0;
     background:linear-gradient(115deg,transparent 42%,rgba(191,219,254,.16) 50%,transparent 58%),
                linear-gradient(160deg,transparent 62%,rgba(2,12,40,.35) 100%)}
-  .desk-icons{position:absolute;left:2.2cqw;top:9.5cqw;z-index:2;display:grid;gap:2.6cqw;color:#fff;
-    font-size:2.05cqw;font-weight:600;text-align:center}
+  .desk-icons{position:absolute;left:2.2cqw;top:12cqw;z-index:2;display:grid;gap:1.4cqw;color:#fff;
+    font-size:1.8cqw;font-weight:600;text-align:center}
   .desk-icons span{display:grid;justify-items:center;gap:.7cqw;width:11cqw;text-shadow:0 1px 4px rgba(0,10,40,.9)}
-  .desk-icons svg{width:6.4cqw;height:6.4cqw;filter:drop-shadow(0 3px 6px rgba(0,10,40,.55))}
+  .desk-icons svg{width:5cqw;height:5cqw;filter:drop-shadow(0 3px 6px rgba(0,10,40,.55))}
   .desk-win{position:absolute;z-index:2;border-radius:1.6cqw;overflow:hidden;color:#1f2937;
     background:rgba(248,250,252,.96);box-shadow:0 4cqw 9cqw rgba(2,10,40,.55);border:1px solid rgba(255,255,255,.65)}
   .desk-win.main{left:16.5cqw;top:8.5cqw;width:56cqw;height:64%}
@@ -635,7 +635,7 @@
   .tb-weather svg{width:3.6cqw;height:3.6cqw}
   .tb-tray{position:absolute;right:2.4cqw;display:flex;align-items:center;gap:2cqw;font-size:1.95cqw;font-weight:600;text-align:right;line-height:1.25}
   .tb-tray svg{width:3cqw;height:3cqw}
-  @media (max-width:640px){.desk-win.small{display:none}.desk-win.main{width:72cqw}}
+  @media (max-width:640px){.desk-win.small{display:none}.desk-win.main{width:72cqw}.tb-weather{font-size:0}}
   .step-ui{display:flex;align-items:center;gap:10px;margin:0 0 18px;font-weight:850;color:var(--muted)}
   .step-ui .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:.9rem;
     border:1px solid rgba(170,200,255,.45);color:var(--muted)}
@@ -955,7 +955,6 @@
               <span><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="25" rx="3" fill="#0ea5e9"/><rect x="10" y="13" width="28" height="17" rx="1.5" fill="#bae6fd"/><path d="M18 42h12M24 34v8" stroke="#e2e8f0" stroke-width="3.4" stroke-linecap="round"/></svg>Este equipo</span>
               <span><svg viewBox="0 0 48 38" aria-hidden="true"><path d="M3 8a4 4 0 0 1 4-4h12l5 6h17a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#fbbf24"/><path d="M3 14h42v16a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#f59e0b"/></svg>Juegos</span>
               <span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 16h28l-2.6 24a4 4 0 0 1-4 3.6H16.6a4 4 0 0 1-4-3.6z" fill="#fff"/><path d="M17 16a7 7 0 0 1 14 0" fill="none" stroke="#f43f5e" stroke-width="3.4"/><circle cx="17" cy="19" r="2.4" fill="#f43f5e"/><circle cx="31" cy="19" r="2.4" fill="#f43f5e"/><path d="M17 27l7-5 7 5-7 8z" fill="#0ea5e9"/></svg>Tienda</span>
-              <span><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="7" fill="#e2e8f0"/><path d="M24 5v8M24 35v8M5 24h8M35 24h8M10.5 10.5l5.6 5.6M31.9 31.9l5.6 5.6M37.5 10.5l-5.6 5.6M16.1 31.9l-5.6 5.6" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/></svg>Ajustes</span>
             </div>
             <div class="desk-win main">
               <div class="dw-title"><svg viewBox="0 0 48 38" aria-hidden="true"><path d="M3 8a4 4 0 0 1 4-4h12l5 6h17a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#fbbf24"/><path d="M3 14h42v16a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#f59e0b"/></svg><span>Explorador de archivos</span><span class="dw-controls"><span>—</span><span>▢</span><span class="x">✕</span></span></div>
