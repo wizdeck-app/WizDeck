@@ -444,6 +444,31 @@
   .ayuda-row{display:flex;gap:10px;justify-content:center;margin-top:18px}
   .ayuda-row img{width:42px;height:42px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(56,189,248,.4)}
   @media (prefers-reduced-motion:reduce){.ayuda-face img{transition:none}}
+  /* WIZA interactiva en la web */
+  .wiza-chat{margin-top:34px;background:linear-gradient(160deg,rgba(47,123,255,.14),rgba(157,107,255,.10) 55%,rgba(11,15,38,.9));border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .wiza-head{display:flex;align-items:center;gap:14px}
+  .wiza-mini{position:relative;width:58px;height:58px;flex:0 0 58px;border-radius:50%;overflow:hidden;background:#05070f;box-shadow:0 0 0 2px rgba(63,224,255,.65),0 0 22px rgba(124,58,237,.5)}
+  .wiza-mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
+  .wiza-mini img.on{opacity:1}
+  .wiza-head h3{margin:0;font-size:1.25rem;letter-spacing:.04em}
+  .wiza-estado{margin:2px 0 0;color:var(--cyan);font-size:.95rem;font-weight:700}
+  .wiza-msgs{margin-top:18px;display:flex;flex-direction:column;gap:10px;max-height:340px;overflow-y:auto;padding-right:4px}
+  .wiza-msg{max-width:88%;padding:12px 16px;border-radius:18px;line-height:1.5;font-size:1rem}
+  .wiza-msg.wiza{align-self:flex-start;background:rgba(11,15,38,.92);border:1px solid var(--line);border-bottom-left-radius:6px;color:#e6ecff}
+  .wiza-msg.tu{align-self:flex-end;background:var(--grad);color:#fff;border-bottom-right-radius:6px;font-weight:650}
+  .wiza-msg a{color:var(--cyan);font-weight:800}
+  .wiza-msg.tu a{color:#fff}
+  .wiza-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .wiza-chip{border:1px solid var(--line);background:rgba(11,15,38,.85);color:#dbe4ff;border-radius:999px;padding:9px 15px;font:inherit;font-size:.94rem;font-weight:700;cursor:pointer;min-height:44px}
+  .wiza-chip:hover,.wiza-chip:focus-visible{border-color:var(--cyan);color:#fff;outline:none}
+  .wiza-form{display:flex;gap:10px;margin-top:14px}
+  .wiza-form input{flex:1;min-width:0;background:rgba(4,5,13,.85);border:1px solid var(--line);border-radius:999px;color:var(--text);padding:13px 18px;font:inherit;font-size:1rem;min-height:50px}
+  .wiza-form input:focus{border-color:var(--cyan);outline:none}
+  .wiza-form button{border:0;border-radius:999px;background:var(--grad);color:#fff;font:inherit;font-weight:900;padding:0 24px;cursor:pointer;min-height:50px}
+  .wiza-nota{margin:12px 0 0;color:var(--faint);font-size:.9rem}
+  @media (max-width:560px){.wiza-chat{padding:16px;border-radius:20px}.wiza-msg{max-width:94%}.wiza-form button{padding:0 18px}}
+  @media (prefers-reduced-motion:reduce){.wiza-mini img{transition:none}}
+
   .split{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:center}
   .split.rev{grid-template-columns:1.15fr 1fr}
   .split .media{margin-top:0}
@@ -707,6 +732,7 @@
       <a href="#disenos">Diseños</a>
       <a href="#wizhud">WizHUD</a>
       <a href="#wizmusic">WizMusic</a>
+      <a href="#ayuda">WIZA</a>
       <a href="novedades/">Novedades</a>
       <a href="#preguntas">Preguntas</a>
     </nav>
@@ -863,12 +889,12 @@
       </div>
       <figure class="reveal" style="margin:0">
         <div class="ayuda-face" id="ayuda-face" role="img" aria-label="Wiza, la asistente de WizDeck, androide plateada y negra de ojos azul eléctrico">
-          <img class="on" src="assets/web/ayuda-calida.webp?v=20261221-1047" alt="" loading="lazy" decoding="async" />
-          <img src="assets/web/ayuda-atenta.webp?v=20261221-1047" alt="" loading="lazy" decoding="async" />
-          <img src="assets/web/ayuda-pensando.webp?v=20261221-1047" alt="" loading="lazy" decoding="async" />
-          <img src="assets/web/ayuda-hablando.webp?v=20261221-1047" alt="" loading="lazy" decoding="async" />
-          <img src="assets/web/ayuda-celebrando.webp?v=20261221-1047" alt="" loading="lazy" decoding="async" />
-          <img src="assets/web/ayuda-alerta.webp?v=20261221-1047" alt="" loading="lazy" decoding="async" />
+          <img class="on" src="assets/web/ayuda-calida.webp?v=20261221-1047" alt="" data-estado="calida" loading="lazy" decoding="async" />
+          <img src="assets/web/ayuda-atenta.webp?v=20261221-1047" alt="" data-estado="atenta" loading="lazy" decoding="async" />
+          <img src="assets/web/ayuda-pensando.webp?v=20261221-1047" alt="" data-estado="pensando" loading="lazy" decoding="async" />
+          <img src="assets/web/ayuda-hablando.webp?v=20261221-1047" alt="" data-estado="hablando" loading="lazy" decoding="async" />
+          <img src="assets/web/ayuda-celebrando.webp?v=20261221-1047" alt="" data-estado="celebrando" loading="lazy" decoding="async" />
+          <img src="assets/web/ayuda-alerta.webp?v=20261221-1047" alt="" data-estado="alerta" loading="lazy" decoding="async" />
         </div>
         <div class="ayuda-row" aria-hidden="true">
           <img src="assets/web/ayuda-calida.webp?v=20261221-1047" alt="" loading="lazy" decoding="async" />
@@ -880,6 +906,39 @@
         </div>
       </figure>
     </div>
+
+      <div class="wiza-chat reveal" id="wiza-chat">
+        <div class="wiza-head">
+          <div class="wiza-mini" id="wiza-mini" aria-hidden="true">
+            <img class="on" data-estado="calida" src="assets/web/ayuda-calida.webp?v=20261221-1047" alt="" />
+            <img data-estado="atenta" src="assets/web/ayuda-atenta.webp?v=20261221-1047" alt="" />
+            <img data-estado="pensando" src="assets/web/ayuda-pensando.webp?v=20261221-1047" alt="" />
+            <img data-estado="hablando" src="assets/web/ayuda-hablando.webp?v=20261221-1047" alt="" />
+            <img data-estado="celebrando" src="assets/web/ayuda-celebrando.webp?v=20261221-1047" alt="" />
+            <img data-estado="alerta" src="assets/web/ayuda-alerta.webp?v=20261221-1047" alt="" />
+          </div>
+          <div>
+            <h3>WIZA</h3>
+            <p class="wiza-estado" id="wiza-estado" aria-live="polite">¿En qué te ayudo?</p>
+          </div>
+        </div>
+        <div class="wiza-msgs" id="wiza-msgs" aria-live="polite">
+          <div class="wiza-msg wiza">Hola, soy Wiza, la asistente de tu Ally. Pregúntame por WizDeck, la lista de espera, los ajustes de un juego o las novedades.</div>
+        </div>
+        <div class="wiza-chips" id="wiza-chips">
+          <button type="button" class="wiza-chip">¿Cómo me apunto a la Beta?</button>
+          <button type="button" class="wiza-chip">¿WizDeck es gratis?</button>
+          <button type="button" class="wiza-chip">¿Qué perfil pongo?</button>
+          <button type="button" class="wiza-chip">Ajustes para un juego</button>
+          <button type="button" class="wiza-chip">Últimas novedades y drivers</button>
+          <button type="button" class="wiza-chip">¿Qué tiendas tiene?</button>
+        </div>
+        <form class="wiza-form" id="wiza-form">
+          <input id="wiza-input" type="text" autocomplete="off" maxlength="240" placeholder="Pregúntale a Wiza…" aria-label="Pregúntale a Wiza" />
+          <button type="submit">Enviar</button>
+        </form>
+        <p class="wiza-nota">Responde aquí mismo, sin cuenta y sin guardar la conversación.</p>
+      </div>
   </section>
 
   <!-- FUNCIONALIDADES -->
@@ -1636,17 +1695,88 @@
   }
 })();
 
-  /* Wiza: expresiones en fundido, solo visible y sin movimiento reducido */
+/* WIZA interactiva: respuestas locales con la info de la web, sin cuenta ni historial */
   (function(){
-    var face=document.getElementById("ayuda-face"); if(!face) return;
-    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var imgs=face.querySelectorAll("img"), i=0, timer=null;
-    function step(){ imgs[i].classList.remove("on"); i=(i+1)%imgs.length; imgs[i].classList.add("on"); }
-    function play(){ if(!timer) timer=setInterval(step,2400); }
-    function stop(){ clearInterval(timer); timer=null; }
-    if("IntersectionObserver" in window){
-      new IntersectionObserver(function(es){ es.forEach(function(e){ e.isIntersecting?play():stop(); }); }).observe(face);
-    } else play();
+    var chat=document.getElementById("wiza-chat"); if(!chat) return;
+    var msgs=document.getElementById("wiza-msgs"), form=document.getElementById("wiza-form"),
+        input=document.getElementById("wiza-input"), estadoTxt=document.getElementById("wiza-estado");
+    var caras=[document.getElementById("ayuda-face"),document.getElementById("wiza-mini")];
+    var reducido=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var textos={calida:"¿En qué te ayudo?",atenta:"Te escucho…",pensando:"Pensando…",hablando:"Wiza responde",celebrando:"¡Listo!",alerta:"Ojo con esto"};
+    var actual="calida", vuelta=null;
+    function ponEstado(e,ms){
+      actual=e;
+      caras.forEach(function(c){ if(!c) return;
+        c.querySelectorAll("img[data-estado]").forEach(function(im){ im.classList.toggle("on",im.dataset.estado===e); });
+      });
+      if(estadoTxt) estadoTxt.textContent=textos[e]||textos.calida;
+      clearTimeout(vuelta);
+      if(ms) vuelta=setTimeout(function(){ ponEstado("calida"); },ms);
+    }
+    function norm(t){ return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+    var KB=[
+      {k:["quien eres","que eres","tu nombre","wiza"],r:"Soy Wiza, la asistente de tu Ally. Dentro de WizDeck te ayudo con ajustes, perfiles, energía, resolución, biblioteca y errores, sin salir del juego. Aquí en la web te resuelvo dudas de WizDeck."},
+      {k:["gratis","precio","cuesta","pagar","cuanto vale"],r:"WizDeck es gratis y completo. Yo llegaré como extra aparte, Próximamente, con prueba gratuita de 7 días y sin quitar nada de lo gratis."},
+      {k:["prueba","7 dias","siete dias","probarte","probar wiza"],r:"Mi prueba será de 7 días, tocando dentro de WizDeck cuando tú quieras, sin código que teclear. Al terminar, WizDeck sigue igual de completo y gratis. Todavía está en Próximamente."},
+      {k:["apunto","apuntarme","lista de espera","beta","acceso","codigo","descargar","descarga","instalar","instalador"],r:"La Beta es privada y el acceso va por turnos con código personal. Apúntate en la <a href=\"#lista-espera\">lista de espera</a> con tu correo y tu modelo de Ally; quien entra conserva las actualizaciones siempre."},
+      {k:["que es wizdeck","para que sirve","que hace wizdeck"],r:"WizDeck convierte tu ROG Ally en una consola de verdad: enciendes y juegas, sin escritorio. Biblioteca de todas tus tiendas, perfiles por juego que se aplican solos y WizHUD jugando, todo con el mando."},
+      {k:["modelo","mi ally","rog ally x","xbox ally","compatible","otra handheld","legion","steam deck","msi claw"],r:"WizDeck nace para la familia ROG Ally: ROG Xbox Ally X, ROG Xbox Ally, ROG Ally X (2024) y ROG Ally (2023). Si usas otra handheld con Windows 11, déjanos el modelo exacto en la <a href=\"#lista-espera\">lista de espera</a> y lo tendremos en cuenta, sin prometer acceso en ella."},
+      {k:["diseno","fenix","nova","immersion","grid","focus","inicio"],r:"Tienes cinco diseños de Inicio: Fénix, Nova, Immersion, Grid y Focus. Míralos en la sección <a href=\"#disenos\">Diseños</a> y quédate con el que más te guste."},
+      {k:["wizhud","hud","armoury","boton armoury","overlay"],r:"WizHUD se abre jugando con el botón Armoury Crate: rendimiento, audio, música, capturas y yo misma, sin salir de la partida. Échale un ojo en <a href=\"#wizhud\">WizHUD</a>."},
+      {k:["tienda","biblioteca","steam","epic","xbox","ubisoft","ea app","gog","battle.net","amazon","conectar steam","juegos comprados"],r:"La biblioteca une Steam, Xbox, Epic, Ubisoft y EA, cada juego con su carátula, y «comprado» solo donde lo compraste. GOG, Battle.net, Amazon, nube y tus ROM vienen de camino, marcados como Próximamente."},
+      {k:["perfil","que perfil","tdp","energia","vatios","w ","bateria","enchufado","silencioso","equilibrado","rendimiento","turbo"],r:"Deja el perfil en Automático y dale a Jugar: WizDeck pone energía y resolución por ti, y al salir vuelve todo a su sitio. Cada juego guarda su perfil completo. Para el ajuste fino de un juego concreto, mira <a href=\"ajustes/\">Ajustes Ally</a>."},
+      {k:["resolucion","1080","900p","720","escalador","fsr","auto sr","rsr","xess","fps","fotogramas"],r:"Priorizamos 1080p, luego 900p y 720p solo como último recurso, con un solo escalador por juego: Auto SR, FSR o RSR según tu Ally y el juego. En <a href=\"ajustes/\">Ajustes Ally</a> tienes el ajuste recomendado juego a juego."},
+      {k:["ajustes para","ajustes de","como configuro","configurar","mejores ajustes","cyberpunk","juego concreto"],r:"En <a href=\"ajustes/\">Ajustes Ally</a> tienes todos los juegos con carátula real, ordenados por lanzamiento y con el mejor ajuste para tu Ally: potencia, resolución, escalador y FPS. Busca el tuyo arriba del todo."},
+      {k:["novedad","noticia","driver","controlador","bios","firmware","actualizacion de asus","armoury crate se"],r:"Las noticias y drivers de la familia ROG Ally los publicamos en <a href=\"novedades/\">Novedades</a>, con artículo propio y la fuente enlazada. Se actualiza solo cuando sale algo nuevo."},
+      {k:["musica","wizmusic","spotify","youtube music","mp3","podcast"],r:"Con WizMusic suenan tus MP3 y podcasts dentro de WizHUD, sin salir del juego. Si ya suena Spotify o YouTube Music, ves qué suena y lo controlas desde ahí, cada servicio en su reproductor."},
+      {k:["no me descarga","no descarga","descarga parada","descargas"],r:"Mira primero que la Ally tenga conexión y espacio libre, y deja la descarga en primer plano un minuto. Si sigue parada, cuéntanoslo en <a href=\"#soporte\">Soporte</a> o por <a href=\"https://t.me/WizDeckAppBot\">Telegram</a> con tu modelo y la tienda."},
+      {k:["error","falla","fallo","no funciona","problema","soporte","contacto","correo","ayuda"],r:"Cuéntanos qué pasa en <a href=\"#soporte\">Soporte</a>, por <a href=\"https://t.me/WizDeckAppBot\">Telegram</a> o a hola@wizdeck.es, con tu modelo de Ally y una foto del error si puedes. Dentro de WizDeck también te preparo el problema ya resumido."},
+      {k:["voz","hablar","escuchar","microfono"],r:"La voz vendrá después: pulsar para hablar, en español y solo al abrir WizHUD o pedirme ayuda, sin escucha permanente. De momento te respondo por texto."},
+      {k:["cuenta","privacidad","datos","historial","nube"],r:"Sin cuenta y sin guardar la conversación: aquí respondo en tu navegador y dentro de WizDeck te ayudo en la propia consola. Apuntarte a la lista de espera solo pide tu correo."},
+      {k:["windows","escritorio","arranque","encender","modo consola"],r:"Enciendes y estás en WizDeck, como una consola. Todo se hace desde dentro con el mando, sin pasar por el escritorio ni cerrar sesión en Windows."},
+      {k:["bluetooth","mando externo","auriculares","cascos"],r:"Desde WizDeck puedes buscar y conectar dispositivos Bluetooth y mandos externos sin salir a Windows, y cada cosa se abre en su menú transparente."},
+      {k:["captura","clip","grabar","foto del juego"],r:"Foto del juego al momento y grabación con Game Bar, sin salir de la partida, desde WizHUD."},
+      {k:["actualizacion","actualizar wizdeck","version","nueva version"],r:"Las actualizaciones llegan dentro de WizDeck a quien tiene acceso a la Beta, y se conservan siempre. La versión de la lista de espera y lo último publicado está en <a href=\"#novedades\">la sección de la Beta</a>."},
+      {k:["telegram","facebook","redes","comunidad"],r:"Estamos en <a href=\"https://t.me/WizDeckAppBot\">Telegram</a>, <a href=\"https://www.facebook.com/profile.php?id=61597461668616\">Facebook</a> y <a href=\"https://x.com/WizDeckApp\">X</a>. Por Telegram también puedes apuntarte a los avisos."},
+      {k:["hola","buenas","hey"],r:"Hola. ¿En qué te ayudo? Puedo contarte cómo apuntarte a la Beta, qué perfil poner o dónde están los ajustes de un juego."},
+      {k:["gracias"],r:"A ti. Cuando quieras, seguimos."}
+    ];
+    function responde(q){
+      var n=" "+norm(q)+" ", mejor=null, puntos=0;
+      KB.forEach(function(e){ var p=0;
+        e.k.forEach(function(k){ if(n.indexOf(norm(k))>-1) p+=k.length; });
+        if(p>puntos){ puntos=p; mejor=e; }
+      });
+      return mejor;
+    }
+    function burbuja(texto,clase,html){
+      var d=document.createElement("div"); d.className="wiza-msg "+clase;
+      if(html) d.innerHTML=texto; else d.textContent=texto;
+      msgs.appendChild(d); msgs.scrollTop=msgs.scrollHeight; return d;
+    }
+    function pregunta(q){
+      q=(q||"").trim(); if(!q) return;
+      burbuja(q,"tu",false);
+      ponEstado("pensando");
+      var espera=reducido?60:750;
+      setTimeout(function(){
+        var e=responde(q);
+        if(e){ ponEstado("hablando"); burbuja(e.r,"wiza",true);
+          setTimeout(function(){ ponEstado("celebrando",2600); }, reducido?60:1600);
+        } else {
+          ponEstado("alerta",3200);
+          burbuja("Eso no lo sé todavía, y prefiero decírtelo claro. Prueba con la Beta, los perfiles o los ajustes de un juego, o pregúntanos en <a href=\"#soporte\">Soporte</a> y por <a href=\"https://t.me/WizDeckAppBot\">Telegram</a>.","wiza",true);
+        }
+      },espera);
+    }
+    form.addEventListener("submit",function(ev){ ev.preventDefault(); var q=input.value; input.value=""; pregunta(q); });
+    document.getElementById("wiza-chips").addEventListener("click",function(ev){
+      var b=ev.target.closest(".wiza-chip"); if(b) pregunta(b.textContent);
+    });
+    input.addEventListener("focus",function(){ if(actual==="calida") ponEstado("atenta"); });
+    input.addEventListener("input",function(){ if(input.value && actual!=="pensando" && actual!=="hablando") ponEstado("atenta"); });
+    input.addEventListener("blur",function(){ if(actual==="atenta") ponEstado("calida"); });
+    ponEstado("calida");
   })();
 </script>
 <script>
