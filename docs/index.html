@@ -635,7 +635,6 @@
       <figure class="media reveal" style="margin-left:0;margin-right:0">
         <img class="gal-shot" id="des-shot" width="1600" height="900" loading="lazy" decoding="async" src="assets/web/fenix.jpg?v=20261221-0053" alt="Pantalla de inicio Fénix de WizDeck: el juego ocupa toda la pantalla, con su título, horas jugadas, última sesión, botones Jugar y Ver juego y las carátulas abajo." />
       </figure>
-      <p class="caption" id="des-caption" aria-live="polite">Fénix: tu juego, a pantalla completa. El fondo, el título, tus horas y tu última sesión, con Jugar a un toque y las carátulas abajo.</p>
     </div>
   </section>
 
@@ -922,11 +921,11 @@
     perfiles:{src:"assets/web/perfiles.jpg?v=20261220-1700",alt:"Ajustes de perfil de un juego",cap:"Perfiles: la energía de tu consola, ajustada a tu gusto."}
   };
   var desViews={
-    fenix:{src:"assets/web/fenix.jpg?v=20261221-0053",alt:"Pantalla de inicio Fénix de WizDeck: el juego ocupa toda la pantalla, con su título, horas jugadas, última sesión, botones Jugar y Ver juego y las carátulas abajo.",cap:"Fénix: tu juego, a pantalla completa. El fondo, el título, tus horas y tu última sesión, con Jugar a un toque y las carátulas abajo."},
-    nova:{src:"assets/web/nova.jpg?v=20261221-0053",alt:"Pantalla de inicio Nova de WizDeck: portadas grandes en el centro, tarjetas de biblioteca con los iconos de cada tienda en color y una esquina superior transparente con buscador, sonido, wifi, batería, ajustes y hora.",cap:"Nova: portadas grandes en el centro y todo a mano: tu biblioteca y cada tienda con su icono en color, y arriba una esquina transparente con buscador, sonido, wifi, batería y hora."},
-    immersion:{src:"assets/web/immersion.jpg?v=20261220-1820",alt:"Immersion: un juego en grande y los recientes debajo",cap:"Immersion: un juego a pantalla completa y tus recientes debajo para cambiar al momento."},
-    grid:{src:"assets/web/grid.jpg?v=20261220-1820",alt:"Grid: carátulas en rejilla con filtros a la izquierda",cap:"Grid: toda tu colección en rejilla, con filtros por tienda, favoritos e instalados."},
-    focus:{src:"assets/web/focus.jpg?v=20261220-1820",alt:"Focus: lista a la izquierda y portada en grande",cap:"Focus: lista a la izquierda y el juego en grande a la derecha, con todo a mano."}
+    fenix:{src:"assets/web/fenix.jpg?v=20261221-0053",alt:"Pantalla de inicio Fénix de WizDeck: el juego ocupa toda la pantalla, con su título, horas jugadas, última sesión, botones Jugar y Ver juego y las carátulas abajo."},
+    nova:{src:"assets/web/nova.jpg?v=20261221-0053",alt:"Pantalla de inicio Nova de WizDeck: portadas grandes en el centro, tarjetas de biblioteca con los iconos de cada tienda en color y una esquina superior transparente con buscador, sonido, wifi, batería, ajustes y hora."},
+    immersion:{src:"assets/web/immersion.jpg?v=20261220-1820",alt:"Immersion: un juego en grande y los recientes debajo"},
+    grid:{src:"assets/web/grid.jpg?v=20261220-1820",alt:"Grid: carátulas en rejilla con filtros a la izquierda"},
+    focus:{src:"assets/web/focus.jpg?v=20261220-1820",alt:"Focus: lista a la izquierda y portada en grande"}
   };
   function switcher(attr,views,shotId,capId){
     var shot=document.getElementById(shotId),cap=document.getElementById(capId);
@@ -936,7 +935,7 @@
         btns.forEach(function(x){x.setAttribute("aria-pressed","false")});
         b.setAttribute("aria-pressed","true");
         var v=views[b.getAttribute(attr)];
-        shot.src=v.src;shot.alt=v.alt;cap.textContent=v.cap;
+        shot.src=v.src;shot.alt=v.alt;if(cap&&v.cap){cap.textContent=v.cap;}
       });
     });
   }
