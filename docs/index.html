@@ -636,6 +636,7 @@
   .tb-tray{position:absolute;right:2.4cqw;display:flex;align-items:center;gap:2cqw;font-size:1.95cqw;font-weight:600;text-align:right;line-height:1.25}
   .tb-tray svg{width:3cqw;height:3cqw}
   .compare-cards{display:none}
+  .cmp-sub-mob{display:none}
   @media (max-width:640px){
     .compare{display:none}
     .compare-cards{display:grid;gap:14px}
@@ -648,19 +649,21 @@
     .compare-card .desk-icons{top:15cqw;gap:2.4cqw;font-size:2.6cqw}
     .compare-card .desk-icons span{width:13cqw}
     .compare-card .desk-icons svg{width:6.5cqw;height:6.5cqw}
-    .compare-card .desk-win.main{left:20cqw;top:13cqw;width:74cqw;height:64%}
-    .compare-card .dw-title{font-size:3cqw;padding:2.2cqw 2.6cqw}
-    .compare-card .dw-address{font-size:2.8cqw;margin:0 2.6cqw;padding:1.6cqw 2.2cqw}
-    .compare-card .dw-body{padding:2.6cqw}
-    .compare-card .dw-files{font-size:2.5cqw;gap:1.6cqw}
-    .compare-card .dw-files svg{width:8cqw;height:6cqw}
-    .compare-card .win11-taskbar{height:11%}
-    .compare-card .tb-center{gap:2.4cqw}
-    .compare-card .tb-app{width:7.5cqw;height:7.5cqw}
-    .compare-card .tb-app svg{width:5.4cqw;height:5.4cqw}
-    .compare-card .tb-search{font-size:2.8cqw;padding:1.6cqw 3.4cqw 1.6cqw 2.4cqw}
-    .compare-card .tb-tray{font-size:2.6cqw;gap:2.4cqw}
-    .compare-card .tb-tray svg{width:4.2cqw;height:4.2cqw}
+    .cmp-sub-desk{display:none}
+    .cmp-sub-mob{display:inline}
+    .compare-card .desk-win.main{left:20cqw;top:11cqw;width:74cqw;height:68%}
+    .compare-card .dw-title{font-size:2.7cqw;padding:1.6cqw 2.4cqw}
+    .compare-card .dw-address{font-size:2.5cqw;margin:0 2.4cqw;padding:1.2cqw 2cqw}
+    .compare-card .dw-body{padding:2cqw 2.4cqw}
+    .compare-card .dw-files{font-size:2.2cqw;gap:1.2cqw 1.6cqw}
+    .compare-card .dw-files svg{width:6.4cqw;height:4.8cqw}
+    .compare-card .win11-taskbar{height:12%}
+    .compare-card .tb-center{gap:2cqw}
+    .compare-card .tb-app{width:5.2cqw;height:5.2cqw}
+    .compare-card .tb-app svg{width:3.8cqw;height:3.8cqw}
+    .compare-card .tb-search{font-size:2.5cqw;padding:1.1cqw 3cqw 1.1cqw 2.2cqw;line-height:1}
+    .compare-card .tb-tray{font-size:2.4cqw;gap:2cqw}
+    .compare-card .tb-tray svg{width:3.8cqw;height:3.8cqw}
     .compare-card .desk-cursor{display:none}
   }
   .step-ui{display:flex;align-items:center;gap:10px;margin:0 0 18px;font-weight:850;color:var(--muted)}
@@ -975,7 +978,7 @@
     <section class="chapter reveal" id="antes-despues" aria-labelledby="antes-despues-title">
       <p class="label">Antes y después</p>
       <h2 id="antes-despues-title">Del escritorio a jugar.</h2>
-      <p class="sub">Desliza y compara: ventanas y ratón, o tu biblioteca lista con el mando.</p>
+      <p class="sub"><span class="cmp-sub-desk">Desliza y compara: ventanas y ratón, o tu biblioteca lista con el mando.</span><span class="cmp-sub-mob">Antes y después: ventanas y ratón, o tu biblioteca lista con el mando.</span></p>
       <div class="compare" id="compare" style="--split:50%">
         <div class="layer" aria-hidden="true">
           <div class="desktop-mock">
@@ -1019,7 +1022,7 @@
           </div>
         </div>
         <div class="layer after">
-          <img src="assets/web/fenix.jpg?v=20261221-0053" alt="Pantalla de inicio Fénix de WizDeck con el juego en grande y las carátulas abajo" loading="lazy" decoding="async" />
+          <img src="assets/web/fenix-comparador.jpg?v=20261221-1646" alt="Pantalla de inicio Fénix de WizDeck con el juego en grande y las carátulas abajo" loading="lazy" decoding="async" />
         </div>
         <span class="tagc left">Escritorio</span>
         <span class="tagc right">WizDeck</span>
@@ -1050,7 +1053,7 @@
           <figcaption>Antes · Escritorio</figcaption>
         </figure>
         <figure class="compare-card">
-          <img src="assets/web/fenix.jpg?v=20261221-0053" alt="Después: pantalla de inicio Fénix de WizDeck con el juego en grande y las carátulas abajo" loading="lazy" decoding="async" />
+          <img src="assets/web/fenix-comparador.jpg?v=20261221-1646" alt="Después: pantalla de inicio Fénix de WizDeck con el juego en grande y las carátulas abajo" loading="lazy" decoding="async" />
           <figcaption>Después · WizDeck</figcaption>
         </figure>
       </div>
