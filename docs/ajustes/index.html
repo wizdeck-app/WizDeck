@@ -192,7 +192,7 @@
 const API = "https://ajustes-api.wizdeck.es";
 const MODELOS = {
   "xbox-x": { vram:8, nombre:"ROG Xbox Ally X", silencio:13, rendimiento:17, turboBat:25, turboEnc:35, factor:1.0, autoSR:true, fsr4:true },
-  "xbox":   { vram:6, nombre:"ROG Xbox Ally", silencio:6, rendimiento:15, turboBat:20, turboEnc:20, factor:0.55, autoSR:false, fsr4:false },
+  "xbox":   { vram:6, nombre:"ROG Xbox Ally", silencio:10, rendimiento:15, turboBat:20, turboEnc:20, factor:0.55, autoSR:false, fsr4:false },
   "ally-x": { vram:8, nombre:"ROG Ally X (2024)", silencio:13, rendimiento:17, turboBat:25, turboEnc:30, factor:0.88, autoSR:false, fsr4:false },
   "ally":   { vram:6, nombre:"ROG Ally (2023)", silencio:10, rendimiento:15, turboBat:25, turboEnc:30, factor:0.82, autoSR:false, fsr4:false }
 };
@@ -203,10 +203,10 @@ const DESTACADOS = [
   { titulo:"Elden Ring", fecha:"2022-02-25", steam:"1245620", exigencia:3, objetivos:{equilibrado:45,calidad:45,bateria:40}, idioma:"Subtítulos en español", claves:["Sombras medias","Efectos medios","Trazado de rayos apagado","El juego limita a 60 FPS"] },
   { titulo:"Resident Evil 4", fecha:"2023-03-24", steam:"2050650", exigencia:3, objetivos:{equilibrado:60,calidad:45,bateria:40}, idioma:"Voces y subtítulos en español", claves:["Sombras medias","Reflejos apagados","Texturas altas","Trazado de rayos apagado"] },
   { titulo:"Dead Island 2", fecha:"2023-04-21", steam:"934700", exigencia:3, objetivos:{equilibrado:60,calidad:45,bateria:40}, idioma:"Subtítulos en español", claves:["Sombras medias","Efectos medios","Distancia de visión media"] },
-  { titulo:"Dying Light 2", fecha:"2022-02-04", steam:"534380", exigencia:4, objetivos:{equilibrado:40,calidad:30,bateria:30}, idioma:"Voces y subtítulos en español", claves:["Sombras medias","Reflejos bajos","Trazado de rayos apagado","Distancia de visión media"] },
+  { titulo:"Dying Light 2", fecha:"2022-02-04", steam:"534380", exigencia:4, fsr4:true, objetivos:{equilibrado:40,calidad:30,bateria:30}, idioma:"Voces y subtítulos en español", claves:["Sombras medias","Reflejos bajos","Trazado de rayos apagado","Distancia de visión media"] },
   { titulo:"Forza Horizon 5", fecha:"2021-11-09", steam:"1551360", exigencia:2, objetivos:{equilibrado:60,calidad:60,bateria:60}, idioma:"Voces y subtítulos en español", claves:["Sombras medias","Reflejos medios","Geometría alta"] },
   { titulo:"Red Dead Redemption 2", fecha:"2018-10-26", steam:"1174180", exigencia:4, objetivos:{equilibrado:40,calidad:30,bateria:30}, idioma:"Subtítulos en español", claves:["Sombras medias","Agua media","Reflejos bajos","Niebla volumétrica media"] },
-  { titulo:"Hogwarts Legacy", fecha:"2023-02-10", steam:"990080", exigencia:4, objetivos:{equilibrado:40,calidad:30,bateria:30}, idioma:"Voces y subtítulos en español", claves:["Sombras medias","Efectos medios","Población media","Trazado de rayos apagado"] }
+  { titulo:"Hogwarts Legacy", fecha:"2023-02-10", steam:"990080", exigencia:4, fsr4:true, objetivos:{equilibrado:40,calidad:30,bateria:30}, idioma:"Voces y subtítulos en español", claves:["Sombras medias","Efectos medios","Población media","Trazado de rayos apagado"] }
 ];
 const cover = (id) => `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${id}/capsule_616x353.jpg`;
 const header = (id) => `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${id}/header.jpg`;
@@ -233,7 +233,37 @@ const PERFILES = {
   "black myth: wukong":{fsr4:true,exigencia:4,objetivos:{equilibrado:40,calidad:30,bateria:30},claves:["Sombras medias","Reflejos bajos","Efectos medios","Trazado de rayos apagado"]},
   "mafia: the old country":{fsr4:true,exigencia:4,objetivos:{equilibrado:40,calidad:30,bateria:30},claves:["Sombras medias","Reflejos bajos","Efectos medios"]},
   "path of exile 2":{fsr4:true,exigencia:3,objetivos:{equilibrado:60,calidad:45,bateria:40},claves:["Sombras medias","Efectos medios","Iluminación global media"]},
-  "grand theft auto v":{fsr4:true,exigencia:3,objetivos:{equilibrado:60,calidad:45,bateria:40},claves:["Sombras medias","Reflejos medios","Densidad de población media","Trazado de rayos apagado"]}
+  "grand theft auto v":{fsr4:true,exigencia:3,objetivos:{equilibrado:60,calidad:45,bateria:40},claves:["Sombras medias","Reflejos medios","Densidad de población media","Trazado de rayos apagado"]},
+  "starfield":{exigencia:4,objetivos:{equilibrado:40,calidad:30,bateria:30},claves:["Sombras medias","Reflejos bajos","Densidad de multitud baja"]},
+  "diablo iv":{exigencia:3,objetivos:{equilibrado:60,calidad:45,bateria:40},claves:["Sombras medias","Efectos medios","Texturas altas"]},
+  "helldivers 2":{fsr4:true,exigencia:3,objetivos:{equilibrado:60,calidad:45,bateria:40},claves:["Sombras medias","Efectos medios","Distancia de visión media"]},
+  "palworld":{exigencia:3,objetivos:{equilibrado:60,calidad:45,bateria:40},claves:["Sombras medias","Efectos medios","Distancia de visión media"]},
+  "enlisted":{exigencia:2,objetivos:{equilibrado:60,calidad:60,bateria:60},claves:["Sombras medias","Efectos medios","Texturas altas"]},
+  "war thunder":{fsr4:true,exigencia:2,objetivos:{equilibrado:60,calidad:60,bateria:60},claves:["Sombras medias","Reflejos medios","Distancia de visión alta"]},
+  "apex legends":{exigencia:3,objetivos:{equilibrado:60,calidad:60,bateria:60},claves:["Sombras bajas","Efectos bajos","Texturas altas"]},
+  "fortnite":{exigencia:3,objetivos:{equilibrado:60,calidad:60,bateria:60},claves:["Sombras bajas","Efectos bajos","Distancia de visión alta"]},
+  "rocket league":{exigencia:1,objetivos:{equilibrado:60,calidad:60,bateria:60},claves:["Sombras altas","Efectos altos","Texturas altas"]},
+  "microsoft flight simulator":{exigencia:4,objetivos:{equilibrado:30,calidad:30,bateria:30},claves:["Sombras medias","Reflejos bajos","Detalle del terreno medio"]},
+  "f1 24":{fsr4:true,exigencia:3,objetivos:{equilibrado:60,calidad:60,bateria:60},claves:["Sombras medias","Reflejos medios","Efectos medios"]},
+  "ea sports fc 25":{exigencia:2,objetivos:{equilibrado:60,calidad:60,bateria:60},claves:["Sombras medias","Efectos medios","Texturas altas"]},
+  "assassin's creed mirage":{fsr4:true,exigencia:3,objetivos:{equilibrado:60,calidad:45,bateria:40},claves:["Sombras medias","Reflejos bajos","Detalle del mundo medio"]},
+  "avatar: frontiers of pandora":{fsr4:true,exigencia:4,objetivos:{equilibrado:40,calidad:30,bateria:30},claves:["Sombras medias","Reflejos bajos","Vegetación media"]},
+  "the finals":{fsr4:true,exigencia:3,objetivos:{equilibrado:60,calidad:60,bateria:60},claves:["Sombras bajas","Efectos bajos","Texturas altas"]},
+  "remnant ii":{fsr4:true,exigencia:3,objetivos:{equilibrado:60,calidad:45,bateria:40},claves:["Sombras medias","Efectos medios","Texturas altas"]},
+  "armored core vi fires of rubicon":{exigencia:3,objetivos:{equilibrado:60,calidad:45,bateria:40},claves:["Sombras medias","Efectos medios","Trazado de rayos apagado"]},
+  "street fighter 6":{exigencia:2,objetivos:{equilibrado:60,calidad:60,bateria:60},claves:["Sombras medias","Efectos medios","Texturas altas"]},
+  "tekken 8":{exigencia:3,objetivos:{equilibrado:60,calidad:60,bateria:60},claves:["Sombras medias","Efectos medios","Texturas altas"]},
+  "dragon's dogma 2":{fsr4:true,exigencia:4,objetivos:{equilibrado:40,calidad:30,bateria:30},claves:["Sombras medias","Reflejos bajos","Efectos medios"]},
+  "rise of the ronin":{exigencia:3,objetivos:{equilibrado:60,calidad:45,bateria:40},claves:["Sombras medias","Efectos medios","Distancia de visión media"]},
+  "final fantasy xvi":{fsr4:true,exigencia:4,objetivos:{equilibrado:40,calidad:30,bateria:30},claves:["Sombras medias","Efectos medios","Reflejos bajos"]},
+  "final fantasy vii rebirth":{fsr4:true,exigencia:3,objetivos:{equilibrado:60,calidad:45,bateria:40},claves:["Sombras medias","Efectos medios","Distancia de visión media"]},
+  "indiana jones and the great circle":{exigencia:4,objetivos:{equilibrado:40,calidad:30,bateria:30},claves:["Sombras medias","Reflejos bajos","Trazado de rayos apagado"]},
+  "s.t.a.l.k.e.r. 2: heart of chornobyl":{fsr4:true,exigencia:4,objetivos:{equilibrado:40,calidad:30,bateria:30},claves:["Sombras medias","Reflejos bajos","Efectos medios"]},
+  "kingdom come: deliverance ii":{fsr4:true,exigencia:3,objetivos:{equilibrado:60,calidad:45,bateria:40},claves:["Sombras medias","Vegetación media","Distancia de visión media"]},
+  "avowed":{exigencia:3,objetivos:{equilibrado:60,calidad:45,bateria:40},claves:["Sombras medias","Efectos medios","Reflejos bajos"]},
+  "south of midnight":{exigencia:3,objetivos:{equilibrado:60,calidad:45,bateria:40},claves:["Sombras medias","Efectos medios","Texturas altas"]},
+  "clair obscur: expedition 33":{fsr4:true,exigencia:3,objetivos:{equilibrado:60,calidad:45,bateria:40},claves:["Sombras medias","Efectos medios","Reflejos bajos"]},
+  "the elder scrolls iv: oblivion":{fsr4:true,exigencia:4,objetivos:{equilibrado:40,calidad:30,bateria:30},claves:["Sombras medias","Reflejos bajos","Vegetación media"]}
 };
 DESTACADOS.forEach(d=>{const k=normTitulo(d.titulo); if(!PERFILES[k]) PERFILES[k]={fsr4:!!d.fsr4,exigencia:d.exigencia,objetivos:d.objetivos,claves:d.claves};});
 function aplicarPerfil(juego){
@@ -242,11 +272,16 @@ function aplicarPerfil(juego){
   return {...juego, fsr4:!!perfil.fsr4, exigencia:juego.exigencia||perfil.exigencia,
     objetivos:juego.objetivos||perfil.objetivos, claves:(juego.claves&&juego.claves.length)?juego.claves:perfil.claves};
 }
-function tieneFSR4(juego){ return !!(juego && (juego.fsr4 || (PERFILES[normTitulo(juego.titulo)]||{}).fsr4)); }
+function tieneFSR4(juego){
+  if (!juego) return false;
+  const bruto = String(juego.titulo||"").toLowerCase();
+  if (bruto.includes("witcher 3")) return bruto.includes("remastered");
+  return !!(juego.fsr4 || (PERFILES[normTitulo(juego.titulo)]||{}).fsr4);
+}
 // Escaladores que constan en el juego (FSR temporal / XeSS). DLSS no se
 // ofrece en ROG Ally: es AMD. RSR y Auto SR son del sistema/driver.
-const CON_FSR = new Set(["cyberpunk 2077","the witcher 3: wild hunt","baldur's gate 3","resident evil 4","dead island 2","dying light 2","forza horizon 5","red dead redemption 2","hogwarts legacy","ghost of tsushima director's cut","marvel's spider-man: miles morales","alan wake 2","assassin's creed shadows","call of duty: black ops 6","call of duty: warzone","doom: the dark ages","lies of p","monster hunter wilds","star wars outlaws","stellar blade","the last of us part i","the last of us part ii remastered","black myth: wukong","mafia: the old country","path of exile 2","grand theft auto v","starfield","diablo iv","helldivers 2","palworld","enlisted","war thunder","apex legends","fortnite","rocket league","microsoft flight simulator","f1 24","ea sports fc 25","assassin's creed mirage","avatar: frontiers of pandora","the finals","remnant ii","armored core vi fires of rubicon","street fighter 6","tekken 8","dragon's dogma 2","rise of the ronin","final fantasy xvi","final fantasy vii rebirth","indiana jones and the great circle","s.t.a.l.k.e.r. 2: heart of chornobyl","kingdom come: deliverance ii","avowed","south of midnight","clair obscur: expedition 33","the elder scrolls iv: oblivion remastered","expedition 33"]);
-const CON_XESS = new Set(["cyberpunk 2077","the witcher 3: wild hunt","dying light 2","hogwarts legacy","ghost of tsushima director's cut","marvel's spider-man: miles morales","alan wake 2","assassin's creed shadows","doom: the dark ages","lies of p","monster hunter wilds","star wars outlaws","the last of us part i","the last of us part ii remastered","black myth: wukong","starfield","diablo iv","helldivers 2","microsoft flight simulator","assassin's creed mirage","avatar: frontiers of pandora","the finals","remnant ii","dragon's dogma 2","final fantasy xvi","indiana jones and the great circle","s.t.a.l.k.e.r. 2: heart of chornobyl","kingdom come: deliverance ii","avowed","clair obscur: expedition 33"]);
+const CON_FSR = new Set(["cyberpunk 2077","the witcher 3: wild hunt","baldur's gate 3","resident evil 4","dead island 2","dying light 2","forza horizon 5","red dead redemption 2","hogwarts legacy","ghost of tsushima director's cut","marvel's spider-man: miles morales","alan wake 2","assassin's creed shadows","call of duty: black ops 6","call of duty: warzone","doom: the dark ages","lies of p","monster hunter wilds","star wars outlaws","stellar blade","the last of us part i","the last of us part ii remastered","black myth: wukong","mafia: the old country","path of exile 2","grand theft auto v","starfield","diablo iv","helldivers 2","enlisted","war thunder","microsoft flight simulator","f1 24","assassin's creed mirage","avatar: frontiers of pandora","the finals","remnant ii","tekken 8","dragon's dogma 2","rise of the ronin","final fantasy xvi","final fantasy vii rebirth","indiana jones and the great circle","s.t.a.l.k.e.r. 2: heart of chornobyl","kingdom come: deliverance ii","avowed","clair obscur: expedition 33","expedition 33","the elder scrolls iv: oblivion"]);
+const CON_XESS = new Set(["cyberpunk 2077","the witcher 3: wild hunt","baldur's gate 3","dying light 2","forza horizon 5","hogwarts legacy","ghost of tsushima director's cut","marvel's spider-man: miles morales","alan wake 2","assassin's creed shadows","call of duty: black ops 6","call of duty: warzone","doom: the dark ages","monster hunter wilds","star wars outlaws","the last of us part ii remastered","black myth: wukong","mafia: the old country","path of exile 2","starfield","diablo iv","helldivers 2","enlisted","war thunder","fortnite","f1 24","assassin's creed mirage","avatar: frontiers of pandora","the finals","remnant ii","tekken 8","rise of the ronin","final fantasy xvi","indiana jones and the great circle","s.t.a.l.k.e.r. 2: heart of chornobyl","kingdom come: deliverance ii","avowed","clair obscur: expedition 33","expedition 33","the elder scrolls iv: oblivion"]);
 // Un solo escalador, elegido automáticamente por juego, modelo y modo:
 // FSR 4.1 (Xbox Ally X con soporte) > FSR del juego > Auto SR (Xbox Ally X)
 // > XeSS del juego > RSR del driver. Ninguno solo en juego ligero y
@@ -255,7 +290,7 @@ function escaladorPara(juego, m, ex, preset){
   const titulo = normTitulo(juego && juego.titulo);
   if (ex <= 1) return "Ninguno";
   if (m.fsr4 && tieneFSR4(juego)) return "FSR 4.1 · " + preset;
-  if (CON_FSR.has(titulo)) return "FSR del juego · " + preset;
+  if (CON_FSR.has(titulo) || titulo.includes("witcher 3")) return "FSR del juego · " + preset;
   if (ex === 2 && preset !== "Rendimiento") return "Ninguno";
   if (m.autoSR) return "Auto SR";
   if (CON_XESS.has(titulo)) return "XeSS del juego · " + preset;
@@ -319,39 +354,38 @@ const DETALLES = {
  ["Oclusión ambiental","Media"],["Efectos volumétricos","Medio"],
  ["Trazado de rayos","Apagado"],["Iluminación de trazado de caminos","Apagado"]],
 "the witcher 3: wild hunt": (m,r)=>[
- ["Resolución",r.res==="1080p"?"1920x1080":"1600x900"],["Límite de FPS",r.fps+" FPS"],
+ ["Resolución",r.res==="1080p"?"1920x1080":r.res==="900p"?"1600x900":"1280x720"],["Límite de FPS",r.fps>=45?"60 FPS":"30 FPS"],
  ["Sincronización vertical","Apagado"],["Pantalla completa","Activado"],
  ["Desenfoque de movimiento","Apagado"],["Viñeta","Apagado"],["Aberración cromática","Apagado"],
  ["Escalador",r.escalador],["Sombras","Medio"],["Texturas","Alto"],["Follaje","Medio"],
  ["Distancia de visión","Media"],["HairWorks","Apagado"],["Reflejos del agua","Medio"],
  ["Oclusión ambiental","SSAO"],["Trazado de rayos","Apagado"]],
 "baldur's gate 3": (m,r)=>[
- ["Resolución",r.res==="1080p"?"1920x1080":"1600x900"],["Límite de FPS",r.fps+" FPS"],
+ ["Resolución",r.res==="1080p"?"1920x1080":r.res==="900p"?"1600x900":"1280x720"],["Límite de FPS",r.fps+" FPS"],
  ["Sincronización vertical","Apagado"],["Pantalla completa","Activado"],
  ["Desenfoque de movimiento","Apagado"],["Escalador",r.escalador],
  ["Calidad de modelos","Media"],["Texturas","Altas"],["Sombras","Medias"],
- ["Oclusión ambiental","Media"],["Reflejos","Medios"],["Multitud dinámica","Baja"],
+ ["Oclusión ambiental","Activada"],["Reflejos","Medios"],["Multitud dinámica","Baja"],
  ["Animaciones de multitud","Bajas"],["Efectos","Medios"]],
 "elden ring": (m,r)=>[
- ["Resolución",r.res==="1080p"?"1920x1080":"1600x900"],["Límite de FPS",r.fps+" FPS"],
- ["Sincronización vertical","Apagado"],["Pantalla completa","Activado"],
- ["Desenfoque de movimiento","Apagado"],["Escalador",r.escalador],
+ ["Resolución",r.res==="1080p"?"1920x1080":r.res==="900p"?"1600x900":"1280x720"],
+ ["Pantalla completa","Activado"],["Escalador",r.escalador],
  ["Texturas","Altas"],["Antialiasing","Medio"],["SSAO","Medio"],["Profundidad de campo","Baja"],
- ["Desenfoque de movimiento (calidad)","Baja"],["Sombras","Medias"],["Iluminación","Media"],
+ ["Desenfoque de movimiento","Apagado"],["Sombras","Medias"],["Iluminación","Media"],
  ["Efectos","Medios"],["Reflejos","Bajos"],["Trazado de rayos","Apagado"]],
 "resident evil 4": (m,r)=>[
- ["Resolución",r.res==="1080p"?"1920x1080":"1600x900"],["Límite de FPS",r.fps+" FPS"],
+ ["Resolución",r.res==="1080p"?"1920x1080":r.res==="900p"?"1600x900":"1280x720"],["Velocidad de fotogramas","Variable"],
  ["Sincronización vertical","Apagado"],["Pantalla completa","Activado"],
  ["Desenfoque de movimiento","Apagado"],["Escalador",r.escalador],
  ["Texturas","Altas"],["Filtrado anisotrópico","Alto"],["Sombras","Medias"],
  ["Reflejos en espacio de pantalla","Apagado"],["Oclusión ambiental","Media"],
  ["Efectos volumétricos","Medios"],["Trazado de rayos","Apagado"],["Pelo","Normal"]],
 "dead island 2": (m,r)=>[
- ["Resolución",r.res==="1080p"?"1920x1080":"1600x900"],["Límite de FPS",r.fps+" FPS"],
+ ["Resolución",r.res==="1080p"?"1920x1080":r.res==="900p"?"1600x900":"1280x720"],["Límite de FPS",r.fps+" FPS"],
  ["Sincronización vertical","Apagado"],["Pantalla completa","Activado"],
  ["Desenfoque de movimiento","Apagado"],["Escalador",r.escalador],
  ["Texturas","Altas"],["Sombras","Medias"],["Efectos","Medios"],
- ["Distancia de visión","Media"],["Reflejos","Bajos"],["Antialiasing","Medio"]],
+ ["Distancia de visión","Media"],["Reflejos","Bajos"],["Antialiasing",m==="bateria"?"Temporal (bajo)":"Temporal (alto)"]],
 "dying light 2": (m,r)=>[
  ["Resolución",r.res==="1080p"?"1920x1080":r.res==="900p"?"1600x900":"1280x720"],
  ["Límite de FPS",r.fps+" FPS"],["Sincronización vertical","Apagado"],["Pantalla completa","Activado"],
@@ -359,7 +393,7 @@ const DETALLES = {
  ["Sombras","Medias"],["Texturas","Altas"],["Distancia de visión","Media"],
  ["Reflejos","Bajos"],["Oclusión ambiental","Media"],["Trazado de rayos","Apagado"]],
 "red dead redemption 2": (m,r)=>[
- ["Resolución",r.res==="1080p"?"1920x1080":"1600x900"],["Límite de FPS",r.fps+" FPS"],
+ ["Resolución",r.res==="1080p"?"1920x1080":r.res==="900p"?"1600x900":"1280x720"],
  ["Sincronización vertical","Apagado"],["Pantalla completa","Activado"],
  ["Desenfoque de movimiento","Apagado"],["Escalador",r.escalador],
  ["Texturas","Altas"],["Filtrado anisotrópico","8x"],["Sombras","Medias"],
@@ -367,9 +401,9 @@ const DETALLES = {
  ["Geometría","Media"],["Iluminación global","Media"],["MSAA","Apagado"]],
 "hogwarts legacy": (m,r)=>[
  ["Resolución",r.res==="1080p"?"1920x1080":r.res==="900p"?"1600x900":"1280x720"],
- ["Límite de FPS",r.fps+" FPS"],["Sincronización vertical","Apagado"],["Pantalla completa","Activado"],
+ ["Límite de FPS",r.fps>=40?"60 FPS":"30 FPS"],["Sincronización vertical","Apagado"],["Pantalla completa","Activado"],
  ["Desenfoque de movimiento","Apagado"],["Escalador",r.escalador],
- ["Texturas","Altas"],["Sombras","Medias"],["Efectos","Medios"],["Población","Media"],
+ ["Texturas","Altas"],["Sombras","Medias"],["Efectos","Medios"],["Calidad de población","Media"],
  ["Distancia de visión","Media"],["Reflejos","Bajos"],["Trazado de rayos","Apagado"]]
 };
 function ajustesDetallados(juego, r){
@@ -377,28 +411,25 @@ function ajustesDetallados(juego, r){
   if (fn) return fn(estado.modo, r);
   const ex = exigenciaDe(juego);
   const nivel = (alto, medio, bajo) => estado.modo==="calidad" ? alto : estado.modo==="bateria" ? bajo : medio;
+  // Juego sin ficha propia: solo ajustes del sistema y opciones internas
+  // marcadas «si existe», porque no consta que ese menú las tenga.
   const filas = [
     ["Resolución", r.res==="1080p"?"1920x1080":r.res==="900p"?"1600x900":"1280x720"],
-    ["Límite de FPS", r.fps+" FPS"],
-    ["Sincronización vertical","Apagado"],
-    ["Pantalla completa","Activado"],
-    ["Desenfoque de movimiento","Apagado"],
+    ["Límite de FPS (si existe)", r.fps+" FPS"],
+    ["Sincronización vertical (si existe)","Apagado"],
+    ["Pantalla completa (si existe)","Activado"],
+    ["Desenfoque de movimiento (si existe)","Apagado"],
     ["Escalador", r.escalador],
-    ["Texturas", ex >= 4 && r.vram < 8 ? "Medias" : nivel("Altas","Altas","Medias")],
-    ["Filtrado anisotrópico", nivel("16x","8x","4x")],
-    ["Sombras", ex>=4 ? nivel("Medias","Bajas","Bajas") : nivel("Altas","Medias","Bajas")],
-    ["Antialiasing", r.escalador==="Ninguno" ? "TAA" : "Apagado"],
-    ["Oclusión ambiental", ex >= 4 ? nivel("Media","Baja","Apagada") : nivel("Alta","Media","Baja")],
-    ["Reflejos", ex>=3 ? nivel("Medios","Bajos","Apagado") : "Medios"],
-    ["Efectos / partículas", nivel("Medios","Medios","Bajos")],
-    ["Distancia de visión", nivel("Alta","Media","Media")],
-    ["Trazado de rayos","Apagado"]
+    ["Texturas (si existe)", nivel("Altas","Altas","Medias")],
+    ["Filtrado anisotrópico (si existe)", nivel("16x","8x","4x")],
+    ["Sombras (si existe)", ex>=4 ? nivel("Medias","Bajas","Bajas") : nivel("Altas","Medias","Bajas")],
+    ["Antialiasing (si existe)", r.escalador==="Ninguno" ? "TAA" : "Apagado"],
+    ["Oclusión ambiental (si existe)", ex >= 4 ? nivel("Media","Baja","Apagada") : nivel("Alta","Media","Baja")],
+    ["Reflejos (si existe)", ex>=3 ? nivel("Medios","Bajos","Apagado") : "Medios"],
+    ["Efectos / partículas (si existe)", nivel("Medios","Medios","Bajos")],
+    ["Distancia de visión (si existe)", nivel("Alta","Media","Media")],
+    ["Trazado de rayos (si existe)","Apagado"]
   ];
-  const g=(juego.generos||[]).join(" ").toLowerCase();
-  if (/carrera|racing|deporte|sports/.test(g)) filas.push(["Reflejos del coche","Medios"],["Detalle del circuito","Alto"],["Espejos retrovisores","Medios"]);
-  else if (/rol|rpg|aventura|adventure/.test(g)) filas.push(["Densidad de población","Media"],["Detalle del mundo","Medio"],["Vegetación","Media"]);
-  else if (/acción|action|shooter/.test(g)) filas.push(["Efectos de impacto","Medios"],["Detalle de armas","Alto"],["Física","Media"]);
-  else if (/estrategia|strategy|simulación|simulation/.test(g)) filas.push(["Detalle de unidades","Alto"],["Sombras de unidades","Medias"],["Efectos del mapa","Medios"]);
   return filas;
 }
 
@@ -410,17 +441,24 @@ function exigenciaDe(juego){
   if (estado.exigencia !== "auto") return Number(estado.exigencia);
   if (juego.exigencia) return juego.exigencia;
   const req = (juego.requisitosRec || juego.requisitosMin || "").toLowerCase();
-  if (/rtx 40|rtx 30[7-9]0|rx 7[7-9]00|32 gb/.test(req)) return 4;
-  if (/rtx 20|rtx 30[5-6]0|gtx 16|rx 6[6-9]00|16 gb/.test(req)) return 3;
-  if (/gtx 10|rx 5|8 gb/.test(req)) return 2;
+  const ram = Number((req.match(/(?:memoria|memory)[^0-9]*(\d+)\s*gb/)||[])[1] || 0);
+  if (/rtx\s*50|rtx\s*40[89]0|rx\s*9070|rx\s*7900/.test(req) || ram >= 32) return 4;
+  if (/rtx\s*40[6-9]0|rtx\s*30[7-9]0|rx\s*7[7-9]00|rx\s*9060/.test(req)) return 4;
+  if (/rtx\s*30|rtx\s*40|rtx\s*20[7-9]0|rx\s*6[6-9]00|rx\s*7[6-9]00|arc\s*a7/.test(req)) return 3;
+  if (/gtx\s*16|rtx\s*2060|rx\s*5[6-9]00|gtx\s*10[7-9]0/.test(req)) return 2;
+  if (/gtx\s*10[0-6]0|rx\s*4[6-9]0|rx\s*5[0-8]0|intel\s*(uhd|iris)|gr[aá]ficos integrados/.test(req) || (ram && ram <= 8)) return 1;
+  if (ram >= 16) return 3;
   const g = (juego.generos||[]).join(" ").toLowerCase();
   const anio = Number(String(juego.fecha||"").match(/(\d{4})/)?.[1] || 0);
-  if (/plataformas|platformer|puzzle|casual|2d/.test(g)) return anio >= 2022 ? 2 : 1;
-  if (/carreras|deportes|racing|sports/.test(g)) return anio >= 2020 ? 3 : 2;
+  if (/plataformas|platformer|puzzle|casual|2d|point and click|aventura gr[aá]fica/.test(g)) return anio >= 2023 ? 2 : 1;
+  if (/carreras|deportes|racing|sports|lucha|fighting/.test(g)) return anio >= 2020 ? 3 : 2;
+  if (/acci[oó]n|action|rol|rpg|aventura|adventure|shooter|disparos|mundo abierto|open world|supervivencia|survival/.test(g))
+    return anio && anio < 2016 ? 2 : 3;
   if (anio && anio < 2011) return 1;
-  if (anio && anio < 2016) return 2;
-  if (/rol|aventura|rpg|adventure|action/.test(g)) return 3;
-  return 2;
+  if (anio && anio < 2018) return 2;
+  // Desconocido reciente sin datos: exigente por defecto. Mejor que sobre
+  // fluidez a que el ajuste haga ir mal el juego.
+  return anio >= 2018 ? 3 : 2;
 }
 
 function recomendacion(juego){
@@ -428,20 +466,18 @@ function recomendacion(juego){
   const turbo = enc ? m.turboEnc : m.turboBat;
   const preset = estado.modo === "bateria" ? "Rendimiento" : estado.modo === "calidad" ? "Calidad" : "Equilibrado";
   let escalador = escaladorPara(j, m, ex, preset);
-  // Prioridad 1080p real: en Calidad, si el escalador del sistema obligaría
-  // a bajar la resolución y el juego es viable a nativo, 1080p sin escalador.
-  if (estado.modo === "calidad" && /Auto SR|RSR/.test(escalador) && ex <= 3) escalador = "Ninguno";
   // Potencia: Turbo de verdad solo enchufado; en batería, techo sensato.
   let tdp;
   if (estado.modo === "bateria") tdp = ex <= 1 ? m.silencio : ex === 2 ? m.silencio + 2 : m.rendimiento - 4;
-  else if (estado.modo === "calidad") tdp = enc ? turbo : Math.min(20, turbo);
-  else tdp = ex <= 1 ? m.silencio + 2 : ex === 2 ? m.rendimiento - 2 : enc ? Math.min(turbo, m.rendimiento + 3) : m.rendimiento;
+  else if (estado.modo === "calidad") tdp = ex <= 1 ? m.silencio : ex === 2 ? m.rendimiento
+    : ex === 3 ? m.rendimiento + 3 : Math.min(turbo, m.rendimiento + (enc ? 8 : 3));
+  else tdp = ex <= 1 ? m.silencio : ex === 2 ? m.rendimiento - 2 : enc ? Math.min(turbo, m.rendimiento + 3) : m.rendimiento;
   tdp = Math.max(m.silencio, Math.min(tdp, turbo));
   // FPS objetivo realista por exigencia y modo (base ROG Xbox Ally X),
   // escalado al modelo y redondeado a valores que encajan en 120 Hz.
   const base = { bateria:[60,60,40,30], equilibrado:[60,60,45,40], calidad:[60,60,45,30] }[estado.modo][ex-1];
   let fps = (j.objetivos && j.objetivos[estado.modo]) ? j.objetivos[estado.modo] : base;
-  if (ex >= 3) fps = fps * (0.55 + 0.45 * m.factor);
+  if (ex >= 3) fps = fps * (0.35 + 0.65 * m.factor);
   const permitidos = [30,40,45,60];
   fps = permitidos.filter(v => v <= fps + 2).pop() || 30;
   if (ex >= 4 && m.factor < 0.7) fps = 30;
@@ -454,7 +490,7 @@ function recomendacion(juego){
   const res = temporal ? "1080p"
     : sistema ? (ex >= 4 && (estado.modo === "bateria" || m.factor < 0.7) ? "720p" : "900p")
     : (estado.modo === "bateria" && ex >= 4 ? "900p" : "1080p");
-  const vram = Math.min(m.vram, ex >= 4 ? 8 : ex === 3 ? 6 : 4);
+  const vram = m.vram;
   return { tdp, res, fps, hz:120, escalador, vram,
     baja: ex >= 3 ? "Baja primero las sombras un punto; si sigue justo, el escalador a Rendimiento." : "Baja primero las sombras un punto.",
     sube: temporal ? "Sube primero las texturas; si sigue sobrando, el escalador a Calidad."
