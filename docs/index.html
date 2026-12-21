@@ -913,8 +913,8 @@
         <p class="sub">Así se mueve WizDeck con el mando: recorre Fénix y Nova, de carátula en carátula, sin salir de tu pantalla de inicio.</p>
       </div>
       <figure class="media reveal" style="margin-left:0;margin-right:0">
-        <div class="console-video"><img src="assets/consola-wizdeck.jpg?v=20261220-0350" alt="ROG Xbox Ally X con WizDeck en pantalla" loading="lazy" decoding="async" /><video src="assets/jugar-wizdeck-web-sin-nieve.mp4?v=20261221-1230" poster="assets/jugar-web-sin-nieve-poster.jpg?v=20261221-1230" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Vídeo de WizDeck en marcha: navegación por los inicios Fénix y Nova"></video></div>
-        <div class="video-controls"><button type="button" id="video-toggle" aria-label="Pausar el vídeo">Pausar</button><input type="range" id="video-progress" min="0" max="100" step="0.1" value="0" aria-label="Progreso del vídeo" /><output id="video-time" aria-live="off">0:00 / 0:22</output><button type="button" id="video-full">Verlo entero</button></div>
+        <div class="console-video"><img src="assets/consola-wizdeck.jpg?v=20261220-0350" alt="ROG Xbox Ally X con WizDeck en pantalla" loading="lazy" decoding="async" /><video src="assets/jugar-wizdeck-web-movimiento.mp4?v=20261221-1625" poster="assets/jugar-web-movimiento-poster.jpg?v=20261221-1625" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="Vídeo de WizDeck en marcha: navegación por los inicios Fénix y Nova"></video></div>
+        <div class="video-controls"><button type="button" id="video-toggle" aria-label="Reproducir el vídeo">Reproducir</button><input type="range" id="video-progress" min="0" max="100" step="0.1" value="0" aria-label="Progreso del vídeo" /><output id="video-time" aria-live="off">0:00 / 0:19</output><button type="button" id="video-full">Verlo entero</button></div>
       </figure>
     </div>
   </section>
@@ -1328,35 +1328,55 @@
 </script>
 <script>
 (function(){
-  var vids=document.querySelectorAll('.console-video video');
-  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var manualPause=false, inView=false;
-  function play(v,force){
-    if(document.hidden){ return; }
-    if(!force && (reduced || manualPause || !inView)){ return; }
-    v.muted=true; v.defaultMuted=true; v.playsInline=true;
-    var p=v.play(); if(p && p.catch){ p.catch(function(){}); }
-  }
+  var v=document.querySelector('.console-video video');
+  var box=document.querySelector('.console-video');
   var toggle=document.getElementById("video-toggle"),prog=document.getElementById("video-progress"),out=document.getElementById("video-time");
-  function fmt(t){ if(!isFinite(t))return "0:00"; t=Math.max(0,Math.floor(t)); return Math.floor(t/60)+":"+String(t%60).padStart(2,"0"); }
-  function syncVideo(){ var v=vids[0]; if(!v||!toggle)return; var paused=v.paused; toggle.textContent=paused?"Reproducir":"Pausar"; toggle.setAttribute("aria-label",paused?"Reproducir el vídeo":"Pausar el vídeo"); if(v.duration){ prog.value=(v.currentTime/v.duration*100).toFixed(1); out.textContent=fmt(v.currentTime)+" / "+fmt(v.duration); } }
-  vids.forEach(function(v){
-    v.removeAttribute("controls"); v.muted=true; v.defaultMuted=true; v.playsInline=true;
-    v.addEventListener("play",syncVideo); v.addEventListener("pause",syncVideo);
-    v.addEventListener("timeupdate",syncVideo); v.addEventListener("loadedmetadata",syncVideo);
-    v.addEventListener("click",function(){ if(v.paused){manualPause=false;play(v,true);}else{manualPause=true;v.pause();} });
-  });
-  if("IntersectionObserver" in window){
+  if(!v)return;
+  var manualPause=false,inView=false,retryTimer=null;
+  v.muted=true;v.defaultMuted=true;v.playsInline=true;v.loop=true;
+  v.setAttribute("muted","");v.setAttribute("playsinline","");v.setAttribute("autoplay","");
+  function fmt(t){if(!isFinite(t))return "0:00";t=Math.max(0,Math.floor(t));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0");}
+  function sync(){
+    if(toggle){var paused=v.paused||v.ended;toggle.textContent=paused?"Reproducir":"Pausar";toggle.setAttribute("aria-label",paused?"Reproducir el vídeo":"Pausar el vídeo");}
+    if(prog&&v.duration){prog.value=(v.currentTime/v.duration*100).toFixed(1);}
+    if(out){out.textContent=fmt(v.currentTime)+" / "+fmt(v.duration||19.8);}
+  }
+  function play(){
+    if(document.hidden||manualPause||!inView){sync();return;}
+    v.muted=true;
+    var p;
+    try{p=v.play();}catch(e){sync();return;}
+    if(p&&p.then){p.then(sync).catch(function(){sync();scheduleRetry();});}
+    sync();
+  }
+  function scheduleRetry(){
+    if(retryTimer||manualPause)return;
+    retryTimer=setTimeout(function(){retryTimer=null;if(inView&&v.paused)play();},700);
+  }
+  function togglePlay(){
+    if(v.paused||v.ended){manualPause=false;inView=true;v.muted=true;var p;try{p=v.play();}catch(e){}if(p&&p.then)p.then(sync).catch(sync);}
+    else{manualPause=true;v.pause();}
+    sync();
+  }
+  ["play","playing","pause","ended","waiting","canplay","loadedmetadata","durationchange","error"].forEach(function(ev){v.addEventListener(ev,sync);});
+  v.addEventListener("timeupdate",sync);
+  v.addEventListener("canplay",function(){if(inView&&v.paused)play();});
+  if(toggle)toggle.addEventListener("click",togglePlay);
+  if(box)box.addEventListener("click",togglePlay);
+  if(prog)prog.addEventListener("input",function(){if(v.duration){v.currentTime=prog.value/100*v.duration;sync();}});
+  if("IntersectionObserver" in window&&box){
     var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ inView=e.isIntersecting; if(inView){ play(e.target); } else { e.target.pause(); } });
-    },{threshold:0.35});
-    vids.forEach(function(v){ io.observe(v); });
-  }
-  if(toggle&&prog){
-    toggle.addEventListener("click",function(){ var v=vids[0]; if(v.paused){ manualPause=false; play(v,true); } else { manualPause=true; v.pause(); } syncVideo(); });
-    prog.addEventListener("input",function(){ var v=vids[0]; if(v.duration){ v.currentTime=prog.value/100*v.duration; syncVideo(); } });
-  }
-  document.addEventListener("visibilitychange",function(){ if(!document.hidden){ vids.forEach(function(v){play(v);}); } });
+      entries.forEach(function(e){
+        inView=e.isIntersecting&&e.intersectionRatio>0.08;
+        if(inView){play();}else{v.pause();sync();}
+      });
+    },{threshold:[0,0.08,0.25],rootMargin:"80px 0px"});
+    io.observe(box);
+  }else{inView=true;play();}
+  document.addEventListener("visibilitychange",function(){if(!document.hidden&&inView)play();else sync();});
+  window.addEventListener("pageshow",function(){sync();if(inView)play();});
+  sync();
+})();
 </script>
 
 <script>
