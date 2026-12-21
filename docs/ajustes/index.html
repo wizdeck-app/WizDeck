@@ -193,12 +193,12 @@ const MODELOS = {
 };
 const DESTACADOS = [
   { titulo:"Cyberpunk 2077", fecha:"2020-12-10", steam:"1091500", exigencia:4, fsr4:true, objetivos:{equilibrado:40,calidad:30,bateria:30}, idioma:"Voces y subtítulos en español", claves:["Sombras medias","Reflejos bajos","Densidad de gente media","Trazado de rayos apagado"] },
-  { titulo:"The Witcher 3: Wild Hunt", fecha:"2015-05-18", steam:"292030", exigencia:3, objetivos:{equilibrado:60,calidad:45,bateria:40}, idioma:"Subtítulos en español", claves:["Sombras medias","Follaje medio","HairWorks apagado","Trazado de rayos apagado"] },
+  { titulo:"The Witcher 3: Wild Hunt", fecha:"2015-05-18", steam:"292030", exigencia:3, objetivos:{equilibrado:45,calidad:45,bateria:40}, idioma:"Subtítulos en español", claves:["Sombras medias","Follaje medio","HairWorks apagado","Trazado de rayos apagado"] },
   { titulo:"Baldur's Gate 3", fecha:"2023-08-03", steam:"1086940", exigencia:3, objetivos:{equilibrado:45,calidad:40,bateria:30}, idioma:"Subtítulos en español", claves:["Sombras medias","Oclusión ambiental media","Multitud dinámica baja"] },
-  { titulo:"Elden Ring", fecha:"2022-02-25", steam:"1245620", exigencia:3, objetivos:{equilibrado:60,calidad:45,bateria:40}, idioma:"Subtítulos en español", claves:["Sombras medias","Efectos medios","Trazado de rayos apagado","El juego limita a 60 FPS"] },
+  { titulo:"Elden Ring", fecha:"2022-02-25", steam:"1245620", exigencia:3, objetivos:{equilibrado:45,calidad:45,bateria:40}, idioma:"Subtítulos en español", claves:["Sombras medias","Efectos medios","Trazado de rayos apagado","El juego limita a 60 FPS"] },
   { titulo:"Resident Evil 4", fecha:"2023-03-24", steam:"2050650", exigencia:3, objetivos:{equilibrado:60,calidad:45,bateria:40}, idioma:"Voces y subtítulos en español", claves:["Sombras medias","Reflejos apagados","Texturas altas","Trazado de rayos apagado"] },
   { titulo:"Dead Island 2", fecha:"2023-04-21", steam:"934700", exigencia:3, objetivos:{equilibrado:60,calidad:45,bateria:40}, idioma:"Subtítulos en español", claves:["Sombras medias","Efectos medios","Distancia de visión media"] },
-  { titulo:"Dying Light 2", fecha:"2022-02-04", steam:"534380", exigencia:4, objetivos:{equilibrado:45,calidad:30,bateria:30}, idioma:"Voces y subtítulos en español", claves:["Sombras medias","Reflejos bajos","Trazado de rayos apagado","Distancia de visión media"] },
+  { titulo:"Dying Light 2", fecha:"2022-02-04", steam:"534380", exigencia:4, objetivos:{equilibrado:40,calidad:30,bateria:30}, idioma:"Voces y subtítulos en español", claves:["Sombras medias","Reflejos bajos","Trazado de rayos apagado","Distancia de visión media"] },
   { titulo:"Forza Horizon 5", fecha:"2021-11-09", steam:"1551360", exigencia:2, objetivos:{equilibrado:60,calidad:60,bateria:60}, idioma:"Voces y subtítulos en español", claves:["Sombras medias","Reflejos medios","Geometría alta"] },
   { titulo:"Red Dead Redemption 2", fecha:"2018-10-26", steam:"1174180", exigencia:4, objetivos:{equilibrado:40,calidad:30,bateria:30}, idioma:"Subtítulos en español", claves:["Sombras medias","Agua media","Reflejos bajos","Niebla volumétrica media"] },
   { titulo:"Hogwarts Legacy", fecha:"2023-02-10", steam:"990080", exigencia:4, objetivos:{equilibrado:40,calidad:30,bateria:30}, idioma:"Voces y subtítulos en español", claves:["Sombras medias","Efectos medios","Población media","Trazado de rayos apagado"] }
@@ -246,10 +246,11 @@ const CON_XESS = new Set(["cyberpunk 2077","the witcher 3: wild hunt","dying lig
 // > XeSS del juego > RSR del driver. Ninguno solo en juego ligero y
 // antiguo a resolución nativa en Equilibrado/Calidad.
 function escaladorPara(juego, m, ex, preset){
-  if (m.fsr4 && tieneFSR4(juego)) return "FSR 4.1 · " + preset;
   const titulo = normTitulo(juego && juego.titulo);
-  if (ex <= 1 && preset !== "Rendimiento") return "Ninguno";
+  if (ex <= 1) return "Ninguno";
+  if (m.fsr4 && tieneFSR4(juego)) return "FSR 4.1 · " + preset;
   if (CON_FSR.has(titulo)) return "FSR del juego · " + preset;
+  if (ex === 2 && preset !== "Rendimiento") return "Ninguno";
   if (m.autoSR) return "Auto SR";
   if (CON_XESS.has(titulo)) return "XeSS del juego · " + preset;
   return "RSR";
@@ -377,11 +378,11 @@ function ajustesDetallados(juego, r){
     ["Pantalla completa","Activado"],
     ["Desenfoque de movimiento","Apagado"],
     ["Escalador", r.escalador],
-    ["Texturas", nivel("Altas","Altas","Medias")],
+    ["Texturas", ex >= 4 && r.vram < 8 ? "Medias" : nivel("Altas","Altas","Medias")],
     ["Filtrado anisotrópico", nivel("16x","8x","4x")],
     ["Sombras", ex>=4 ? nivel("Medias","Bajas","Bajas") : nivel("Altas","Medias","Bajas")],
     ["Antialiasing", r.escalador==="Ninguno" ? "TAA" : "Apagado"],
-    ["Oclusión ambiental", nivel("Alta","Media","Baja")],
+    ["Oclusión ambiental", ex >= 4 ? nivel("Media","Baja","Apagada") : nivel("Alta","Media","Baja")],
     ["Reflejos", ex>=3 ? nivel("Medios","Bajos","Apagado") : "Medios"],
     ["Efectos / partículas", nivel("Medios","Medios","Bajos")],
     ["Distancia de visión", nivel("Alta","Media","Media")],
@@ -407,43 +408,45 @@ function exigenciaDe(juego){
   if (/rtx 20|rtx 30[5-6]0|gtx 16|rx 6[6-9]00|16 gb/.test(req)) return 3;
   if (/gtx 10|rx 5|8 gb/.test(req)) return 2;
   const g = (juego.generos||[]).join(" ").toLowerCase();
-  if (/carreras|deportes|plataformas|indie|racing|sports|platformer|puzzle|casual/.test(g)) return 2;
   const anio = Number(String(juego.fecha||"").match(/(\d{4})/)?.[1] || 0);
-  if (anio && anio < 2013) return 1;
-  if (anio && anio < 2018) return 2;
+  if (/plataformas|platformer|puzzle|casual|2d/.test(g)) return anio >= 2022 ? 2 : 1;
+  if (/carreras|deportes|racing|sports/.test(g)) return anio >= 2020 ? 3 : 2;
+  if (anio && anio < 2011) return 1;
+  if (anio && anio < 2016) return 2;
   if (/rol|aventura|rpg|adventure|action/.test(g)) return 3;
   return 2;
 }
 
 function recomendacion(juego){
-  const m = MODELOS[estado.modelo], ex = exigenciaDe(juego || estado.juego), enc = estado.energia === "enchufado";
+  const j = juego || estado.juego, m = MODELOS[estado.modelo], ex = exigenciaDe(j), enc = estado.energia === "enchufado";
   const turbo = enc ? m.turboEnc : m.turboBat;
-  let tdp, res, fps, escalador;
-  if (estado.modo === "bateria"){
-    tdp = Math.max(m.silencio, m.rendimiento - 4);
-    res = ex >= 3 ? "720p" : "900p";
-    fps = ex >= 4 ? 30 : ex === 3 ? 40 : 60;
-    escalador = escaladorPara(juego || estado.juego, m, ex, "Rendimiento");
-  } else if (estado.modo === "calidad"){
-    tdp = turbo;
-    res = "1080p";
-    fps = ex >= 4 ? 30 : ex === 3 ? 45 : 60;
-    escalador = escaladorPara(juego || estado.juego, m, ex, "Calidad");
-  } else {
-    tdp = enc ? Math.min(turbo, m.rendimiento + 8) : m.rendimiento;
-    res = ex >= 4 ? "900p" : "1080p";
-    fps = ex >= 4 ? 40 : ex === 3 ? 60 : 60;
-    escalador = escaladorPara(juego || estado.juego, m, ex, "Equilibrado");
-  }
-  const propio = (juego || estado.juego || {}).objetivos;
-  if (propio && propio[estado.modo]) fps = propio[estado.modo];
-  // Modelos menos potentes: objetivo y resolución conservadores, sin prometer.
-  if (m.factor < 0.7 && ex >= 3){ res = "720p"; fps = Math.min(fps, estado.modo === "calidad" ? 30 : 40); }
-  else if (m.factor < 0.9 && ex >= 4 && estado.modo !== "calidad"){ fps = Math.min(fps, 40); }
-  const hz = fps > 60 ? 120 : 60;
-  return { tdp, res, fps, hz, escalador,
+  const preset = estado.modo === "bateria" ? "Rendimiento" : estado.modo === "calidad" ? "Calidad" : "Equilibrado";
+  const escalador = escaladorPara(j, m, ex, preset);
+  // Potencia: Turbo de verdad solo enchufado; en batería, techo sensato.
+  let tdp;
+  if (estado.modo === "bateria") tdp = ex <= 1 ? m.silencio : ex === 2 ? m.silencio + 2 : m.rendimiento - 4;
+  else if (estado.modo === "calidad") tdp = enc ? turbo : Math.min(20, turbo);
+  else tdp = ex <= 1 ? m.silencio + 2 : ex === 2 ? m.rendimiento - 2 : enc ? Math.min(turbo, m.rendimiento + 3) : m.rendimiento;
+  tdp = Math.max(m.silencio, Math.min(tdp, turbo));
+  // FPS objetivo realista por exigencia y modo (base ROG Xbox Ally X),
+  // escalado al modelo y redondeado a valores que encajan en 120 Hz.
+  const base = { bateria:[60,60,40,30], equilibrado:[60,60,45,40], calidad:[60,60,45,30] }[estado.modo][ex-1];
+  let fps = (j.objetivos && j.objetivos[estado.modo]) ? j.objetivos[estado.modo] : base;
+  if (ex >= 3) fps = fps * (0.55 + 0.45 * m.factor);
+  const permitidos = [30,40,45,60];
+  fps = permitidos.filter(v => v <= fps + 2).pop() || 30;
+  if (ex >= 4 && m.factor < 0.7) fps = 30;
+  // Resolución: con escalador temporal la salida es 1080p y manda el preset;
+  // Auto SR/RSR escalan desde 720p; nativo, 1080p (900p si batería y exigente).
+  const temporal = /FSR|XeSS/.test(escalador), sistema = /Auto SR|RSR/.test(escalador);
+  const res = temporal ? "1080p" : sistema ? "720p" :
+    (estado.modo === "bateria" && ex >= 3 ? "900p" : "1080p");
+  const vram = Math.min(m.vram, ex >= 4 ? 8 : ex === 3 ? 6 : 4);
+  return { tdp, res, fps, hz:120, escalador, vram,
     baja: ex >= 3 ? "Baja primero las sombras un punto; si sigue justo, el escalador a Rendimiento." : "Baja primero las sombras un punto.",
-    sube: "Sube primero las texturas; si sigue sobrando, pasa a 1080p o quita el límite de FPS." };
+    sube: temporal ? "Sube primero las texturas; si sigue sobrando, el escalador a Calidad."
+      : sistema ? "Sube primero las texturas; si sigue sobrando, prueba a 900p en el juego."
+      : "Sube primero las texturas; si sigue sobrando, quita el límite de FPS." };
 }
 
 function pintarFicha(){
@@ -452,7 +455,7 @@ function pintarFicha(){
   const claves = (j.claves && j.claves.length) ? j.claves : clavesPorGenero(j);
   const perfiles=[["equilibrado","Equilibrado"],["calidad","Calidad"],["bateria","Batería"]].map(([v,t])=>{
     const guardado=estado.modo; estado.modo=v; const rp=recomendacion(); estado.modo=guardado;
-    return `<button type="button" data-modo="${v}" class="perfil ${estado.modo===v?"on":""}"><b>${t}</b><span>${rp.tdp} W · ${rp.res} · ${m.vram} GB de VRAM · ${rp.fps} FPS</span></button>`;
+    return `<button type="button" data-modo="${v}" class="perfil ${estado.modo===v?"on":""}"><b>${t}</b><span>${rp.tdp} W · ${rp.res} · ${rp.vram} GB de VRAM · ${rp.fps} FPS</span></button>`;
   }).join("");
   const filas=ajustesDetallados(j,r).map(([n,v])=>`<div class="row"><small>${esc(n)}</small><strong class="valor">${esc(v)}</strong></div>`).join("");
   $("ficha").innerHTML = `
@@ -461,8 +464,8 @@ function pintarFicha(){
       <div class="perfiles" role="group" aria-label="Perfil de ajuste">${perfiles}</div>
       <div class="rows">
         <div class="row"><small>Potencia</small><strong>${r.tdp} W</strong></div>
-        <div class="row"><small>Pantalla</small><strong>${r.res} · ${r.hz} Hz</strong></div>
-        <div class="row"><small>VRAM</small><strong>${m.vram} GB</strong></div>
+        <div class="row"><small>Pantalla</small><strong>1080p · ${r.hz} Hz</strong></div>
+        <div class="row"><small>VRAM</small><strong>${r.vram} GB</strong></div>
         ${filas}
       </div>
       <p class="note"><strong>Si no llega:</strong> ${esc(r.baja)}<br><strong>Si sobra:</strong> ${esc(r.sube)}</p>
