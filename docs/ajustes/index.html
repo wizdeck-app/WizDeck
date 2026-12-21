@@ -169,7 +169,7 @@
   </div>
 
   <footer>
-    <p>Ajustes Ally es parte de <a href="../">WizDeck</a>. Los FPS son objetivo recomendado, no una medición: cada ficha lleva el sello «Recomendado para tu modelo» hasta probarla en una consola real. Carátulas y portadas de la tienda de cada juego.</p>
+    <p>Ajustes Ally es parte de <a href="../">WizDeck</a>.</p>
     <p>Proyecto independiente, sin afiliación con ASUS, ROG, Xbox ni Microsoft. Las marcas y carátulas son de sus dueños. <a href="../privacidad.html">Privacidad</a> · <a href="../aviso-legal.html">Aviso legal</a></p>
   </footer>
 </div>
@@ -261,10 +261,9 @@ function pintarFicha(){
         <div class="row"><small>FPS objetivo · límite</small><strong>${r.fps} FPS</strong></div>
         <div class="row"><small>Escalador (solo uno)</small><strong>${esc(r.escalador)}</strong></div>
       </div>
-      <div class="keys"><h3>Ajustes clave</h3><ul>${claves.map(c=>`<li>${esc(c)}</li>`).join("")}${j.idioma?`<li>${esc(j.idioma)} ✓</li>`:""}</ul></div>
+      <div class="keys"><h3>Ajustes clave</h3><ul>${claves.map(c=>`<li>${esc(c)}</li>`).join("")}</ul></div>
       <p class="note"><strong>Si no llega:</strong> ${esc(r.baja)}<br><strong>Si sobra:</strong> ${esc(r.sube)}</p>
       <span class="seal">✓ Recomendado para tu modelo</span>
-      <p class="note">Para ${esc(m.nombre)} en ${estado.energia==="enchufado"?"enchufado":"batería"}. Objetivo recomendado, no medición: pasará a «Probado» cuando se juegue en una consola real.</p>
       <div class="actions">
         <button class="btn primary" id="copiar" type="button">Copiar ajustes</button>
         <button class="btn" id="compartir" type="button">Compartir</button>
