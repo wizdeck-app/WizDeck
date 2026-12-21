@@ -99,6 +99,12 @@
   .bar i.on{background:linear-gradient(90deg,#22c55e,#eab308,#f97316)}
   .bar-label{color:var(--faint);font-size:.8rem;font-weight:700;margin-top:6px}
   .manual{grid-column:1/-1}
+  .perfiles{display:grid;gap:10px;margin-bottom:16px}
+  .perfil{font:inherit;text-align:center;border-radius:16px;border:1px solid var(--line);background:rgba(16,23,54,.9);color:var(--text);padding:14px;cursor:pointer;min-height:56px}
+  .perfil b{display:block;font-size:1rem}
+  .perfil span{display:block;color:var(--muted);font-weight:700;margin-top:3px}
+  .perfil.on{background:linear-gradient(120deg,rgba(29,123,255,.35),rgba(124,58,237,.35));border-color:var(--cyan)}
+  .row strong.valor{font-size:1rem;background:rgba(16,23,54,.95);border:1px solid var(--line);border-radius:10px;padding:7px 13px;white-space:nowrap}
   .rows{display:grid;gap:0;margin-top:4px}
   .row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 2px;border-bottom:1px solid rgba(140,175,255,.16)}
   .row small{color:#9db4ea;font-weight:700}
@@ -180,10 +186,10 @@
 "use strict";
 const API = "https://ajustes-api.wizdeck.es";
 const MODELOS = {
-  "xbox-x": { nombre:"ROG Xbox Ally X", silencio:13, rendimiento:17, turboBat:25, turboEnc:35, factor:1.0, autoSR:true, fsr4:true },
-  "xbox":   { nombre:"ROG Xbox Ally", silencio:6, rendimiento:15, turboBat:20, turboEnc:20, factor:0.55, autoSR:false, fsr4:false },
-  "ally-x": { nombre:"ROG Ally X (2024)", silencio:13, rendimiento:17, turboBat:25, turboEnc:30, factor:0.88, autoSR:false, fsr4:false },
-  "ally":   { nombre:"ROG Ally (2023)", silencio:10, rendimiento:15, turboBat:25, turboEnc:30, factor:0.82, autoSR:false, fsr4:false }
+  "xbox-x": { vram:8, nombre:"ROG Xbox Ally X", silencio:13, rendimiento:17, turboBat:25, turboEnc:35, factor:1.0, autoSR:true, fsr4:true },
+  "xbox":   { vram:6, nombre:"ROG Xbox Ally", silencio:6, rendimiento:15, turboBat:20, turboEnc:20, factor:0.55, autoSR:false, fsr4:false },
+  "ally-x": { vram:8, nombre:"ROG Ally X (2024)", silencio:13, rendimiento:17, turboBat:25, turboEnc:30, factor:0.88, autoSR:false, fsr4:false },
+  "ally":   { vram:6, nombre:"ROG Ally (2023)", silencio:10, rendimiento:15, turboBat:25, turboEnc:30, factor:0.82, autoSR:false, fsr4:false }
 };
 const DESTACADOS = [
   { titulo:"Cyberpunk 2077", fecha:"2020-12-10", steam:"1091500", exigencia:4, fsr4:true, objetivos:{equilibrado:40,calidad:30,bateria:30}, idioma:"Voces y subtítulos en español", claves:["Sombras medias","Reflejos bajos","Densidad de gente media","Trazado de rayos apagado"] },
@@ -269,6 +275,115 @@ function clavesPorGenero(juego){
   return ["Sombras medias","Reflejos bajos","Efectos medios","Trazado de rayos apagado si existe"];
 }
 
+// Ajustes internos reales por juego conocido: nombre de la opción en su menú
+// y valor recomendado propio por modo. Sin copiar datos de ninguna web.
+const DETALLES = {
+"forza horizon 5": (m,r)=>[
+ ["Resolución",r.res==="1080p"?"1920x1080":r.res==="900p"?"1600x900":"1280x720"],
+ ["Velocidad de fotogramas",r.fps+" FPS"],["Sincronización vertical","Apagado"],
+ ["Pantalla completa","Activado"],["Desenfoque de movimiento","Apagado"],
+ ["TAA",r.escalador.includes("FSR")?"Apagado":"Activado"],["FXAA","Apagado"],["MSAA","Apagado"],
+ ["Escalador",r.escalador],["Filtrado anisotrópico","Alto"],
+ ["Calidad de sombras",m==="calidad"?"Medio":"Bajo"],["Sombras nocturnas","Apagado"],
+ ["Texturas del entorno","Alto"],["Geometría del entorno","Medio"],["SSAO","Alto"],
+ ["Reflejos","Muy bajo"],["Nivel de coches del mundo","Medio"],["Terreno deformable","Alto"],
+ ["Calidad SSR","Medio"],["Efecto de lente","Medio"],["Calidad de sombreado","Alto"],
+ ["Efectos de partículas","Bajo"],["Trazado de rayos","Apagado"]],
+"cyberpunk 2077": (m,r)=>[
+ ["Resolución",r.res==="1080p"?"1920x1080":r.res==="900p"?"1600x900":"1280x720"],
+ ["Límite de FPS",r.fps+" FPS"],["Sincronización vertical","Apagado"],["Pantalla completa","Activado"],
+ ["Desenfoque de movimiento","Apagado"],["Grano de película","Apagado"],["Aberración cromática","Apagado"],
+ ["Profundidad de campo","Apagado"],["Destello de lente","Apagado"],
+ ["Escalador",r.escalador],["Nitidez del escalador","0.50"],
+ ["Sombras en cascada","Medio"],["Sombras locales","Medio"],["Texturas","Alto"],
+ ["Filtrado anisotrópico","8x"],["Densidad de multitud",m==="calidad"?"Media":"Baja"],
+ ["Geometría","Media"],["Reflejos en espacio de pantalla","Medio"],
+ ["Oclusión ambiental","Media"],["Efectos volumétricos","Medio"],
+ ["Trazado de rayos","Apagado"],["Iluminación de trazado de caminos","Apagado"]],
+"the witcher 3: wild hunt": (m,r)=>[
+ ["Resolución",r.res==="1080p"?"1920x1080":"1600x900"],["Límite de FPS",r.fps+" FPS"],
+ ["Sincronización vertical","Apagado"],["Pantalla completa","Activado"],
+ ["Desenfoque de movimiento","Apagado"],["Viñeta","Apagado"],["Aberración cromática","Apagado"],
+ ["Escalador",r.escalador],["Sombras","Medio"],["Texturas","Alto"],["Follaje","Medio"],
+ ["Distancia de visión","Media"],["HairWorks","Apagado"],["Reflejos del agua","Medio"],
+ ["Oclusión ambiental","SSAO"],["Trazado de rayos","Apagado"]],
+"baldur's gate 3": (m,r)=>[
+ ["Resolución",r.res==="1080p"?"1920x1080":"1600x900"],["Límite de FPS",r.fps+" FPS"],
+ ["Sincronización vertical","Apagado"],["Pantalla completa","Activado"],
+ ["Desenfoque de movimiento","Apagado"],["Escalador",r.escalador],
+ ["Calidad de modelos","Media"],["Texturas","Altas"],["Sombras","Medias"],
+ ["Oclusión ambiental","Media"],["Reflejos","Medios"],["Multitud dinámica","Baja"],
+ ["Animaciones de multitud","Bajas"],["Efectos","Medios"]],
+"elden ring": (m,r)=>[
+ ["Resolución",r.res==="1080p"?"1920x1080":"1600x900"],["Límite de FPS",r.fps+" FPS"],
+ ["Sincronización vertical","Apagado"],["Pantalla completa","Activado"],
+ ["Desenfoque de movimiento","Apagado"],["Escalador",r.escalador],
+ ["Texturas","Altas"],["Antialiasing","Medio"],["SSAO","Medio"],["Profundidad de campo","Baja"],
+ ["Desenfoque de movimiento (calidad)","Baja"],["Sombras","Medias"],["Iluminación","Media"],
+ ["Efectos","Medios"],["Reflejos","Bajos"],["Trazado de rayos","Apagado"]],
+"resident evil 4": (m,r)=>[
+ ["Resolución",r.res==="1080p"?"1920x1080":"1600x900"],["Límite de FPS",r.fps+" FPS"],
+ ["Sincronización vertical","Apagado"],["Pantalla completa","Activado"],
+ ["Desenfoque de movimiento","Apagado"],["Escalador",r.escalador],
+ ["Texturas","Altas"],["Filtrado anisotrópico","Alto"],["Sombras","Medias"],
+ ["Reflejos en espacio de pantalla","Apagado"],["Oclusión ambiental","Media"],
+ ["Efectos volumétricos","Medios"],["Trazado de rayos","Apagado"],["Pelo","Normal"]],
+"dead island 2": (m,r)=>[
+ ["Resolución",r.res==="1080p"?"1920x1080":"1600x900"],["Límite de FPS",r.fps+" FPS"],
+ ["Sincronización vertical","Apagado"],["Pantalla completa","Activado"],
+ ["Desenfoque de movimiento","Apagado"],["Escalador",r.escalador],
+ ["Texturas","Altas"],["Sombras","Medias"],["Efectos","Medios"],
+ ["Distancia de visión","Media"],["Reflejos","Bajos"],["Antialiasing","Medio"]],
+"dying light 2": (m,r)=>[
+ ["Resolución",r.res==="1080p"?"1920x1080":r.res==="900p"?"1600x900":"1280x720"],
+ ["Límite de FPS",r.fps+" FPS"],["Sincronización vertical","Apagado"],["Pantalla completa","Activado"],
+ ["Desenfoque de movimiento","Apagado"],["Escalador",r.escalador],
+ ["Sombras","Medias"],["Texturas","Altas"],["Distancia de visión","Media"],
+ ["Reflejos","Bajos"],["Oclusión ambiental","Media"],["Trazado de rayos","Apagado"]],
+"red dead redemption 2": (m,r)=>[
+ ["Resolución",r.res==="1080p"?"1920x1080":"1600x900"],["Límite de FPS",r.fps+" FPS"],
+ ["Sincronización vertical","Apagado"],["Pantalla completa","Activado"],
+ ["Desenfoque de movimiento","Apagado"],["Escalador",r.escalador],
+ ["Texturas","Altas"],["Filtrado anisotrópico","8x"],["Sombras","Medias"],
+ ["Agua","Media"],["Reflejos","Bajos"],["Niebla volumétrica","Media"],
+ ["Geometría","Media"],["Iluminación global","Media"],["MSAA","Apagado"]],
+"hogwarts legacy": (m,r)=>[
+ ["Resolución",r.res==="1080p"?"1920x1080":r.res==="900p"?"1600x900":"1280x720"],
+ ["Límite de FPS",r.fps+" FPS"],["Sincronización vertical","Apagado"],["Pantalla completa","Activado"],
+ ["Desenfoque de movimiento","Apagado"],["Escalador",r.escalador],
+ ["Texturas","Altas"],["Sombras","Medias"],["Efectos","Medios"],["Población","Media"],
+ ["Distancia de visión","Media"],["Reflejos","Bajos"],["Trazado de rayos","Apagado"]]
+};
+function ajustesDetallados(juego, r){
+  const fn = DETALLES[normTitulo(juego.titulo)];
+  if (fn) return fn(estado.modo, r);
+  const ex = exigenciaDe(juego);
+  const nivel = (alto, medio, bajo) => estado.modo==="calidad" ? alto : estado.modo==="bateria" ? bajo : medio;
+  const filas = [
+    ["Resolución", r.res==="1080p"?"1920x1080":r.res==="900p"?"1600x900":"1280x720"],
+    ["Límite de FPS", r.fps+" FPS"],
+    ["Sincronización vertical","Apagado"],
+    ["Pantalla completa","Activado"],
+    ["Desenfoque de movimiento","Apagado"],
+    ["Escalador", r.escalador],
+    ["Texturas", nivel("Altas","Altas","Medias")],
+    ["Filtrado anisotrópico", nivel("16x","8x","4x")],
+    ["Sombras", ex>=4 ? nivel("Medias","Bajas","Bajas") : nivel("Altas","Medias","Bajas")],
+    ["Antialiasing", r.escalador==="Ninguno" ? "TAA" : "Apagado"],
+    ["Oclusión ambiental", nivel("Alta","Media","Baja")],
+    ["Reflejos", ex>=3 ? nivel("Medios","Bajos","Apagado") : "Medios"],
+    ["Efectos / partículas", nivel("Medios","Medios","Bajos")],
+    ["Distancia de visión", nivel("Alta","Media","Media")],
+    ["Trazado de rayos","Apagado"]
+  ];
+  const g=(juego.generos||[]).join(" ").toLowerCase();
+  if (/carrera|racing|deporte|sports/.test(g)) filas.push(["Reflejos del coche","Medios"],["Detalle del circuito","Alto"],["Espejos retrovisores","Medios"]);
+  else if (/rol|rpg|aventura|adventure/.test(g)) filas.push(["Densidad de población","Media"],["Detalle del mundo","Medio"],["Vegetación","Media"]);
+  else if (/acción|action|shooter/.test(g)) filas.push(["Efectos de impacto","Medios"],["Detalle de armas","Alto"],["Física","Media"]);
+  else if (/estrategia|strategy|simulación|simulation/.test(g)) filas.push(["Detalle de unidades","Alto"],["Sombras de unidades","Medias"],["Efectos del mapa","Medios"]);
+  return filas;
+}
+
 let estado = { juego:null, modelo:"xbox-x", energia:"bateria", modo:"equilibrado", exigencia:"auto" };
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s||"").replace(/[&<>"']/g, (c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -324,23 +439,23 @@ function pintarFicha(){
   const j = estado.juego; if (!j) return;
   const r = recomendacion(), m = MODELOS[estado.modelo];
   const claves = (j.claves && j.claves.length) ? j.claves : clavesPorGenero(j);
+  const perfiles=[["equilibrado","Equilibrado"],["calidad","Calidad"],["bateria","Batería"]].map(([v,t])=>{
+    const guardado=estado.modo; estado.modo=v; const rp=recomendacion(); estado.modo=guardado;
+    return `<button type="button" data-modo="${v}" class="perfil ${estado.modo===v?"on":""}"><b>${t}</b><span>${rp.tdp} W · ${rp.res} · ${m.vram} GB de VRAM · ${rp.fps} FPS</span></button>`;
+  }).join("");
+  const filas=ajustesDetallados(j,r).map(([n,v])=>`<div class="row"><small>${esc(n)}</small><strong class="valor">${esc(v)}</strong></div>`).join("");
   $("ficha").innerHTML = `
     <div class="hero">${j.portada ? `<img src="${esc(j.portada)}" alt="Portada de ${esc(j.titulo)}" onerror="this.remove()">` : ""}<h2 id="ficha-titulo">${esc(j.titulo)}</h2></div>
     <div class="body">
-      <div class="mode" role="group" aria-label="Modo de ajuste">
-        ${[["equilibrado","Equilibrado"],["calidad","Calidad"],["bateria","Batería"]].map(([v,t])=>`<button type="button" data-modo="${v}" class="${estado.modo===v?"on":""}">${t}</button>`).join("")}
-      </div>
+      <div class="perfiles" role="group" aria-label="Perfil de ajuste">${perfiles}</div>
       <div class="rows">
         <div class="row"><small>Potencia</small><strong>${r.tdp} W</strong></div>
-        <div class="bar" aria-hidden="true">${[1,2,3,4,5,6,7,8].map(i=>`<i class="${i<=Math.round(r.tdp/35*8)?"on":""}"></i>`).join("")}</div>
-        <div class="bar-label">${r.tdp<=15?"Ahorra batería":r.tdp<=25?"Equilibrio potencia y batería":"Máxima potencia"}</div>
         <div class="row"><small>Pantalla</small><strong>${r.res} · ${r.hz} Hz</strong></div>
-        <div class="row"><small>FPS objetivo · límite</small><strong>${r.fps} FPS</strong></div>
-        <div class="row"><small>Escalador (solo uno)</small><strong>${esc(r.escalador)}</strong></div>
+        <div class="row"><small>VRAM</small><strong>${m.vram} GB</strong></div>
+        ${filas}
       </div>
-      <div class="keys"><h3>Ajustes clave</h3><ul>${claves.map(c=>`<li>${esc(c)}</li>`).join("")}</ul></div>
       <p class="note"><strong>Si no llega:</strong> ${esc(r.baja)}<br><strong>Si sobra:</strong> ${esc(r.sube)}</p>
-      <span class="seal">✓ Recomendado para tu modelo</span>
+      <span class="seal">✓ Recomendado</span>
       <div class="actions">
         <button class="btn primary" id="copiar" type="button">Copiar ajustes</button>
         <button class="btn" id="compartir" type="button">Compartir</button>
