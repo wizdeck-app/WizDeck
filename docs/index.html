@@ -442,7 +442,7 @@
   .ayuda-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
   .ayuda-face img.on{opacity:1}
   .ayuda-row{display:flex;gap:10px;justify-content:center;margin-top:18px}
-  .ayuda-row img{width:52px;height:52px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(56,189,248,.4)}
+  .ayuda-row img{width:42px;height:42px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(56,189,248,.4)}
   @media (prefers-reduced-motion:reduce){.ayuda-face img{transition:none}}
   .split{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:center}
   .split.rev{grid-template-columns:1.15fr 1fr}
@@ -564,14 +564,14 @@
   .compare .layer{position:absolute;inset:0}
   .compare .layer img{width:100%;height:100%;object-fit:cover}
   .compare .after{clip-path:inset(0 0 0 var(--split,50%))}
-  .compare .tagc{position:absolute;top:14px;z-index:3;padding:7px 14px;border-radius:999px;font-weight:900;
-    font-size:.85rem;background:rgba(3,5,18,.78);border:1px solid rgba(170,200,255,.4);color:#fff}
-  .compare .tagc.left{left:14px}.compare .tagc.right{right:14px}
+  .compare .tagc{position:absolute;top:10px;z-index:3;padding:4px 10px;border-radius:999px;font-weight:800;
+    font-size:clamp(.62rem,1.9cqw,.8rem);letter-spacing:.02em;background:rgba(3,5,18,.72);border:1px solid rgba(170,200,255,.35);color:#fff;pointer-events:none}
+  .compare .tagc.left{left:10px}.compare .tagc.right{right:10px}
   .compare .handle{position:absolute;top:0;bottom:0;left:var(--split,50%);width:3px;z-index:3;
     background:linear-gradient(180deg,var(--violet),var(--cyan));box-shadow:0 0 18px rgba(63,224,255,.8);
     transform:translateX(-50%);pointer-events:none}
   .compare .handle::after{content:"◂ ▸";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-    width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;color:#fff;
+    width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;color:#fff;
     background:linear-gradient(120deg,#7c3aed,#2563eb);border:2px solid rgba(255,255,255,.7);
     box-shadow:0 10px 30px rgba(0,0,0,.55)}
   .compare{touch-action:pan-y}.compare input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4;margin:0;-webkit-appearance:none;appearance:none;background:transparent}
@@ -594,14 +594,14 @@
   .desktop-mock::after{content:"";position:absolute;inset:0;
     background:linear-gradient(115deg,transparent 42%,rgba(191,219,254,.16) 50%,transparent 58%),
                linear-gradient(160deg,transparent 62%,rgba(2,12,40,.35) 100%)}
-  .desk-icons{position:absolute;left:2.2cqw;top:12cqw;z-index:2;display:grid;gap:1.4cqw;color:#fff;
+  .desk-icons{position:absolute;left:2.2cqw;top:13.5cqw;z-index:2;display:grid;gap:1.4cqw;color:#fff;
     font-size:1.8cqw;font-weight:600;text-align:center}
   .desk-icons span{display:grid;justify-items:center;gap:.7cqw;width:11cqw;text-shadow:0 1px 4px rgba(0,10,40,.9)}
   .desk-icons svg{width:5cqw;height:5cqw;filter:drop-shadow(0 3px 6px rgba(0,10,40,.55))}
   .desk-win{position:absolute;z-index:2;border-radius:1.6cqw;overflow:hidden;color:#1f2937;
     background:rgba(248,250,252,.96);box-shadow:0 4cqw 9cqw rgba(2,10,40,.55);border:1px solid rgba(255,255,255,.65)}
-  .desk-win.main{left:16.5cqw;top:8.5cqw;width:56cqw;height:64%}
-  .desk-win.small{right:3.5cqw;top:38%;width:34cqw;height:40%;z-index:3}
+  .desk-win.main{left:17cqw;top:9cqw;width:52cqw;height:62%}
+  .desk-win.small{right:3cqw;top:42%;width:30cqw;height:36%;z-index:3}
   .dw-title{display:flex;align-items:center;gap:1.2cqw;padding:1.5cqw 2cqw;background:rgba(241,245,249,.95);
     font-size:2.1cqw;font-weight:600;color:#334155}
   .dw-title svg{width:3cqw;height:3cqw}
@@ -635,7 +635,34 @@
   .tb-weather svg{width:3.6cqw;height:3.6cqw}
   .tb-tray{position:absolute;right:2.4cqw;display:flex;align-items:center;gap:2cqw;font-size:1.95cqw;font-weight:600;text-align:right;line-height:1.25}
   .tb-tray svg{width:3cqw;height:3cqw}
-  @media (max-width:640px){.desk-win.small{display:none}.desk-win.main{width:72cqw}.tb-weather{font-size:0}}
+  .compare-cards{display:none}
+  @media (max-width:640px){
+    .compare{display:none}
+    .compare-cards{display:grid;gap:14px}
+    .compare-card{position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(140,175,255,.35);
+      aspect-ratio:16/9;background:#0a0e24;box-shadow:0 24px 60px rgba(0,0,0,.55);container-type:inline-size;margin:0}
+    .compare-card>img{width:100%;height:100%;object-fit:cover;display:block}
+    .compare-card figcaption{position:absolute;top:10px;left:10px;z-index:6;padding:4px 10px;border-radius:999px;
+      font-weight:800;font-size:.68rem;background:rgba(3,5,18,.72);border:1px solid rgba(170,200,255,.35);color:#fff}
+    .compare-card .desk-win.small,.compare-card .tb-weather,.compare-card .dw-side{display:none}
+    .compare-card .desk-icons{top:15cqw;gap:2.4cqw;font-size:2.6cqw}
+    .compare-card .desk-icons span{width:13cqw}
+    .compare-card .desk-icons svg{width:6.5cqw;height:6.5cqw}
+    .compare-card .desk-win.main{left:20cqw;top:13cqw;width:74cqw;height:64%}
+    .compare-card .dw-title{font-size:3cqw;padding:2.2cqw 2.6cqw}
+    .compare-card .dw-address{font-size:2.8cqw;margin:0 2.6cqw;padding:1.6cqw 2.2cqw}
+    .compare-card .dw-body{padding:2.6cqw}
+    .compare-card .dw-files{font-size:2.5cqw;gap:1.6cqw}
+    .compare-card .dw-files svg{width:8cqw;height:6cqw}
+    .compare-card .win11-taskbar{height:11%}
+    .compare-card .tb-center{gap:2.4cqw}
+    .compare-card .tb-app{width:7.5cqw;height:7.5cqw}
+    .compare-card .tb-app svg{width:5.4cqw;height:5.4cqw}
+    .compare-card .tb-search{font-size:2.8cqw;padding:1.6cqw 3.4cqw 1.6cqw 2.4cqw}
+    .compare-card .tb-tray{font-size:2.6cqw;gap:2.4cqw}
+    .compare-card .tb-tray svg{width:4.2cqw;height:4.2cqw}
+    .compare-card .desk-cursor{display:none}
+  }
   .step-ui{display:flex;align-items:center;gap:10px;margin:0 0 18px;font-weight:850;color:var(--muted)}
   .step-ui .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:.9rem;
     border:1px solid rgba(170,200,255,.45);color:var(--muted)}
@@ -949,7 +976,7 @@
       <p class="label">Antes y después</p>
       <h2 id="antes-despues-title">Del escritorio a jugar.</h2>
       <p class="sub">Desliza y compara: ventanas y ratón, o tu biblioteca lista con el mando.</p>
-      <div class="compare" id="compare">
+      <div class="compare" id="compare" style="--split:50%">
         <div class="layer" aria-hidden="true">
           <div class="desktop-mock">
             <div class="desk-icons">
@@ -998,6 +1025,34 @@
         <span class="tagc right">WizDeck</span>
         <div class="handle" aria-hidden="true"></div>
         <input type="range" id="compare-range" min="0" max="100" value="50" aria-label="Comparar escritorio y WizDeck" />
+      </div>
+      <div class="compare-cards">
+        <figure class="compare-card" aria-label="Antes: el escritorio de Windows 11 con ventanas y ratón">
+          <div class="desktop-mock" aria-hidden="true">
+            <div class="desk-icons">
+              <span><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="25" rx="3" fill="#0ea5e9"/><rect x="10" y="13" width="28" height="17" rx="1.5" fill="#bae6fd"/><path d="M18 42h12M24 34v8" stroke="#e2e8f0" stroke-width="3.4" stroke-linecap="round"/></svg>Este equipo</span>
+              <span><svg viewBox="0 0 48 38" aria-hidden="true"><path d="M3 8a4 4 0 0 1 4-4h12l5 6h17a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#fbbf24"/><path d="M3 14h42v16a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#f59e0b"/></svg>Juegos</span>
+            </div>
+            <div class="desk-win main">
+              <div class="dw-title"><span>Explorador de archivos</span><span class="dw-controls"><span>—</span><span>▢</span><span class="x">✕</span></span></div>
+              <div class="dw-address"><span>‹ ›</span><span>Inicio&nbsp;›&nbsp;Juegos</span></div>
+              <div class="dw-body"><div class="dw-files"><span><svg viewBox="0 0 48 38" aria-hidden="true"><path d="M3 8a4 4 0 0 1 4-4h12l5 6h17a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#fbbf24"/><path d="M3 14h42v16a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#f59e0b"/></svg>Steam</span><span><svg viewBox="0 0 48 38" aria-hidden="true"><path d="M3 8a4 4 0 0 1 4-4h12l5 6h17a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#fbbf24"/><path d="M3 14h42v16a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#f59e0b"/></svg>Xbox</span><span><svg viewBox="0 0 48 38" aria-hidden="true"><path d="M3 8a4 4 0 0 1 4-4h12l5 6h17a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#fbbf24"/><path d="M3 14h42v16a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#f59e0b"/></svg>Epic</span><span><svg viewBox="0 0 48 38" aria-hidden="true"><path d="M3 8a4 4 0 0 1 4-4h12l5 6h17a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#fbbf24"/><path d="M3 14h42v16a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#f59e0b"/></svg>Ubisoft</span><span><svg viewBox="0 0 48 38" aria-hidden="true"><path d="M3 8a4 4 0 0 1 4-4h12l5 6h17a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#fbbf24"/><path d="M3 14h42v16a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#f59e0b"/></svg>EA</span><span><svg viewBox="0 0 48 38" aria-hidden="true"><path d="M3 8a4 4 0 0 1 4-4h12l5 6h17a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#fbbf24"/><path d="M3 14h42v16a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#f59e0b"/></svg>ROM</span></div></div>
+            </div>
+            <div class="win11-taskbar">
+              <span class="tb-center">
+                <span class="tb-app"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="15" height="15" rx="2" fill="#38bdf8"/><rect x="26" y="7" width="15" height="15" rx="2" fill="#0ea5e9"/><rect x="7" y="26" width="15" height="15" rx="2" fill="#2563eb"/><rect x="26" y="26" width="15" height="15" rx="2" fill="#1d4ed8"/></svg></span>
+                <span class="tb-search">Buscar</span>
+                <span class="tb-app"><svg viewBox="0 0 48 38" aria-hidden="true"><path d="M3 8a4 4 0 0 1 4-4h12l5 6h17a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#fbbf24"/><path d="M3 14h42v16a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#f59e0b"/></svg></span>
+              </span>
+              <span class="tb-tray"><span>12:45</span></span>
+            </div>
+          </div>
+          <figcaption>Antes · Escritorio</figcaption>
+        </figure>
+        <figure class="compare-card">
+          <img src="assets/web/fenix.jpg?v=20261221-0053" alt="Después: pantalla de inicio Fénix de WizDeck con el juego en grande y las carátulas abajo" loading="lazy" decoding="async" />
+          <figcaption>Después · WizDeck</figcaption>
+        </figure>
       </div>
     </section>
   </div>
