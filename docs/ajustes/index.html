@@ -228,7 +228,7 @@ const PERFILES = {
   "black myth: wukong":{fsr4:true,exigencia:4,objetivos:{equilibrado:40,calidad:30,bateria:30},claves:["Sombras medias","Reflejos bajos","Efectos medios","Trazado de rayos apagado"]},
   "mafia: the old country":{fsr4:true,exigencia:4,objetivos:{equilibrado:40,calidad:30,bateria:30},claves:["Sombras medias","Reflejos bajos","Efectos medios"]},
   "path of exile 2":{fsr4:true,exigencia:3,objetivos:{equilibrado:60,calidad:45,bateria:40},claves:["Sombras medias","Efectos medios","Iluminación global media"]},
-  "grand theft auto v enhanced":{fsr4:true,exigencia:3,objetivos:{equilibrado:60,calidad:45,bateria:40},claves:["Sombras medias","Reflejos medios","Densidad de población media","Trazado de rayos apagado"]}
+  "grand theft auto v":{fsr4:true,exigencia:3,objetivos:{equilibrado:60,calidad:45,bateria:40},claves:["Sombras medias","Reflejos medios","Densidad de población media","Trazado de rayos apagado"]}
 };
 function aplicarPerfil(juego){
   const perfil = PERFILES[normTitulo(juego && juego.titulo)];
@@ -237,11 +237,22 @@ function aplicarPerfil(juego){
     objetivos:juego.objetivos||perfil.objetivos, claves:(juego.claves&&juego.claves.length)?juego.claves:perfil.claves};
 }
 function tieneFSR4(juego){ return !!(juego && (juego.fsr4 || (PERFILES[normTitulo(juego.titulo)]||{}).fsr4)); }
+// Escaladores que constan en el juego (FSR temporal / XeSS). DLSS no se
+// ofrece en ROG Ally: es AMD. RSR y Auto SR son del sistema/driver.
+const CON_FSR = new Set(["cyberpunk 2077","the witcher 3: wild hunt","baldur's gate 3","resident evil 4","dead island 2","dying light 2","forza horizon 5","red dead redemption 2","hogwarts legacy","ghost of tsushima director's cut","marvel's spider-man: miles morales","alan wake 2","assassin's creed shadows","call of duty: black ops 6","call of duty: warzone","doom: the dark ages","lies of p","monster hunter wilds","star wars outlaws","stellar blade","the last of us part i","the last of us part ii remastered","black myth: wukong","mafia: the old country","path of exile 2","grand theft auto v","starfield","diablo iv","helldivers 2","palworld","enlisted","war thunder","apex legends","fortnite","rocket league","microsoft flight simulator","f1 24","ea sports fc 25","assassin's creed mirage","avatar: frontiers of pandora","the finals","remnant ii","armored core vi fires of rubicon","street fighter 6","tekken 8","dragon's dogma 2","rise of the ronin","final fantasy xvi","final fantasy vii rebirth","indiana jones and the great circle","s.t.a.l.k.e.r. 2: heart of chornobyl","kingdom come: deliverance ii","avowed","south of midnight","clair obscur: expedition 33","the elder scrolls iv: oblivion remastered","expedition 33"]);
+const CON_XESS = new Set(["cyberpunk 2077","the witcher 3: wild hunt","dying light 2","hogwarts legacy","ghost of tsushima director's cut","marvel's spider-man: miles morales","alan wake 2","assassin's creed shadows","doom: the dark ages","lies of p","monster hunter wilds","star wars outlaws","the last of us part i","the last of us part ii remastered","black myth: wukong","starfield","diablo iv","helldivers 2","microsoft flight simulator","assassin's creed mirage","avatar: frontiers of pandora","the finals","remnant ii","dragon's dogma 2","final fantasy xvi","indiana jones and the great circle","s.t.a.l.k.e.r. 2: heart of chornobyl","kingdom come: deliverance ii","avowed","clair obscur: expedition 33"]);
+// Un solo escalador, elegido automáticamente por juego, modelo y modo:
+// FSR 4.1 (Xbox Ally X con soporte) > FSR del juego > Auto SR (Xbox Ally X)
+// > XeSS del juego > RSR del driver. Ninguno solo en juego ligero y
+// antiguo a resolución nativa en Equilibrado/Calidad.
 function escaladorPara(juego, m, ex, preset){
-  if (ex < 3) return "Ninguno";
   if (m.fsr4 && tieneFSR4(juego)) return "FSR 4.1 · " + preset;
+  const titulo = normTitulo(juego && juego.titulo);
+  if (ex <= 1 && preset !== "Rendimiento") return "Ninguno";
+  if (CON_FSR.has(titulo)) return "FSR del juego · " + preset;
   if (m.autoSR) return "Auto SR";
-  return "FSR del juego · " + preset;
+  if (CON_XESS.has(titulo)) return "XeSS del juego · " + preset;
+  return "RSR";
 }
 // Orden siempre por lanzamiento, más reciente primero; sin fecha, al final.
 function fechaMs(juego){
@@ -412,7 +423,7 @@ function recomendacion(juego){
     tdp = Math.max(m.silencio, m.rendimiento - 4);
     res = ex >= 3 ? "720p" : "900p";
     fps = ex >= 4 ? 30 : ex === 3 ? 40 : 60;
-    escalador = ex >= 3 ? escaladorPara(juego || estado.juego, m, ex, "Rendimiento") : "FSR del juego · Rendimiento";
+    escalador = escaladorPara(juego || estado.juego, m, ex, "Rendimiento");
   } else if (estado.modo === "calidad"){
     tdp = turbo;
     res = "1080p";
@@ -514,7 +525,7 @@ function tarjeta(j, indice, tipo){
 }
 let catalogoItems=[], catalogoCursor="", catalogoHayMas=true, catalogoCargando=false, catalogoTotal=0;
 const catalogoVistos=new Set();
-const claveJuego=(t)=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+const claveJuego=(t)=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").replace(/\b(standard|deluxe|ultimate|complete|goty|definitive|premium|gold|elite|plus|enhanced|remastered|edition|edicion|estandar|definitiva|completa|the|a|an|y|and)\b/g," ").replace(/\s+/g," ").trim();
 function pintarCatalogo(){
   const lista=catalogoItems.filter(j=>!filtroNivel || exigenciaDe(j)===filtroNivel);
   $("catalogo").innerHTML=lista.map(j=>tarjeta(j,catalogoItems.indexOf(j),"cat")).join("");
@@ -523,7 +534,7 @@ function pintarCatalogo(){
     const steam=(j.tiendas||[]).find(t=>t.tienda==="Steam");
     elegir({...j,steam:steam?steam.id:(j.tienda==="Steam"?j.id:"")});
   });
-  const totalTxt=catalogoTotal?catalogoTotal.toLocaleString("es-ES")+" juegos · por lanzamiento":"Por lanzamiento";
+  const totalTxt="Juegos PC · por lanzamiento";
   $("biblioteca-cuenta").textContent=totalTxt;
   $("cargar-mas").style.display=catalogoHayMas?"":"none";
   $("cargar-mas").textContent=catalogoCargando?"Cargando…":"Cargar más juegos";
