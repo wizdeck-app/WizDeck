@@ -213,7 +213,7 @@ const header = (id) => `https://shared.akamai.steamstatic.com/store_item_assets/
 
 // FSR 4.1 en ROG Xbox Ally X: solo juegos con soporte que consta (FSR 3.1 o FSR 4).
 // Si un juego no está aquí, no se promete: Auto SR o el FSR del juego. Un solo escalador.
-const normTitulo = (t) => String(t||"").toLowerCase().replace(/[®™]/g,"").replace(/\s+/g," ").trim();
+const normTitulo = (t) => String(t||"").toLowerCase().replace(/[®™]/g,"").replace(/\s*-\s*(complete|definitive|goty|ultimate|deluxe|gold|premium|enhanced|remastered)( edition)?$/,"").replace(/\s+(complete|definitive|goty|ultimate|deluxe|gold|premium|enhanced|remastered) edition$/,"").replace(/\s+/g," ").trim();
 // Mejores ajustes propios por juego conocido: exigencia, objetivo y ajustes clave suyos.
 const PERFILES = {
   "cyberpunk 2077":{fsr4:true,exigencia:4,objetivos:{equilibrado:40,calidad:30,bateria:30},claves:["Sombras medias","Reflejos bajos","Densidad de gente media","Trazado de rayos apagado"]},
@@ -235,6 +235,7 @@ const PERFILES = {
   "path of exile 2":{fsr4:true,exigencia:3,objetivos:{equilibrado:60,calidad:45,bateria:40},claves:["Sombras medias","Efectos medios","Iluminación global media"]},
   "grand theft auto v":{fsr4:true,exigencia:3,objetivos:{equilibrado:60,calidad:45,bateria:40},claves:["Sombras medias","Reflejos medios","Densidad de población media","Trazado de rayos apagado"]}
 };
+DESTACADOS.forEach(d=>{const k=normTitulo(d.titulo); if(!PERFILES[k]) PERFILES[k]={fsr4:!!d.fsr4,exigencia:d.exigencia,objetivos:d.objetivos,claves:d.claves};});
 function aplicarPerfil(juego){
   const perfil = PERFILES[normTitulo(juego && juego.titulo)];
   if (!perfil) return juego;
@@ -426,7 +427,10 @@ function recomendacion(juego){
   const j = juego || estado.juego, m = MODELOS[estado.modelo], ex = exigenciaDe(j), enc = estado.energia === "enchufado";
   const turbo = enc ? m.turboEnc : m.turboBat;
   const preset = estado.modo === "bateria" ? "Rendimiento" : estado.modo === "calidad" ? "Calidad" : "Equilibrado";
-  const escalador = escaladorPara(j, m, ex, preset);
+  let escalador = escaladorPara(j, m, ex, preset);
+  // Prioridad 1080p real: en Calidad, si el escalador del sistema obligaría
+  // a bajar la resolución y el juego es viable a nativo, 1080p sin escalador.
+  if (estado.modo === "calidad" && /Auto SR|RSR/.test(escalador) && ex <= 3) escalador = "Ninguno";
   // Potencia: Turbo de verdad solo enchufado; en batería, techo sensato.
   let tdp;
   if (estado.modo === "bateria") tdp = ex <= 1 ? m.silencio : ex === 2 ? m.silencio + 2 : m.rendimiento - 4;
@@ -441,16 +445,20 @@ function recomendacion(juego){
   const permitidos = [30,40,45,60];
   fps = permitidos.filter(v => v <= fps + 2).pop() || 30;
   if (ex >= 4 && m.factor < 0.7) fps = 30;
-  // Resolución: con escalador temporal la salida es 1080p y manda el preset;
-  // Auto SR/RSR escalan desde 720p; nativo, 1080p (900p si batería y exigente).
+  // Resolución, prioridad de Sergio: 1080p real, si no 900p, y 720p solo
+  // como último recurso viable. Temporal (FSR/XeSS): salida 1080p.
+  // Sistema (Auto SR/RSR): entra a 900p; 720p solo muy exigente en modo
+  // Batería o en el modelo más flojo. Nativo: 1080p (900p en Batería si
+  // el juego es muy exigente).
   const temporal = /FSR|XeSS/.test(escalador), sistema = /Auto SR|RSR/.test(escalador);
-  const res = temporal ? "1080p" : sistema ? "720p" :
-    (estado.modo === "bateria" && ex >= 3 ? "900p" : "1080p");
+  const res = temporal ? "1080p"
+    : sistema ? (ex >= 4 && (estado.modo === "bateria" || m.factor < 0.7) ? "720p" : "900p")
+    : (estado.modo === "bateria" && ex >= 4 ? "900p" : "1080p");
   const vram = Math.min(m.vram, ex >= 4 ? 8 : ex === 3 ? 6 : 4);
   return { tdp, res, fps, hz:120, escalador, vram,
     baja: ex >= 3 ? "Baja primero las sombras un punto; si sigue justo, el escalador a Rendimiento." : "Baja primero las sombras un punto.",
     sube: temporal ? "Sube primero las texturas; si sigue sobrando, el escalador a Calidad."
-      : sistema ? "Sube primero las texturas; si sigue sobrando, prueba a 900p en el juego."
+      : sistema ? "Sube primero las texturas; si sigue sobrando, prueba a 1080p en el juego."
       : "Sube primero las texturas; si sigue sobrando, quita el límite de FPS." };
 }
 
