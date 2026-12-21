@@ -178,25 +178,94 @@
 "use strict";
 const API = "https://ajustes-api.wizdeck.es";
 const MODELOS = {
-  "xbox-x": { nombre:"ROG Xbox Ally X", silencio:13, rendimiento:17, turboBat:25, turboEnc:35, factor:1.0, autoSR:true },
-  "xbox":   { nombre:"ROG Xbox Ally", silencio:6, rendimiento:15, turboBat:20, turboEnc:20, factor:0.55, autoSR:false },
-  "ally-x": { nombre:"ROG Ally X (2024)", silencio:13, rendimiento:17, turboBat:25, turboEnc:30, factor:0.88, autoSR:false },
-  "ally":   { nombre:"ROG Ally (2023)", silencio:10, rendimiento:15, turboBat:25, turboEnc:30, factor:0.82, autoSR:false }
+  "xbox-x": { nombre:"ROG Xbox Ally X", silencio:13, rendimiento:17, turboBat:25, turboEnc:35, factor:1.0, autoSR:true, fsr4:true },
+  "xbox":   { nombre:"ROG Xbox Ally", silencio:6, rendimiento:15, turboBat:20, turboEnc:20, factor:0.55, autoSR:false, fsr4:false },
+  "ally-x": { nombre:"ROG Ally X (2024)", silencio:13, rendimiento:17, turboBat:25, turboEnc:30, factor:0.88, autoSR:false, fsr4:false },
+  "ally":   { nombre:"ROG Ally (2023)", silencio:10, rendimiento:15, turboBat:25, turboEnc:30, factor:0.82, autoSR:false, fsr4:false }
 };
 const DESTACADOS = [
-  { titulo:"Cyberpunk 2077", steam:"1091500", exigencia:4, idioma:"Voces y subtítulos en español", claves:["Sombras medias","Reflejos bajos","Densidad de gente media","Trazado de rayos apagado"] },
-  { titulo:"The Witcher 3: Wild Hunt", steam:"292030", exigencia:3, idioma:"Subtítulos en español", claves:["Sombras medias","Follaje medio","HairWorks apagado","Trazado de rayos apagado"] },
-  { titulo:"Baldur's Gate 3", steam:"1086940", exigencia:3, idioma:"Subtítulos en español", claves:["Sombras medias","Oclusión ambiental media","Multitud dinámica baja"] },
-  { titulo:"Elden Ring", steam:"1245620", exigencia:3, idioma:"Subtítulos en español", claves:["Sombras medias","Efectos medios","Trazado de rayos apagado","El juego limita a 60 FPS"] },
-  { titulo:"Resident Evil 4", steam:"2050650", exigencia:3, idioma:"Voces y subtítulos en español", claves:["Sombras medias","Reflejos apagados","Texturas altas","Trazado de rayos apagado"] },
-  { titulo:"Dead Island 2", steam:"934700", exigencia:3, idioma:"Subtítulos en español", claves:["Sombras medias","Efectos medios","Distancia de visión media"] },
-  { titulo:"Dying Light 2", steam:"534380", exigencia:4, idioma:"Voces y subtítulos en español", claves:["Sombras medias","Reflejos bajos","Trazado de rayos apagado","Distancia de visión media"] },
-  { titulo:"Forza Horizon 5", steam:"1551360", exigencia:2, idioma:"Voces y subtítulos en español", claves:["Sombras medias","Reflejos medios","Geometría alta"] },
-  { titulo:"Red Dead Redemption 2", steam:"1174180", exigencia:4, idioma:"Subtítulos en español", claves:["Sombras medias","Agua media","Reflejos bajos","Niebla volumétrica media"] },
-  { titulo:"Hogwarts Legacy", steam:"990080", exigencia:4, idioma:"Voces y subtítulos en español", claves:["Sombras medias","Efectos medios","Población media","Trazado de rayos apagado"] }
+  { titulo:"Cyberpunk 2077", fecha:"2020-12-10", steam:"1091500", exigencia:4, fsr4:true, objetivos:{equilibrado:40,calidad:30,bateria:30}, idioma:"Voces y subtítulos en español", claves:["Sombras medias","Reflejos bajos","Densidad de gente media","Trazado de rayos apagado"] },
+  { titulo:"The Witcher 3: Wild Hunt", fecha:"2015-05-18", steam:"292030", exigencia:3, objetivos:{equilibrado:60,calidad:45,bateria:40}, idioma:"Subtítulos en español", claves:["Sombras medias","Follaje medio","HairWorks apagado","Trazado de rayos apagado"] },
+  { titulo:"Baldur's Gate 3", fecha:"2023-08-03", steam:"1086940", exigencia:3, objetivos:{equilibrado:45,calidad:40,bateria:30}, idioma:"Subtítulos en español", claves:["Sombras medias","Oclusión ambiental media","Multitud dinámica baja"] },
+  { titulo:"Elden Ring", fecha:"2022-02-25", steam:"1245620", exigencia:3, objetivos:{equilibrado:60,calidad:45,bateria:40}, idioma:"Subtítulos en español", claves:["Sombras medias","Efectos medios","Trazado de rayos apagado","El juego limita a 60 FPS"] },
+  { titulo:"Resident Evil 4", fecha:"2023-03-24", steam:"2050650", exigencia:3, objetivos:{equilibrado:60,calidad:45,bateria:40}, idioma:"Voces y subtítulos en español", claves:["Sombras medias","Reflejos apagados","Texturas altas","Trazado de rayos apagado"] },
+  { titulo:"Dead Island 2", fecha:"2023-04-21", steam:"934700", exigencia:3, objetivos:{equilibrado:60,calidad:45,bateria:40}, idioma:"Subtítulos en español", claves:["Sombras medias","Efectos medios","Distancia de visión media"] },
+  { titulo:"Dying Light 2", fecha:"2022-02-04", steam:"534380", exigencia:4, objetivos:{equilibrado:45,calidad:30,bateria:30}, idioma:"Voces y subtítulos en español", claves:["Sombras medias","Reflejos bajos","Trazado de rayos apagado","Distancia de visión media"] },
+  { titulo:"Forza Horizon 5", fecha:"2021-11-09", steam:"1551360", exigencia:2, objetivos:{equilibrado:60,calidad:60,bateria:60}, idioma:"Voces y subtítulos en español", claves:["Sombras medias","Reflejos medios","Geometría alta"] },
+  { titulo:"Red Dead Redemption 2", fecha:"2018-10-26", steam:"1174180", exigencia:4, objetivos:{equilibrado:40,calidad:30,bateria:30}, idioma:"Subtítulos en español", claves:["Sombras medias","Agua media","Reflejos bajos","Niebla volumétrica media"] },
+  { titulo:"Hogwarts Legacy", fecha:"2023-02-10", steam:"990080", exigencia:4, objetivos:{equilibrado:40,calidad:30,bateria:30}, idioma:"Voces y subtítulos en español", claves:["Sombras medias","Efectos medios","Población media","Trazado de rayos apagado"] }
 ];
 const cover = (id) => `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${id}/capsule_616x353.jpg`;
 const header = (id) => `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${id}/header.jpg`;
+
+// FSR 4.1 en ROG Xbox Ally X: solo juegos con soporte que consta (FSR 3.1 o FSR 4).
+// Si un juego no está aquí, no se promete: Auto SR o el FSR del juego. Un solo escalador.
+const normTitulo = (t) => String(t||"").toLowerCase().replace(/[®™]/g,"").replace(/\s+/g," ").trim();
+// Mejores ajustes propios por juego conocido: exigencia, objetivo y ajustes clave suyos.
+const PERFILES = {
+  "cyberpunk 2077":{fsr4:true,exigencia:4,objetivos:{equilibrado:40,calidad:30,bateria:30},claves:["Sombras medias","Reflejos bajos","Densidad de gente media","Trazado de rayos apagado"]},
+  "ghost of tsushima director's cut":{fsr4:true,exigencia:3,objetivos:{equilibrado:60,calidad:45,bateria:40},claves:["Sombras medias","Reflejos medios","Detalle del terreno alto"]},
+  "marvel's spider-man: miles morales":{fsr4:true,exigencia:3,objetivos:{equilibrado:60,calidad:45,bateria:40},claves:["Sombras medias","Reflejos bajos","Densidad de tráfico media","Trazado de rayos apagado"]},
+  "alan wake 2":{fsr4:true,exigencia:4,objetivos:{equilibrado:30,calidad:30,bateria:30},claves:["Sombras bajas","Reflejos bajos","Niebla volumétrica baja","Trazado de rayos apagado"]},
+  "assassin's creed shadows":{fsr4:true,exigencia:4,objetivos:{equilibrado:40,calidad:30,bateria:30},claves:["Sombras medias","Reflejos bajos","Detalle del mundo medio"]},
+  "call of duty: black ops 6":{fsr4:true,exigencia:3,objetivos:{equilibrado:60,calidad:60,bateria:60},claves:["Sombras bajas","Reflejos bajos","Efectos bajos","Texturas altas"]},
+  "call of duty: warzone":{fsr4:true,exigencia:3,objetivos:{equilibrado:60,calidad:60,bateria:60},claves:["Sombras bajas","Reflejos bajos","Efectos bajos","Texturas altas"]},
+  "doom: the dark ages":{fsr4:true,exigencia:4,objetivos:{equilibrado:45,calidad:30,bateria:30},claves:["Sombras medias","Reflejos bajos","Efectos medios"]},
+  "lies of p":{fsr4:true,exigencia:3,objetivos:{equilibrado:60,calidad:45,bateria:40},claves:["Sombras medias","Efectos medios","Texturas altas"]},
+  "monster hunter wilds":{fsr4:true,exigencia:4,objetivos:{equilibrado:40,calidad:30,bateria:30},claves:["Sombras medias","Reflejos bajos","Distancia de visión media"]},
+  "star wars outlaws":{fsr4:true,exigencia:4,objetivos:{equilibrado:40,calidad:30,bateria:30},claves:["Sombras medias","Reflejos bajos","Trazado de rayos apagado"]},
+  "stellar blade":{fsr4:true,exigencia:3,objetivos:{equilibrado:60,calidad:45,bateria:40},claves:["Sombras medias","Efectos medios","Texturas altas"]},
+  "the last of us part i":{fsr4:true,exigencia:4,objetivos:{equilibrado:40,calidad:30,bateria:30},claves:["Sombras medias","Reflejos bajos","Oclusión ambiental media"]},
+  "the last of us part ii remastered":{fsr4:true,exigencia:4,objetivos:{equilibrado:45,calidad:30,bateria:30},claves:["Sombras medias","Reflejos bajos","Efectos medios"]},
+  "black myth: wukong":{fsr4:true,exigencia:4,objetivos:{equilibrado:40,calidad:30,bateria:30},claves:["Sombras medias","Reflejos bajos","Efectos medios","Trazado de rayos apagado"]},
+  "mafia: the old country":{fsr4:true,exigencia:4,objetivos:{equilibrado:40,calidad:30,bateria:30},claves:["Sombras medias","Reflejos bajos","Efectos medios"]},
+  "path of exile 2":{fsr4:true,exigencia:3,objetivos:{equilibrado:60,calidad:45,bateria:40},claves:["Sombras medias","Efectos medios","Iluminación global media"]},
+  "grand theft auto v enhanced":{fsr4:true,exigencia:3,objetivos:{equilibrado:60,calidad:45,bateria:40},claves:["Sombras medias","Reflejos medios","Densidad de población media","Trazado de rayos apagado"]}
+};
+function aplicarPerfil(juego){
+  const perfil = PERFILES[normTitulo(juego && juego.titulo)];
+  if (!perfil) return juego;
+  return {...juego, fsr4:!!perfil.fsr4, exigencia:juego.exigencia||perfil.exigencia,
+    objetivos:juego.objetivos||perfil.objetivos, claves:(juego.claves&&juego.claves.length)?juego.claves:perfil.claves};
+}
+function tieneFSR4(juego){ return !!(juego && (juego.fsr4 || (PERFILES[normTitulo(juego.titulo)]||{}).fsr4)); }
+function escaladorPara(juego, m, ex, preset){
+  if (ex < 3) return "Ninguno";
+  if (m.fsr4 && tieneFSR4(juego)) return "FSR 4.1 · " + preset;
+  if (m.autoSR) return "Auto SR";
+  return "FSR del juego · " + preset;
+}
+// Orden siempre por lanzamiento, más reciente primero; sin fecha, al final.
+function fechaMs(juego){
+  const f = juego && juego.fecha; if (!f) return null;
+  const meses={ENE:0,FEB:1,MAR:2,ABR:3,MAY:4,JUN:5,JUL:6,AGO:7,SEP:8,OCT:9,NOV:10,DIC:11};
+  const iso = String(f).match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (iso) return Date.UTC(+iso[1],+iso[2]-1,+iso[3]);
+  const es = String(f).toUpperCase().match(/(\d{1,2})\s+([A-Z]{3})\.?\s+(\d{4})/);
+  if (es && meses[es[2]] !== undefined) return Date.UTC(+es[3],meses[es[2]],+es[1]);
+  const anio = String(f).match(/(\d{4})/); return anio ? Date.UTC(+anio[1],0,1) : null;
+}
+function ordenarPorLanzamiento(lista){
+  return [...lista].sort((a,b)=>{
+    const fa=fechaMs(a), fb=fechaMs(b);
+    if (fa===null && fb===null) return 0;
+    if (fa===null) return 1;
+    if (fb===null) return -1;
+    return fb-fa;
+  });
+}
+function fechaVisible(juego){
+  const ms=fechaMs(juego); if (ms===null) return "";
+  return new Date(ms).toLocaleDateString("es-ES",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+}
+function clavesPorGenero(juego){
+  const g=(juego.generos||[]).join(" ").toLowerCase();
+  if (/carreras|deportes/.test(g)) return ["Sombras medias","Reflejos medios","Detalle del circuito alto","Efectos de partículas medios"];
+  if (/rol|aventura/.test(g)) return ["Sombras medias","Distancia de visión alta","Efectos medios","Reflejos bajos"];
+  if (/acción|shooter|disparos/.test(g)) return ["Sombras medias","Efectos medios","Texturas altas","Reflejos bajos"];
+  if (/estrategia|simulación/.test(g)) return ["Sombras medias","Detalle de unidades alto","Efectos medios"];
+  return ["Sombras medias","Reflejos bajos","Efectos medios","Trazado de rayos apagado si existe"];
+}
 
 let estado = { juego:null, modelo:"xbox-x", energia:"bateria", modo:"equilibrado", exigencia:"auto" };
 const $ = (id) => document.getElementById(id);
@@ -222,18 +291,20 @@ function recomendacion(juego){
     tdp = Math.max(m.silencio, m.rendimiento - 4);
     res = ex >= 3 ? "720p" : "900p";
     fps = ex >= 4 ? 30 : ex === 3 ? 40 : 60;
-    escalador = m.autoSR && ex >= 3 ? "Auto SR" : "FSR del juego · Rendimiento";
+    escalador = ex >= 3 ? escaladorPara(juego || estado.juego, m, ex, "Rendimiento") : "FSR del juego · Rendimiento";
   } else if (estado.modo === "calidad"){
     tdp = turbo;
     res = "1080p";
     fps = ex >= 4 ? 30 : ex === 3 ? 45 : 60;
-    escalador = ex >= 3 ? (m.autoSR ? "Auto SR" : "FSR del juego · Calidad") : "Ninguno";
+    escalador = escaladorPara(juego || estado.juego, m, ex, "Calidad");
   } else {
     tdp = enc ? Math.min(turbo, m.rendimiento + 8) : m.rendimiento;
     res = ex >= 4 ? "900p" : "1080p";
     fps = ex >= 4 ? 40 : ex === 3 ? 60 : 60;
-    escalador = ex >= 3 ? (m.autoSR ? "Auto SR" : "FSR del juego · Equilibrado") : "Ninguno";
+    escalador = escaladorPara(juego || estado.juego, m, ex, "Equilibrado");
   }
+  const propio = (juego || estado.juego || {}).objetivos;
+  if (propio && propio[estado.modo]) fps = propio[estado.modo];
   // Modelos menos potentes: objetivo y resolución conservadores, sin prometer.
   if (m.factor < 0.7 && ex >= 3){ res = "720p"; fps = Math.min(fps, estado.modo === "calidad" ? 30 : 40); }
   else if (m.factor < 0.9 && ex >= 4 && estado.modo !== "calidad"){ fps = Math.min(fps, 40); }
@@ -246,7 +317,7 @@ function recomendacion(juego){
 function pintarFicha(){
   const j = estado.juego; if (!j) return;
   const r = recomendacion(), m = MODELOS[estado.modelo];
-  const claves = (j.claves && j.claves.length) ? j.claves : ["Sombras medias","Reflejos bajos","Efectos medios","Trazado de rayos apagado si existe"];
+  const claves = (j.claves && j.claves.length) ? j.claves : clavesPorGenero(j);
   $("ficha").innerHTML = `
     <div class="hero">${j.portada ? `<img src="${esc(j.portada)}" alt="Portada de ${esc(j.titulo)}" onerror="this.remove()">` : ""}<h2 id="ficha-titulo">${esc(j.titulo)}</h2></div>
     <div class="body">
@@ -288,6 +359,7 @@ function guardarURL(){
   history.replaceState(null,"","?"+p.toString());
 }
 async function elegir(juego, bajar=true){
+  juego = aplicarPerfil(juego);
   estado.juego = juego;
   pintarFicha(); guardarURL();
   if (bajar) $("ficha").scrollIntoView({behavior:"smooth",block:"start"});
@@ -298,6 +370,7 @@ async function elegir(juego, bajar=true){
         juego.generos=d.generos; juego.requisitosMin=d.requisitosMin; juego.requisitosRec=d.requisitosRec;
         if (d.espanol && (!juego.idioma || d.espanol.includes("Voces"))) juego.idioma=d.espanol;
         if (d.portada) juego.portada=d.portada;
+        if (d.fecha) juego.fecha=d.fecha;
         juego.fichaCargada=true;
         if (estado.juego===juego) pintarFicha();
       }
@@ -313,14 +386,14 @@ function tarjeta(j, indice, tipo){
   return `<button class="game" type="button" data-${tipo}="${indice}">
     <span class="cover">${j.caratula?`<img src="${esc(j.caratula)}" alt="Carátula de ${esc(j.titulo)}" loading="lazy" onerror="this.remove()">`:""}<span class="fps">${r.fps} FPS objetivo</span></span>
     <span class="meta"><b>${esc(j.titulo)}</b>
-    <span class="tags"><span class="tag power">${r.tdp} W</span><span class="tag">${r.res}</span><span class="tag">${NIVEL[ex]}</span></span>
+    <span class="tags">${fechaVisible(j)?`<span class="tag">${fechaVisible(j)}</span>`:""}<span class="tag power">${r.tdp} W</span><span class="tag">${r.res}</span><span class="tag">${NIVEL[ex]}</span>${r.escalador.startsWith("FSR 4")?`<span class="tag">FSR 4.1</span>`:""}</span>
     <span class="bar" aria-hidden="true">${[1,2,3,4,5,6,7,8].map(i=>`<i class="${i<=Math.round(r.tdp/35*8)?"on":""}"></i>`).join("")}</span>
     <span class="bar-label">Potencia recomendada</span></span>
   </button>`;
 }
 function pintarDestacados(){
-  const lista = DESTACADOS.map(j=>({...j,caratula:cover(j.steam),portada:header(j.steam)}))
-    .filter(j=>!filtroNivel || exigenciaDe(j)===filtroNivel);
+  const lista = ordenarPorLanzamiento(DESTACADOS.map(j=>aplicarPerfil({...j,caratula:cover(j.steam),portada:header(j.steam)}))
+    .filter(j=>!filtroNivel || exigenciaDe(j)===filtroNivel));
   $("destacados").innerHTML = lista.map(j=>tarjeta(j,DESTACADOS.findIndex(d=>d.titulo===j.titulo),"dest")).join("");
   $("biblioteca-cuenta").textContent = lista.length + (lista.length===1?" juego":" juegos") + " · busca cualquier otro arriba";
   document.querySelectorAll("[data-dest]").forEach(b=>b.onclick=()=>{
@@ -347,16 +420,22 @@ $("q").addEventListener("input",()=>{
     try{
       const d=await (await fetch(`${API}/buscar?q=${encodeURIComponent(q)}`)).json();
       if (ultimaConsulta!==q) return;
-      const res=d.resultados||[];
+      let res=(d.resultados||[]).map(r=>aplicarPerfil({...r}));
+      await Promise.all(res.map(async r=>{
+        const st=(r.tiendas||[]).find(t=>t.tienda==="Steam");
+        if (st && !r.fecha){ try{ const f=await (await fetch(`${API}/ficha?steam=${st.id}`)).json(); if(f&&f.fecha)r.fecha=f.fecha; if(f&&f.generos)r.generos=f.generos; }catch(e){} }
+      }));
+      if (ultimaConsulta!==q) return;
+      res=ordenarPorLanzamiento(res);
       $("hint").textContent=res.length?`${res.length} juego${res.length===1?"":"s"}, sin repetir. Toca uno para ver su ajuste.`:"No ha salido en los catálogos. Crea la ficha con ese nombre:";
       $("destacados").style.display="none";
       $("biblioteca-cuenta").textContent=res.length+" resultado"+(res.length===1?"":"s")+" · sin repetir";
-      $("resultados").innerHTML=res.map((r,i)=>tarjeta({titulo:r.titulo,caratula:r.caratula},i,"res")).join("") + `
+      $("resultados").innerHTML=res.map((r,i)=>tarjeta(r,i,"res")).join("") + `
         <button class="result manual" type="button" data-manual="1"><span><b>Crear ficha de «${esc(q)}»</b><span>Aunque no salga en el buscador</span></span></button>`;
       document.querySelectorAll("[data-res]").forEach(b=>b.onclick=()=>{
         const r=res[Number(b.dataset.res)];
         const steam=(r.tiendas||[]).find(t=>t.tienda==="Steam");
-        elegir({titulo:r.titulo,caratula:r.caratula,portada:r.portada,steam:steam?steam.id:""});
+        elegir({titulo:r.titulo,caratula:r.caratula,portada:r.portada,fecha:r.fecha,generos:r.generos,steam:steam?steam.id:""});
       });
       document.querySelector("[data-manual]").onclick=()=>elegir({titulo:q,caratula:"",portada:"",steam:""});
     }catch(e){
