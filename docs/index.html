@@ -437,6 +437,13 @@
 
   /* propuesta aprobada 2026-12-20: galería, diseños, tarjetas */
   .chapter{padding:110px 0 0}
+
+  .ayuda-face{position:relative;width:min(420px,82vw);aspect-ratio:1;margin:0 auto;border-radius:50%;overflow:hidden;background:#05070f;box-shadow:0 0 0 2px rgba(56,189,248,.55),0 0 44px rgba(124,58,237,.45)}
+  .ayuda-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+  .ayuda-face img.on{opacity:1}
+  .ayuda-row{display:flex;gap:10px;justify-content:center;margin-top:18px}
+  .ayuda-row img{width:52px;height:52px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(56,189,248,.4)}
+  @media (prefers-reduced-motion:reduce){.ayuda-face img{transition:none}}
   .split{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:center}
   .split.rev{grid-template-columns:1.15fr 1fr}
   .split .media{margin-top:0}
@@ -757,6 +764,42 @@
           <li>Sin trucos raros: cada servicio suena en su reproductor, como siempre.</li>
         </ul>
       </div>
+    </div>
+  </section>
+
+
+  <!-- AYUDA DENTRO DE WIZDECK -->
+  <section class="chapter" id="ayuda">
+    <div class="wrap split">
+      <div class="reveal">
+        <p class="label">Ayuda dentro de WizDeck</p>
+        <h2>Sin salir del juego, también para pedir ayuda.</h2>
+        <p class="sub">Pronto tendrás a la asistente de WizDeck dentro de la propia app: le preguntas qué pasa y te dice dónde pulsar, paso a paso y en español.</p>
+        <ul class="tick">
+          <li>Preguntas rápidas con el mando: «No me descarga», «Cómo conecto Steam», «Qué perfil pongo».</li>
+          <li>Sin cuenta y sin salir de WizDeck. Jugando, solo aparece al abrir WizHUD.</li>
+          <li>Si no sabe resolverlo, te lo dice claro y te pasa a soporte con el problema ya resumido.</li>
+        </ul>
+        <span class="state dev">Próximamente</span>
+      </div>
+      <figure class="reveal" style="margin:0">
+        <div class="ayuda-face" id="ayuda-face" role="img" aria-label="La asistente de WizDeck, androide plateada y negra de ojos azul eléctrico">
+          <img class="on" src="assets/web/ayuda-calida.webp?v=20261221-1047" alt="" loading="lazy" decoding="async" />
+          <img src="assets/web/ayuda-atenta.webp?v=20261221-1047" alt="" loading="lazy" decoding="async" />
+          <img src="assets/web/ayuda-pensando.webp?v=20261221-1047" alt="" loading="lazy" decoding="async" />
+          <img src="assets/web/ayuda-hablando.webp?v=20261221-1047" alt="" loading="lazy" decoding="async" />
+          <img src="assets/web/ayuda-celebrando.webp?v=20261221-1047" alt="" loading="lazy" decoding="async" />
+          <img src="assets/web/ayuda-alerta.webp?v=20261221-1047" alt="" loading="lazy" decoding="async" />
+        </div>
+        <div class="ayuda-row" aria-hidden="true">
+          <img src="assets/web/ayuda-calida.webp?v=20261221-1047" alt="" loading="lazy" decoding="async" />
+          <img src="assets/web/ayuda-atenta.webp?v=20261221-1047" alt="" loading="lazy" decoding="async" />
+          <img src="assets/web/ayuda-pensando.webp?v=20261221-1047" alt="" loading="lazy" decoding="async" />
+          <img src="assets/web/ayuda-hablando.webp?v=20261221-1047" alt="" loading="lazy" decoding="async" />
+          <img src="assets/web/ayuda-celebrando.webp?v=20261221-1047" alt="" loading="lazy" decoding="async" />
+          <img src="assets/web/ayuda-alerta.webp?v=20261221-1047" alt="" loading="lazy" decoding="async" />
+        </div>
+      </figure>
     </div>
   </section>
 
@@ -1497,6 +1540,19 @@
     email.blur();
   }
 })();
+
+  /* asistente: expresiones en fundido, solo visible y sin movimiento reducido */
+  (function(){
+    var face=document.getElementById("ayuda-face"); if(!face) return;
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var imgs=face.querySelectorAll("img"), i=0, timer=null;
+    function step(){ imgs[i].classList.remove("on"); i=(i+1)%imgs.length; imgs[i].classList.add("on"); }
+    function play(){ if(!timer) timer=setInterval(step,2400); }
+    function stop(){ clearInterval(timer); timer=null; }
+    if("IntersectionObserver" in window){
+      new IntersectionObserver(function(es){ es.forEach(function(e){ e.isIntersecting?play():stop(); }); }).observe(face);
+    } else play();
+  })();
 </script>
 </body>
 </html>
