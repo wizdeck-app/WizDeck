@@ -539,6 +539,61 @@
     .btn::after{display:none}
     .card6,.feature-card,.trait{transition:none}
   }
+
+  /* propuestas aprobadas 2026-12-21 */
+  .hero-console::before{animation:heroGlow 5.5s ease-in-out infinite}
+  @keyframes heroGlow{0%,100%{opacity:.65;transform:scale(.98)}50%{opacity:1;transform:scale(1.04)}}
+  .hero-console::after{content:"";position:absolute;inset:-6% -2%;border-radius:50%;pointer-events:none;
+    background:radial-gradient(420px 260px at var(--gx,50%) var(--gy,50%),rgba(63,224,255,.28),transparent 65%);
+    opacity:0;transition:opacity .35s ease}
+  .hero-console:hover::after{opacity:1}
+  #des-shot{touch-action:pan-y;cursor:grab}
+  #des-shot:active{cursor:grabbing}
+  .swipe-hint{text-align:center;color:var(--faint);font-size:.92rem;margin:12px 0 0}
+  @media (min-width:981px){.swipe-hint{display:none}}
+  .compare{position:relative;border-radius:24px;overflow:hidden;border:1px solid rgba(140,175,255,.35);
+    aspect-ratio:16/9;background:#0a0e24;box-shadow:0 40px 100px rgba(0,0,0,.6)}
+  .compare .layer{position:absolute;inset:0}
+  .compare .layer img{width:100%;height:100%;object-fit:cover}
+  .compare .after{clip-path:inset(0 0 0 var(--split,50%))}
+  .compare .tagc{position:absolute;top:14px;z-index:3;padding:7px 14px;border-radius:999px;font-weight:900;
+    font-size:.85rem;background:rgba(3,5,18,.78);border:1px solid rgba(170,200,255,.4);color:#fff}
+  .compare .tagc.left{left:14px}.compare .tagc.right{right:14px}
+  .compare .handle{position:absolute;top:0;bottom:0;left:var(--split,50%);width:3px;z-index:3;
+    background:linear-gradient(180deg,var(--violet),var(--cyan));box-shadow:0 0 18px rgba(63,224,255,.8);
+    transform:translateX(-50%);pointer-events:none}
+  .compare .handle::after{content:"◂ ▸";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;color:#fff;
+    background:linear-gradient(120deg,#7c3aed,#2563eb);border:2px solid rgba(255,255,255,.7);
+    box-shadow:0 10px 30px rgba(0,0,0,.55)}
+  .compare input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4;margin:0}
+  .compare input[type=range]:focus-visible{opacity:1;outline:3px solid var(--cyan);outline-offset:-3px}
+  .desktop-mock{position:absolute;inset:0;background:linear-gradient(150deg,#1b2a4a,#0d1526 60%,#111a30)}
+  .desktop-mock .win{position:absolute;border-radius:10px;background:rgba(226,232,255,.92);
+    box-shadow:0 18px 44px rgba(0,0,0,.45)}
+  .desktop-mock .win::before{content:"";position:absolute;top:0;left:0;right:0;height:26px;border-radius:10px 10px 0 0;
+    background:linear-gradient(90deg,#c7d2fe,#e0e7ff)}
+  .desktop-mock .win i{display:block;height:9px;border-radius:5px;background:#a5b4d4;margin:12px 16px 0}
+  .desktop-mock .win i:first-child{margin-top:42px;width:62%}
+  .desktop-mock .icons{position:absolute;left:22px;top:22px;display:grid;gap:18px}
+  .desktop-mock .icons b{width:42px;height:42px;border-radius:10px;display:block;
+    background:linear-gradient(140deg,#64748b,#334155);border:1px solid rgba(255,255,255,.35)}
+  .desktop-mock .taskbar{position:absolute;left:0;right:0;bottom:0;height:44px;
+    background:rgba(10,14,30,.88);display:flex;align-items:center;gap:10px;padding:0 16px}
+  .desktop-mock .taskbar b{width:28px;height:28px;border-radius:8px;background:linear-gradient(140deg,#475569,#1e293b);
+    border:1px solid rgba(255,255,255,.3)}
+  .step-ui{display:flex;align-items:center;gap:10px;margin:0 0 18px;font-weight:850;color:var(--muted)}
+  .step-ui .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:.9rem;
+    border:1px solid rgba(170,200,255,.45);color:var(--muted)}
+  .step-ui .dot.on{background:linear-gradient(120deg,#7c3aed,#2563eb);color:#fff;border-color:transparent}
+  .step-ui .line{flex:1;height:2px;background:rgba(170,200,255,.25);border-radius:2px}
+  .step-hidden{display:none !important}
+  .step-nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .step-nav .btn{flex:1}
+  @media (prefers-reduced-motion:reduce){
+    .hero-console::before{animation:none}
+    .hero-console::after{display:none}
+  }
 </style>
 
 <script type="application/ld+json">
@@ -662,6 +717,7 @@
       <figure class="media reveal" style="margin-left:0;margin-right:0">
         <img class="gal-shot" id="des-shot" width="1600" height="900" loading="lazy" decoding="async" src="assets/web/fenix.jpg?v=20261221-0053" alt="Pantalla de inicio Fénix de WizDeck: el juego ocupa toda la pantalla, con su título, horas jugadas, última sesión, botones Jugar y Ver juego y las carátulas abajo." />
       </figure>
+      <p class="swipe-hint">Desliza la captura para cambiar de diseño</p>
     </div>
   </section>
 
@@ -732,8 +788,8 @@
         <p class="sub">Así se mueve WizDeck con el mando: recorre Fénix y Nova, de carátula en carátula, sin salir de tu pantalla de inicio.</p>
       </div>
       <figure class="media reveal" style="margin-left:0;margin-right:0">
-        <div class="console-video"><img src="assets/consola-wizdeck.jpg?v=20261220-0350" alt="ROG Xbox Ally X con WizDeck en pantalla" loading="lazy" decoding="async" /><video src="assets/jugar-wizdeck-navegacion-continuo.mp4?v=20261221-0114" poster="assets/jugar-navegacion-largo-poster.jpg?v=20261221-0110" controls muted loop playsinline preload="none" disablepictureinpicture aria-label="Vídeo de WizDeck en marcha: navegación por los inicios Fénix y Nova"></video></div>
-        <div class="video-controls"><button type="button" id="video-toggle" aria-label="Pausar el vídeo">Pausar</button><input type="range" id="video-progress" min="0" max="100" step="0.1" value="0" aria-label="Progreso del vídeo" /><output id="video-time" aria-live="off">0:00 / 0:23</output></div>
+        <div class="console-video"><img src="assets/consola-wizdeck.jpg?v=20261220-0350" alt="ROG Xbox Ally X con WizDeck en pantalla" loading="lazy" decoding="async" /><video src="assets/jugar-wizdeck-navegacion-continuo.mp4?v=20261221-0114" poster="assets/jugar-navegacion-largo-poster.jpg?v=20261221-0110" controls muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Vídeo de WizDeck en marcha: navegación por los inicios Fénix y Nova"></video></div>
+        <div class="video-controls"><button type="button" id="video-toggle" aria-label="Pausar el vídeo">Pausar</button><input type="range" id="video-progress" min="0" max="100" step="0.1" value="0" aria-label="Progreso del vídeo" /><output id="video-time" aria-live="off">0:00 / 0:23</output><button type="button" id="video-full">Verlo entero</button></div>
       </figure>
     </div>
   </section>
@@ -788,6 +844,32 @@
       <div class="poster-cta">
         <a class="btn" href="#lista-espera">Quiero entrar en la Beta</a>
         <p>Gratis, por turnos y con tu código personal por correo.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ANTES / DESPUÉS -->
+  <div class="wrap">
+    <section class="chapter reveal" id="antes-despues" aria-labelledby="antes-despues-title">
+      <p class="label">Antes y después</p>
+      <h2 id="antes-despues-title">Del escritorio a jugar.</h2>
+      <p class="sub">Desliza y compara: ventanas y ratón, o tu biblioteca lista con el mando.</p>
+      <div class="compare" id="compare">
+        <div class="layer" aria-hidden="true">
+          <div class="desktop-mock">
+            <div class="icons"><b></b><b></b><b></b></div>
+            <div class="win" style="left:16%;top:14%;width:46%;height:52%"><i></i><i style="width:78%"></i><i style="width:54%"></i><i style="width:68%"></i></div>
+            <div class="win" style="right:8%;top:30%;width:34%;height:42%"><i></i><i style="width:70%"></i><i style="width:48%"></i></div>
+            <div class="taskbar"><b></b><b></b><b></b><b></b></div>
+          </div>
+        </div>
+        <div class="layer after">
+          <img src="assets/web/fenix.jpg?v=20261221-0053" alt="Pantalla de inicio Fénix de WizDeck con el juego en grande y las carátulas abajo" loading="lazy" decoding="async" />
+        </div>
+        <span class="tagc left">Escritorio</span>
+        <span class="tagc right">WizDeck</span>
+        <div class="handle" aria-hidden="true"></div>
+        <input type="range" id="compare-range" min="0" max="100" value="50" aria-label="Comparar escritorio y WizDeck" />
       </div>
     </section>
   </div>
@@ -1296,6 +1378,123 @@
     }
     document.addEventListener("visibilitychange",setRunning);
     setRunning();
+  }
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* brillo que sigue al puntero sobre la consola aprobada, sin tocarla */
+  var fig=document.querySelector(".hero-console");
+  if(fig&&!reduced){
+    fig.addEventListener("pointermove",function(e){
+      var r=fig.getBoundingClientRect();
+      fig.style.setProperty("--gx",((e.clientX-r.left)/r.width*100).toFixed(1)+"%");
+      fig.style.setProperty("--gy",((e.clientY-r.top)/r.height*100).toFixed(1)+"%");
+    });
+  }
+  /* deslizar para cambiar de diseño, como dentro de WizDeck */
+  var shot=document.getElementById("des-shot");
+  var desBtns=Array.prototype.slice.call(document.querySelectorAll("[data-des]"));
+  if(shot&&desBtns.length){
+    var startX=null;
+    shot.addEventListener("pointerdown",function(e){startX=e.clientX;});
+    shot.addEventListener("pointerup",function(e){
+      if(startX===null)return;
+      var dx=e.clientX-startX;startX=null;
+      if(Math.abs(dx)<48)return;
+      var cur=desBtns.findIndex(function(b){return b.getAttribute("aria-pressed")==="true";});
+      var next=(cur+(dx<0?1:-1)+desBtns.length)%desBtns.length;
+      if(!reduced){
+        shot.style.transition="none";
+        shot.style.transform="translateX("+(dx<0?26:-26)+"px)";
+        requestAnimationFrame(function(){
+          shot.style.transition="transform .38s ease,opacity .38s ease";
+          shot.style.transform="";
+        });
+      }
+      desBtns[next].click();
+    });
+    shot.addEventListener("pointercancel",function(){startX=null;});
+  }
+  /* vídeo entero a pantalla completa */
+  var full=document.getElementById("video-full");
+  var vid=document.querySelector(".console-video video");
+  if(full&&vid){
+    full.addEventListener("click",function(){
+      var box=vid.closest(".console-video")||vid;
+      if(box.requestFullscreen){box.requestFullscreen().catch(function(){});}
+      else if(vid.webkitEnterFullscreen){vid.webkitEnterFullscreen();}
+      vid.muted=true;
+      var p=vid.play();if(p&&p.catch)p.catch(function(){});
+    });
+  }
+  /* comparador antes/después */
+  var cmp=document.getElementById("compare");
+  var range=document.getElementById("compare-range");
+  if(cmp&&range){
+    function setSplit(v){cmp.style.setProperty("--split",v+"%");}
+    range.addEventListener("input",function(){setSplit(range.value);});
+    setSplit(range.value);
+  }
+  /* lista de espera en dos pasos, mismo formulario y mismo envío */
+  var form=document.getElementById("waitlist-form");
+  var email=document.getElementById("waitlist-email");
+  if(form&&email){
+    var fields=Array.prototype.slice.call(form.children);
+    var emailField=email.closest(".form-field");
+    var step2=fields.filter(function(el){
+      return el!==emailField&&!el.classList.contains("form-alert")&&
+        !el.classList.contains("form-status")&&el.getAttribute("name")!=="website";
+    });
+    var ui=document.createElement("div");
+    ui.className="step-ui";ui.setAttribute("aria-hidden","true");
+    ui.innerHTML='<span class="dot on">1</span><span>Tu correo</span><span class="line"></span><span class="dot">2</span><span>Tu consola</span>';
+    form.insertBefore(ui,form.firstChild);
+    var nav=document.createElement("div");nav.className="step-nav";
+    var next=document.createElement("button");
+    next.type="button";next.className="btn";next.textContent="Seguir";
+    var back=document.createElement("button");
+    back.type="button";back.className="btn ghost";back.textContent="Atrás";
+    nav.appendChild(back);nav.appendChild(next);
+    emailField.after(nav);
+    var emailError=document.getElementById("waitlist-email-error");
+    function showStep(n){
+      step2.forEach(function(el){el.classList.toggle("step-hidden",n===1);});
+      emailField.classList.toggle("step-hidden",n===2);
+      back.classList.toggle("step-hidden",n===1);
+      next.classList.toggle("step-hidden",n===2);
+      var dots=ui.querySelectorAll(".dot");
+      dots[0].classList.toggle("on",n===1);
+      dots[1].classList.toggle("on",n===2);
+      if(n===2){
+        var sel=document.getElementById("waitlist-console");
+        if(sel)sel.focus({preventScroll:true});
+        if(window.turnstile&&turnstile.reset){
+          try{turnstile.reset();}catch(e){}
+        }
+      }else{
+        email.focus({preventScroll:true});
+      }
+    }
+    next.addEventListener("click",function(){
+      var bad=!email.value.trim()||!email.checkValidity();
+      if(emailError)emailError.hidden=!bad;
+      if(bad){email.setAttribute("aria-invalid","true");email.focus();return;}
+      email.removeAttribute("aria-invalid");
+      showStep(2);
+    });
+    back.addEventListener("click",function(){showStep(1);});
+    email.addEventListener("keydown",function(e){
+      if(e.key==="Enter"){e.preventDefault();next.click();}
+    });
+    form.addEventListener("submit",function(){
+      if(!email.value.trim()||!email.checkValidity()){showStep(1);}
+    },true);
+    showStep(1);
+    email.blur();
   }
 })();
 </script>
