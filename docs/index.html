@@ -355,7 +355,7 @@
     border:1px solid rgba(122,162,255,.35);background:rgba(13,18,48,.55);color:#dbe6ff;
     font-size:.88rem;font-weight:750}
   .hero-trust i{width:8px;height:8px;border-radius:50%;background:#3fe0ff;box-shadow:0 0 10px #3fe0ff}
-  .hero-console img{aspect-ratio:1200/720;object-fit:cover;width:100%}
+  .hero-console img{aspect-ratio:16/9;object-fit:cover;width:100%}
   .film-scene img,.media img{aspect-ratio:16/9;object-fit:cover;width:100%}
   .wall img{aspect-ratio:2/3;object-fit:cover;width:100%}
   .card-shot{aspect-ratio:16/10;object-fit:cover;width:100%}
@@ -403,7 +403,7 @@
     .hero{grid-template-columns:minmax(0,1fr)}
     .hero>*{min-width:0}
     .hero-console{margin-top:6px;width:100%;max-width:100%;min-width:0;overflow:hidden;border-radius:20px}
-    .hero-console img{display:block;width:100%;max-width:100%;height:calc((100vw - 32px)/2.02);aspect-ratio:2.02/1;object-fit:cover;object-position:center 41%;
+    .hero-console img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;
       border-radius:20px}
     .feature-grid{margin-top:18px}
     .card-shot{width:min(100%,320px);height:auto;aspect-ratio:auto;object-fit:contain;
@@ -480,7 +480,7 @@
     nav.main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;overflow:visible;padding-bottom:4px}
     nav.main a{justify-content:center;text-align:center;min-height:40px;padding:7px 2px;font-size:.86rem;white-space:nowrap}
     .cover-wrap{padding-bottom:10px}
-    .hero-console img{height:calc((100vw - 32px)/1.82);aspect-ratio:1.82/1}
+    .hero-console img{height:auto;aspect-ratio:16/9}
     #galeria{padding-top:46px}
     .video-controls{gap:10px;padding:10px 12px;border-radius:20px}
     .video-controls button{min-width:96px;padding:10px 12px}
@@ -518,6 +518,7 @@
   .poster .poster-cta p{margin:0;color:var(--muted)}
   @media (max-width:980px){.poster{padding-top:76px}}
   @media (max-width:560px){.poster figure{border-radius:20px;margin-top:24px}}
+  @media (max-width:640px){.video-controls{flex-wrap:wrap}.video-controls input[type=range]{order:3;flex:1 1 100%}.video-controls output{margin-left:auto}}
 
   /* movimiento propio 2026-12-21: WizMotion + canvas, sin dependencias */
   #scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:90;pointer-events:none;
@@ -573,9 +574,29 @@
     width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;color:#fff;
     background:linear-gradient(120deg,#7c3aed,#2563eb);border:2px solid rgba(255,255,255,.7);
     box-shadow:0 10px 30px rgba(0,0,0,.55)}
-  .compare input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4;margin:0}
+  .compare{touch-action:pan-y}.compare input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4;margin:0;-webkit-appearance:none;appearance:none;background:transparent}
   .compare input[type=range]:focus-visible{opacity:1;outline:3px solid var(--cyan);outline-offset:-3px}
-  .desktop-mock{position:absolute;inset:0;background:linear-gradient(150deg,#1b2a4a,#0d1526 60%,#111a30)}
+  .desktop-mock{position:absolute;inset:0;background:radial-gradient(700px 420px at 78% 18%,rgba(56,189,248,.5),transparent 60%),radial-gradient(600px 500px at 12% 88%,rgba(124,58,237,.55),transparent 62%),linear-gradient(150deg,#1e3a5f,#0d1526 62%,#172554)}
+  .desk-icons{position:absolute;left:18px;top:52px;display:grid;gap:16px;color:#e5edff;font-size:.78rem;font-weight:700;text-align:center}
+  .desk-icons span{display:grid;justify-items:center;gap:5px;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+  .di{width:38px;height:38px;border-radius:10px;display:block;box-shadow:0 8px 20px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.35)}
+  .di-game{background:linear-gradient(140deg,#22d3ee,#2563eb)} .di-store{background:linear-gradient(140deg,#a855f7,#ec4899)}
+  .di-folder{background:linear-gradient(140deg,#facc15,#f59e0b)} .di-gear{background:linear-gradient(140deg,#94a3b8,#475569)}
+  .win-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:rgba(226,232,255,.95);border-radius:10px 10px 0 0;color:#334155;font-size:.78rem;font-weight:800}
+  .win-bar b{width:10px;height:10px;border-radius:50%;background:#f87171}.win-bar b:nth-child(2){background:#fbbf24}.win-bar b:nth-child(3){background:#34d399}
+  .win-bar span{margin-left:6px}
+  .win-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px}
+  .win-grid i{height:52px;border-radius:8px;background:linear-gradient(150deg,#7c3aed,#0ea5e9);margin:0}
+  .win-grid i:nth-child(2){background:linear-gradient(150deg,#f59e0b,#ef4444)} .win-grid i:nth-child(3){background:linear-gradient(150deg,#10b981,#0ea5e9)}
+  .win-grid i:nth-child(4){background:linear-gradient(150deg,#ec4899,#7c3aed)} .win-grid i:nth-child(5){background:linear-gradient(150deg,#334155,#0ea5e9)}
+  .win-grid i:nth-child(6){background:linear-gradient(150deg,#facc15,#f97316)}
+  .win-line{height:10px;border-radius:5px;background:#a5b4d4;margin:16px 16px 0}.win-line.short{width:58%}
+  .win-btn{margin:18px 16px 0;display:inline-block;padding:7px 16px;border-radius:8px;background:#2563eb;color:#fff;font-size:.8rem;font-weight:800}
+  .desk-cursor{position:absolute;left:56%;top:58%;width:30px;height:30px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
+  .tb-start{width:34px;height:34px;border-radius:9px;background:linear-gradient(140deg,#38bdf8,#7c3aed);flex:0 0 auto}
+  .tb-search{background:rgba(255,255,255,.14);color:#dbeafe;border-radius:999px;padding:7px 16px;font-size:.82rem;font-weight:700}
+  .tb-clock{margin-left:auto;color:#e5edff;font-weight:800;font-size:.85rem;padding-right:6px}
+  @media (max-width:640px){.desk-icons{top:44px;gap:10px;font-size:.66rem}.di{width:30px;height:30px}.win-grid i{height:34px}.tb-search{display:none}}
   .desktop-mock .win{position:absolute;border-radius:10px;background:rgba(226,232,255,.92);
     box-shadow:0 18px 44px rgba(0,0,0,.45)}
   .desktop-mock .win::before{content:"";position:absolute;top:0;left:0;right:0;height:26px;border-radius:10px 10px 0 0;
@@ -676,7 +697,7 @@
           </div>
         </div>
         <figure class="hero-console">
-          <img src="assets/consola-wizdeck.jpg?v=20261220-0350" alt="Consola portátil con WizDeck en pantalla" width="1600" height="960" fetchpriority="high" decoding="async" />
+          <img src="assets/web/escritorio-ally-se-acabo.jpg?v=20261220-1845" srcset="assets/web/escritorio-ally-se-acabo-640.jpg?v=20261220-1845 640w, assets/web/escritorio-ally-se-acabo.jpg?v=20261220-1845 1280w" sizes="(max-width: 980px) calc(100vw - 32px), 820px" alt="Cartel de WizDeck: ¿Escritorio en tu Ally? Eso se acabó, con una ROG Xbox Ally y tu biblioteca en pantalla" width="1280" height="720" fetchpriority="high" decoding="async" />
         </figure>
       </div>
 
@@ -837,8 +858,8 @@
         <p class="sub">Así se mueve WizDeck con el mando: recorre Fénix y Nova, de carátula en carátula, sin salir de tu pantalla de inicio.</p>
       </div>
       <figure class="media reveal" style="margin-left:0;margin-right:0">
-        <div class="console-video"><img src="assets/consola-wizdeck.jpg?v=20261220-0350" alt="ROG Xbox Ally X con WizDeck en pantalla" loading="lazy" decoding="async" /><video src="assets/jugar-wizdeck-navegacion-continuo.mp4?v=20261221-0114" poster="assets/jugar-navegacion-largo-poster.jpg?v=20261221-0110" controls muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Vídeo de WizDeck en marcha: navegación por los inicios Fénix y Nova"></video></div>
-        <div class="video-controls"><button type="button" id="video-toggle" aria-label="Pausar el vídeo">Pausar</button><input type="range" id="video-progress" min="0" max="100" step="0.1" value="0" aria-label="Progreso del vídeo" /><output id="video-time" aria-live="off">0:00 / 0:23</output><button type="button" id="video-full">Verlo entero</button></div>
+        <div class="console-video"><img src="assets/consola-wizdeck.jpg?v=20261220-0350" alt="ROG Xbox Ally X con WizDeck en pantalla" loading="lazy" decoding="async" /><video src="assets/jugar-wizdeck-web-sin-nieve.mp4?v=20261221-1230" poster="assets/jugar-web-sin-nieve-poster.jpg?v=20261221-1230" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Vídeo de WizDeck en marcha: navegación por los inicios Fénix y Nova"></video></div>
+        <div class="video-controls"><button type="button" id="video-toggle" aria-label="Pausar el vídeo">Pausar</button><input type="range" id="video-progress" min="0" max="100" step="0.1" value="0" aria-label="Progreso del vídeo" /><output id="video-time" aria-live="off">0:00 / 0:22</output><button type="button" id="video-full">Verlo entero</button></div>
       </figure>
     </div>
   </section>
@@ -887,9 +908,6 @@
       <p class="label">Beta privada · Gratis</p>
       <h2 id="se-acabo-title">¿Escritorio en tu Ally? Eso se acabó.</h2>
       <p class="sub">Enciendes la consola y tus juegos ya están ahí, en una sola pantalla. Elige con el mando y a jugar, como debe ser en una portátil.</p>
-      <figure>
-        <img src="assets/web/escritorio-ally-se-acabo.jpg?v=20261220-1845" srcset="assets/web/escritorio-ally-se-acabo-640.jpg?v=20261220-1845 640w, assets/web/escritorio-ally-se-acabo.jpg?v=20261220-1845 1280w" sizes="(max-width: 760px) calc(100vw - 48px), 1232px" width="1280" height="720" loading="lazy" decoding="async" alt="Cartel de WizDeck: una ROG Xbox Ally con tu biblioteca en pantalla y el lema «¿Escritorio en tu Ally? Eso se acabó»" />
-      </figure>
       <div class="poster-cta">
         <a class="btn" href="#lista-espera">Quiero entrar en la Beta</a>
         <p>Gratis, por turnos y con tu código personal por correo.</p>
@@ -906,10 +924,22 @@
       <div class="compare" id="compare">
         <div class="layer" aria-hidden="true">
           <div class="desktop-mock">
-            <div class="icons"><b></b><b></b><b></b></div>
-            <div class="win" style="left:16%;top:14%;width:46%;height:52%"><i></i><i style="width:78%"></i><i style="width:54%"></i><i style="width:68%"></i></div>
-            <div class="win" style="right:8%;top:30%;width:34%;height:42%"><i></i><i style="width:70%"></i><i style="width:48%"></i></div>
-            <div class="taskbar"><b></b><b></b><b></b><b></b></div>
+            <div class="desk-icons">
+              <span><i class="di di-game"></i>Juegos</span>
+              <span><i class="di di-store"></i>Tienda</span>
+              <span><i class="di di-folder"></i>Archivos</span>
+              <span><i class="di di-gear"></i>Ajustes</span>
+            </div>
+            <div class="win" style="left:18%;top:12%;width:48%;height:56%">
+              <div class="win-bar"><b></b><b></b><b></b><span>Biblioteca</span></div>
+              <div class="win-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="win win2" style="right:6%;top:34%;width:36%;height:44%">
+              <div class="win-bar"><b></b><b></b><b></b><span>Actualizaciones</span></div>
+              <p class="win-line"></p><p class="win-line short"></p><p class="win-btn">Instalar</p>
+            </div>
+            <svg class="desk-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 7-6.5 1.5L9 18z" fill="#fff" stroke="#111827" stroke-width="1.6"/></svg>
+            <div class="taskbar"><span class="tb-start"></span><span class="tb-search">Buscar</span><b></b><b></b><b></b><span class="tb-clock">12:30</span></div>
           </div>
         </div>
         <div class="layer after">
@@ -935,7 +965,7 @@
           <li><span class="num">2</span><div><b>Te escribimos</b><span>Te llega un correo y listo. Sin estar pendiente de nada más.</span></div></li>
           <li><span class="num">3</span><div><b>Y según lo que elijas</b><span>Si quieres probar la Beta, cuando te toque te mandamos tu código personal y te quedas dentro para las siguientes versiones. Si solo quieres novedades, te avisamos del lanzamiento y de lo importante, sin acceso a la Beta.</span></div></li>
         </ol>
-        <p class="req">WizDeck nace para ROG Ally con Windows 11. Si usas otra handheld con Windows 11, déjanos cuál y lo tendremos en cuenta.</p>
+        <p class="req">WizDeck nace para ROG Ally. ¿Usas otra handheld con Windows 11? Déjanos cuál y lo tendremos en cuenta.</p>
       </div>
 
       <form class="wait-form" id="waitlist-form" novalidate>
@@ -1029,7 +1059,7 @@
         </details>
         <details>
           <summary>¿En qué modelos funciona?</summary>
-          <p>En las ROG Ally con Windows 11. WizDeck reconoce tu modelo y se ajusta a lo que puede hacer. Si tienes otra handheld con Windows 11, puedes dejar tu interés en la lista de espera y lo tendremos en cuenta, sin prometer soporte ni fechas.</p>
+          <p>En las ROG Ally. WizDeck reconoce tu modelo y se ajusta a lo que puede hacer. ¿Tienes otra handheld con Windows 11? Deja tu interés en la lista de espera y lo tendremos en cuenta, sin prometer soporte ni fechas.</p>
         </details>
         <details>
           <summary>¿Sustituye a Armoury Crate?</summary>
@@ -1196,41 +1226,33 @@
 (function(){
   var vids=document.querySelectorAll('.console-video video');
   var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var manualPause=false, inView=false;
   function play(v,force){
-    if(reduced || document.hidden || manualPause){ return; }
-    if(!force){ var r=v.getBoundingClientRect(); if(r.bottom<0 || r.top>window.innerHeight){ return; } }
+    if(document.hidden){ return; }
+    if(!force && (reduced || manualPause || !inView)){ return; }
     v.muted=true; v.defaultMuted=true; v.playsInline=true;
     var p=v.play(); if(p && p.catch){ p.catch(function(){}); }
-  }
-  var manualPause=false;
-  vids.forEach(function(v){
-    v.setAttribute("controls",""); v.muted=true; v.defaultMuted=true; v.playsInline=true;
-    v.addEventListener("pause",function(){ if(v.dataset.userPause==="1"){manualPause=true;} syncVideo(); });
-    v.addEventListener("play",function(){ manualPause=false; v.dataset.userPause=""; syncVideo(); });
-    v.addEventListener("timeupdate",syncVideo);
-    v.addEventListener("loadedmetadata",syncVideo);
-    if(reduced){ v.removeAttribute("autoplay"); v.pause(); return; }
-    v.addEventListener("loadeddata",function(){ play(v); });
-    v.addEventListener("canplay",function(){ play(v); });
-  });
-  if("IntersectionObserver" in window && !reduced){
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(e.isIntersecting){ play(e.target); } else { e.target.pause(); }
-      });
-    },{threshold:0.05});
-    vids.forEach(function(v){ io.observe(v); });
   }
   var toggle=document.getElementById("video-toggle"),prog=document.getElementById("video-progress"),out=document.getElementById("video-time");
   function fmt(t){ if(!isFinite(t))return "0:00"; t=Math.max(0,Math.floor(t)); return Math.floor(t/60)+":"+String(t%60).padStart(2,"0"); }
   function syncVideo(){ var v=vids[0]; if(!v||!toggle)return; var paused=v.paused; toggle.textContent=paused?"Reproducir":"Pausar"; toggle.setAttribute("aria-label",paused?"Reproducir el vídeo":"Pausar el vídeo"); if(v.duration){ prog.value=(v.currentTime/v.duration*100).toFixed(1); out.textContent=fmt(v.currentTime)+" / "+fmt(v.duration); } }
-  if(toggle&&prog){ toggle.addEventListener("click",function(){ var v=vids[0]; if(v.paused){ manualPause=false; v.dataset.userPause=""; play(v,true); } else { v.dataset.userPause="1"; manualPause=true; v.pause(); } syncVideo(); });
-    prog.addEventListener("input",function(){ var v=vids[0]; if(v.duration){ v.currentTime=prog.value/100*v.duration; syncVideo(); } }); }
-  document.addEventListener("visibilitychange",function(){
-    if(!document.hidden){ vids.forEach(play); }
+  vids.forEach(function(v){
+    v.removeAttribute("controls"); v.muted=true; v.defaultMuted=true; v.playsInline=true;
+    v.addEventListener("play",syncVideo); v.addEventListener("pause",syncVideo);
+    v.addEventListener("timeupdate",syncVideo); v.addEventListener("loadedmetadata",syncVideo);
+    v.addEventListener("click",function(){ if(v.paused){manualPause=false;play(v,true);}else{manualPause=true;v.pause();} });
   });
-  window.addEventListener("pageshow",function(){ vids.forEach(play); });
-})();
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ inView=e.isIntersecting; if(inView){ play(e.target); } else { e.target.pause(); } });
+    },{threshold:0.35});
+    vids.forEach(function(v){ io.observe(v); });
+  }
+  if(toggle&&prog){
+    toggle.addEventListener("click",function(){ var v=vids[0]; if(v.paused){ manualPause=false; play(v,true); } else { manualPause=true; v.pause(); } syncVideo(); });
+    prog.addEventListener("input",function(){ var v=vids[0]; if(v.duration){ v.currentTime=prog.value/100*v.duration; syncVideo(); } });
+  }
+  document.addEventListener("visibilitychange",function(){ if(!document.hidden){ vids.forEach(function(v){play(v);}); } });
 </script>
 
 <script>
@@ -1475,8 +1497,7 @@
   var vid=document.querySelector(".console-video video");
   if(full&&vid){
     full.addEventListener("click",function(){
-      var box=vid.closest(".console-video")||vid;
-      if(box.requestFullscreen){box.requestFullscreen().catch(function(){});}
+      if(vid.requestFullscreen){vid.requestFullscreen().catch(function(){ if(vid.webkitEnterFullscreen)vid.webkitEnterFullscreen(); });}
       else if(vid.webkitEnterFullscreen){vid.webkitEnterFullscreen();}
       vid.muted=true;
       var p=vid.play();if(p&&p.catch)p.catch(function(){});
@@ -1486,9 +1507,12 @@
   var cmp=document.getElementById("compare");
   var range=document.getElementById("compare-range");
   if(cmp&&range){
-    function setSplit(v){cmp.style.setProperty("--split",v+"%");}
+    function setSplit(v){ v=Math.max(2,Math.min(98,Number(v)||50)); range.value=v; cmp.style.setProperty("--split",v+"%"); }
     range.addEventListener("input",function(){setSplit(range.value);});
-    setSplit(range.value);
+    cmp.addEventListener("pointerdown",function(e){ cmp.setPointerCapture(e.pointerId); move(e); });
+    cmp.addEventListener("pointermove",function(e){ if(e.buttons) move(e); });
+    function move(e){ var r=cmp.getBoundingClientRect(); setSplit((e.clientX-r.left)/r.width*100); }
+    setSplit(50);
   }
   /* lista de espera en dos pasos, mismo formulario y mismo envío */
   var form=document.getElementById("waitlist-form");
