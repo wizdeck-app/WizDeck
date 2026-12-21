@@ -468,6 +468,21 @@
   .wiza-nota{margin:12px 0 0;color:var(--faint);font-size:.9rem}
   @media (max-width:560px){.wiza-chat{padding:16px;border-radius:20px}.wiza-msg{max-width:94%}.wiza-form button{padding:0 18px}}
   @media (prefers-reduced-motion:reduce){.wiza-mini img{transition:none}}
+  /* WIZA flotante estilo bot */
+  .wiza-fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:80;width:64px;height:64px;border-radius:50%;border:2px solid rgba(63,224,255,.75);padding:0;cursor:pointer;background:#05070f;box-shadow:0 14px 36px rgba(0,0,0,.6),0 0 24px rgba(124,58,237,.55);transition:transform .2s ease}
+  .wiza-fab:hover,.wiza-fab:focus-visible{transform:scale(1.06);outline:none}
+  .wiza-fab img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+  .wiza-fab .wiza-punto{position:absolute;right:2px;bottom:2px;width:15px;height:15px;border-radius:50%;background:#2ee66b;border:2px solid #05070f}
+  .wiza-panel{position:fixed;right:18px;bottom:calc(94px + env(safe-area-inset-bottom,0px));z-index:81;width:min(400px,calc(100vw - 28px));max-height:calc(100svh - 130px);overflow-y:auto;border-radius:26px;opacity:0;transform:translateY(16px) scale(.98);pointer-events:none;transition:opacity .22s ease,transform .22s ease}
+  .wiza-panel.abierto{opacity:1;transform:none;pointer-events:auto}
+  .wiza-panel .wiza-chat{margin-top:0}
+  .wiza-cerrar{position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(4,5,13,.85);color:#fff;font-size:1.05rem;cursor:pointer}
+  @media (max-width:760px){
+    .wiza-fab{right:14px;bottom:calc(86px + env(safe-area-inset-bottom,0px));width:58px;height:58px}
+    .wiza-panel{right:14px;bottom:calc(156px + env(safe-area-inset-bottom,0px));max-height:calc(100svh - 190px)}
+  }
+  @media (prefers-reduced-motion:reduce){.wiza-fab,.wiza-panel{transition:none}}
+
 
   .split{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:center}
   .split.rev{grid-template-columns:1.15fr 1fr}
@@ -1174,6 +1189,13 @@
     </section>
   </div>
 </main>
+<button type="button" class="wiza-fab" id="wiza-fab" aria-label="Hablar con Wiza" aria-expanded="false" aria-controls="wiza-panel">
+  <img src="assets/web/ayuda-calida.webp?v=20261221-1047" alt="" />
+  <span class="wiza-punto" aria-hidden="true"></span>
+</button>
+<div class="wiza-panel" id="wiza-panel" role="dialog" aria-label="Chat con Wiza" hidden>
+  <button type="button" class="wiza-cerrar" id="wiza-cerrar" aria-label="Cerrar chat con Wiza">✕</button>
+</div>
 <a class="mobile-cta oculto" id="mobile-cta" href="#lista-espera"><span>Únete a la lista de espera<small>Gratis · Beta privada por turnos</small></span></a>
 
 <footer>
@@ -1785,6 +1807,29 @@ function load(){if(v.dataset.src){v.src=v.dataset.src;delete v.dataset.src;v.loa
 if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){if(es[0].isIntersecting){load();o.disconnect();}},{rootMargin:'600px'}).observe(v);}else load();
 var hero=document.querySelector('.hero-console video');
 if(hero&&'IntersectionObserver' in window){new IntersectionObserver(function(es){if(es[0].isIntersecting){var p=hero.play();if(p&&p.catch)p.catch(function(){});}else hero.pause();},{threshold:0.05}).observe(hero);}
+})();
+</script>
+
+<script>
+/* WIZA flotante: el chat vive en el panel de la esquina */
+(function(){
+  var fab=document.getElementById("wiza-fab"),panel=document.getElementById("wiza-panel"),
+      chat=document.getElementById("wiza-chat"),cerrar=document.getElementById("wiza-cerrar");
+  if(!fab||!panel||!chat)return;
+  chat.classList.remove("reveal");
+  panel.appendChild(chat);
+  function abrir(){panel.hidden=false;requestAnimationFrame(function(){panel.classList.add("abierto");});
+    fab.setAttribute("aria-expanded","true");
+    var i=document.getElementById("wiza-input"); if(i&&window.innerWidth>760)i.focus();}
+  function cerrarPanel(){panel.classList.remove("abierto");fab.setAttribute("aria-expanded","false");
+    setTimeout(function(){if(!panel.classList.contains("abierto"))panel.hidden=true;},240);fab.focus();}
+  fab.addEventListener("click",function(){panel.classList.contains("abierto")?cerrarPanel():abrir();});
+  cerrar.addEventListener("click",cerrarPanel);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&panel.classList.contains("abierto"))cerrarPanel();});
+  document.querySelectorAll('a[href="#ayuda"]').forEach(function(a){
+    a.addEventListener("click",function(e){e.preventDefault();abrir();});});
+  panel.addEventListener("click",function(e){
+    var a=e.target.closest("a[href^='#']"); if(a)cerrarPanel();});
 })();
 </script>
 </body>
