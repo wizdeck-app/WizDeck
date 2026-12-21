@@ -1090,7 +1090,6 @@
               <option value="rc73ya">ROG Xbox Ally</option>
               <option value="rc72la">ROG Ally X (2024)</option>
               <option value="rc71l">ROG Ally (2023)</option>
-              <option value="otra">Otra Ally (escribe el modelo)</option>
             </optgroup>
             <option value="handheld-otra">Otra handheld con Windows 11 (escribe el modelo)</option>
             <option value="no-tengo">Aún no tengo ninguna</option>
@@ -1241,12 +1240,12 @@
     function syncDevice(){
       var v=consoleSelect.value;
       var handheld=v.indexOf("handheld-")===0;
-      var needsDetail=handheld||v==="otra";
+      var needsDetail=handheld;
       deviceField.hidden=!needsDetail;
       handheldNote.hidden=!handheld;
       deviceOptional.hidden=needsDetail;
       deviceInput.required=needsDetail;
-      deviceInput.placeholder=(v==="otra")?"Por ejemplo: ROG Ally RC71L":"Por ejemplo: Legion Go 2";
+      deviceInput.placeholder="Por ejemplo: Legion Go 2";
       if(!needsDetail){deviceInput.value="";markInvalid(deviceInput,deviceError,false);}
     }
     var consent=document.getElementById("waitlist-consent");
@@ -1267,7 +1266,7 @@
       event.preventDefault();
       var emailInvalid=!emailInput.value.trim()||!emailInput.checkValidity();
       var consoleInvalid=!consoleSelect.value;
-      var deviceInvalid=(consoleSelect.value==="handheld-otra"||consoleSelect.value==="otra")&&deviceInput.value.trim().length<2;
+      var deviceInvalid=consoleSelect.value==="handheld-otra"&&deviceInput.value.trim().length<2;
       var consentInvalid=!consent.checked;
       markInvalid(emailInput,emailError,emailInvalid);
       markInvalid(consoleSelect,consoleError,consoleInvalid);
