@@ -115,7 +115,7 @@
   </header>
 
   <h1>Ajustes para cada juego de tu Ally</h1>
-  <p class="sub">Busca en la biblioteca o escribe cualquier juego de las tiendas. Elige tu modelo, batería o enchufado, y copia el ajuste en un minuto. Gratis y sin cuenta.</p>
+  <p class="sub">Todos los juegos, ordenados por lanzamiento. Busca o baja para seguir viendo. Elige tu modelo, batería o enchufado, y copia el ajuste en un minuto. Gratis y sin cuenta.</p>
 
   <div class="search">
     <label class="sr" for="q">Busca un juego</label>
@@ -157,7 +157,9 @@
   <section aria-labelledby="biblioteca-titulo">
     <div class="library-head"><h2 id="biblioteca-titulo">Biblioteca de ajustes</h2><span id="biblioteca-cuenta"></span></div>
     <div class="grid-games" id="resultados" aria-live="polite"></div>
-    <div class="grid-games" id="destacados"></div>
+    <div class="grid-games" id="catalogo"></div>
+    <div id="centinela" aria-hidden="true"></div>
+    <button class="btn" id="cargar-mas" type="button" style="width:100%;margin-top:16px">Cargar más juegos</button>
   </section>
 
   <section class="ficha" id="ficha" aria-labelledby="ficha-titulo"></section>
@@ -279,8 +281,12 @@ function exigenciaDe(juego){
   if (/rtx 20|rtx 30[5-6]0|gtx 16|rx 6[6-9]00|16 gb/.test(req)) return 3;
   if (/gtx 10|rx 5|8 gb/.test(req)) return 2;
   const g = (juego.generos||[]).join(" ").toLowerCase();
-  if (/carreras|deportes|plataformas|indie/.test(g)) return 2;
-  return 3;
+  if (/carreras|deportes|plataformas|indie|racing|sports|platformer|puzzle|casual/.test(g)) return 2;
+  const anio = Number(String(juego.fecha||"").match(/(\d{4})/)?.[1] || 0);
+  if (anio && anio < 2013) return 1;
+  if (anio && anio < 2018) return 2;
+  if (/rol|aventura|rpg|adventure|action/.test(g)) return 3;
+  return 2;
 }
 
 function recomendacion(juego){
@@ -391,29 +397,55 @@ function tarjeta(j, indice, tipo){
     <span class="bar-label">Potencia recomendada</span></span>
   </button>`;
 }
-function pintarDestacados(){
-  const lista = ordenarPorLanzamiento(DESTACADOS.map(j=>aplicarPerfil({...j,caratula:cover(j.steam),portada:header(j.steam)}))
-    .filter(j=>!filtroNivel || exigenciaDe(j)===filtroNivel));
-  $("destacados").innerHTML = lista.map(j=>tarjeta(j,DESTACADOS.findIndex(d=>d.titulo===j.titulo),"dest")).join("");
-  $("biblioteca-cuenta").textContent = lista.length + (lista.length===1?" juego":" juegos") + " · busca cualquier otro arriba";
-  document.querySelectorAll("[data-dest]").forEach(b=>b.onclick=()=>{
-    const j={...DESTACADOS[Number(b.dataset.dest)]}; j.caratula=cover(j.steam); j.portada=header(j.steam); elegir(j);
+let catalogoItems=[], catalogoCursor="", catalogoHayMas=true, catalogoCargando=false, catalogoTotal=0;
+const catalogoVistos=new Set();
+const claveJuego=(t)=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+function pintarCatalogo(){
+  const lista=catalogoItems.filter(j=>!filtroNivel || exigenciaDe(j)===filtroNivel);
+  $("catalogo").innerHTML=lista.map(j=>tarjeta(j,catalogoItems.indexOf(j),"cat")).join("");
+  document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{
+    const j=catalogoItems[Number(b.dataset.cat)];
+    const steam=(j.tiendas||[]).find(t=>t.tienda==="Steam");
+    elegir({...j,steam:steam?steam.id:(j.tienda==="Steam"?j.id:"")});
   });
+  const totalTxt=catalogoTotal?catalogoTotal.toLocaleString("es-ES")+" juegos · por lanzamiento":"Por lanzamiento";
+  $("biblioteca-cuenta").textContent=totalTxt;
+  $("cargar-mas").style.display=catalogoHayMas?"":"none";
+  $("cargar-mas").textContent=catalogoCargando?"Cargando…":"Cargar más juegos";
+}
+async function cargarCatalogo(){
+  if(catalogoCargando||!catalogoHayMas) return;
+  catalogoCargando=true; pintarCatalogo();
+  try{
+    const d=await (await fetch(`${API}/catalogo${catalogoCursor?("?cursor="+encodeURIComponent(catalogoCursor)):""}`)).json();
+    catalogoTotal=d.total||catalogoTotal;
+    for(const r of (d.resultados||[])){
+      const k=claveJuego(r.titulo);
+      if(!k||catalogoVistos.has(k)) continue;
+      catalogoVistos.add(k);
+      catalogoItems.push(aplicarPerfil({...r}));
+    }
+    catalogoItems=ordenarPorLanzamiento(catalogoItems);
+    catalogoCursor=d.cursor||""; catalogoHayMas=!!d.hayMas;
+  }catch(e){ catalogoHayMas=false; }
+  catalogoCargando=false; pintarCatalogo();
 }
 document.querySelectorAll("[data-filtro]").forEach(b=>b.onclick=()=>{
   filtroNivel=Number(b.dataset.filtro);
   document.querySelectorAll("[data-filtro]").forEach(x=>x.classList.toggle("on",x===b));
-  pintarDestacados();
+  pintarCatalogo();
 });
-function refrescarBiblioteca(){ pintarDestacados(); }
-pintarDestacados();
+$("cargar-mas").onclick=()=>cargarCatalogo();
+new IntersectionObserver((es)=>{ if(es.some(e=>e.isIntersecting)) cargarCatalogo(); },{rootMargin:"900px"}).observe($("centinela"));
+function refrescarBiblioteca(){ pintarCatalogo(); }
+cargarCatalogo();
 
 // Buscador: catálogos en vivo, cada juego una sola vez
 let temporizador=null, ultimaConsulta="";
 $("q").addEventListener("input",()=>{
   clearTimeout(temporizador);
   const q=$("q").value.trim();
-  if (q.length<2){ $("resultados").innerHTML=""; $("destacados").style.display=""; pintarDestacados(); $("hint").textContent="Cada juego aparece una sola vez, con su carátula real. Si no sale, escribe su nombre y crea la ficha igual."; return; }
+  if (q.length<2){ $("resultados").innerHTML=""; $("catalogo").style.display=""; $("cargar-mas").style.display=catalogoHayMas?"":"none"; pintarCatalogo(); $("hint").textContent="Cada juego aparece una sola vez, con su carátula real. Si no sale, escribe su nombre y crea la ficha igual."; return; }
   $("hint").textContent="Buscando en los catálogos…";
   temporizador=setTimeout(async()=>{
     ultimaConsulta=q;
@@ -428,7 +460,7 @@ $("q").addEventListener("input",()=>{
       if (ultimaConsulta!==q) return;
       res=ordenarPorLanzamiento(res);
       $("hint").textContent=res.length?`${res.length} juego${res.length===1?"":"s"}, sin repetir. Toca uno para ver su ajuste.`:"No ha salido en los catálogos. Crea la ficha con ese nombre:";
-      $("destacados").style.display="none";
+      $("catalogo").style.display="none"; $("cargar-mas").style.display="none";
       $("biblioteca-cuenta").textContent=res.length+" resultado"+(res.length===1?"":"s")+" · sin repetir";
       $("resultados").innerHTML=res.map((r,i)=>tarjeta(r,i,"res")).join("") + `
         <button class="result manual" type="button" data-manual="1"><span><b>Crear ficha de «${esc(q)}»</b><span>Aunque no salga en el buscador</span></span></button>`;
