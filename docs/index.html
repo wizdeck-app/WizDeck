@@ -733,6 +733,26 @@
     .hero-console::before{animation:none}
     .hero-console::after{display:none}
   }
+
+/* Layout/spacing: escala cerrada 4/8 (referencias 2026-12-23).
+   Solo ritmo y huecos; identidad Vision y contenido intactos. */
+:root{--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-6:24px;--sp-8:32px;--sp-12:48px;--sp-16:64px;--sp-24:96px;--sp-32:128px;--sp-36:144px}
+.feature-grid,.cards6{gap:var(--sp-4)}
+.wall{padding:var(--sp-6)}
+.choice-grid{gap:var(--sp-3)}
+.chapter{padding-top:112px}
+.chapter .sub{margin-top:var(--sp-6)}
+.waitlist{margin-top:var(--sp-36);padding:var(--sp-16)}
+.faq{padding-top:var(--sp-32)}
+footer{margin-top:var(--sp-24)}
+.player button{min-height:48px}
+@media (max-width:980px){
+  .chapter{padding-top:80px}
+  .waitlist{margin-top:var(--sp-24);padding:var(--sp-8) var(--sp-6);gap:var(--sp-8)}
+}
+@media (max-width:640px){
+  .waitlist{margin-top:80px;padding:var(--sp-8) var(--sp-4)}
+}
 </style>
 
 <script type="application/ld+json">
