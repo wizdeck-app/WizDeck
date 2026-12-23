@@ -753,6 +753,29 @@ footer{margin-top:var(--sp-24)}
 @media (max-width:640px){
   .waitlist{margin-top:80px;padding:var(--sp-8) var(--sp-4)}
 }
+/* Notas del parche · diseño propio Vision */
+.patchnotes{padding-top:var(--sp-32)}
+.patchnotes .count{color:#9db4e8;font-weight:600;font-size:1rem;margin-left:16px;white-space:nowrap}
+.patchnotes .patch-intro{color:#c7d6ff;line-height:1.65;max-width:760px}
+.patch{border:1px solid rgba(96,150,255,.35);border-radius:24px;margin-top:24px;background:linear-gradient(160deg,rgba(20,40,110,.55),rgba(60,20,110,.45));overflow:hidden}
+.patch summary{cursor:pointer;list-style:none;padding:28px 32px;min-height:48px}
+.patch summary::-webkit-details-marker{display:none}
+.patch summary:focus-visible{outline:3px solid #6fc3ff;outline-offset:-3px}
+.patch-head{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.patch-ver{font-size:1.5rem;font-weight:800;color:#fff}
+.patch-latest{border:1px solid #4da3ff;color:#9fd0ff;border-radius:999px;padding:4px 14px;font-size:.8rem;letter-spacing:.08em;font-weight:800}
+.patch-date{color:#9db4e8}
+.patch-arrow{margin-left:auto;color:#9fd0ff;font-size:1.25rem;transition:transform .25s}
+.patch[open ] .patch-arrow{transform:rotate(180deg)}
+.patch-body{padding:0 32px 32px}
+.patch-body p{line-height:1.65;color:#d7e2ff}
+.patch-body h3{color:#6fc3ff;letter-spacing:.12em;font-size:.95rem;margin:28px 0 12px}
+.patch-body h3.fix{color:#7fe3a8}
+.patch-body ul{padding:0;margin:0}
+.patch-body li{line-height:1.65;color:#d7e2ff;margin:8px 0;list-style:none}
+.patch-body li::before{content:"/ ";color:#6fc3ff;font-weight:800}
+@media(max-width:640px){.patch summary{padding:24px 16px}.patch-body{padding:0 16px 24px}.patchnotes .count{display:block;margin:8px 0 0}}
+@media(prefers-reduced-motion:reduce){.patch-arrow{transition:none}}
 </style>
 
 <script type="application/ld+json">
@@ -784,6 +807,7 @@ footer{margin-top:var(--sp-24)}
       <a href="#wizmusic">WizMusic</a>
       <a href="#ayuda">WIZA</a>
       <a href="novedades/">Novedades</a>
+      <a href="#notas-parche">Notas del parche</a>
       <a href="#preguntas">Preguntas</a>
     </nav>
     <div class="social">
@@ -1183,6 +1207,71 @@ footer{margin-top:var(--sp-24)}
         <p class="privacy">Es gratis. Tu correo no se publica ni se comparte con nadie, y puedes darte de baja desde cualquier mensaje que te mandemos. <a href="privacidad.html">Cómo tratamos tus datos</a>.</p>
         <p class="form-status" id="waitlist-status" aria-live="polite" hidden></p>
       </form>
+    </section>
+
+
+    <section class="patchnotes reveal" id="notas-parche" aria-labelledby="notas-parche-title">
+      <span class="tag">Actualizaciones</span>
+      <h2 id="notas-parche-title">Notas del parche<span class="count">3 lanzamientos Beta</span></h2>
+      <p class="patch-intro">WizDeck sigue en Beta privada, con acceso por turnos desde la lista de espera. Aquí contamos qué trae cada versión de la Beta, sin vender como terminado lo que aún se está probando en consola real.</p>
+
+      <details class="patch" open>
+        <summary><span class="patch-head"><span class="patch-ver">v0.7.69</span><span class="patch-latest">EL ÚLTIMO</span><span class="patch-date">20 de diciembre de 2026</span><span class="patch-arrow" aria-hidden="true">⌄</span></span></summary>
+        <div class="patch-body">
+          <p>La Beta que recibe la lista de espera. Junta el trabajo reciente en una sola versión: WizHUD renovado, audio completo y una navegación más clara con el mando. La energía fina y las luces se siguen validando en hardware real. Cambios desde la v0.7.68.</p>
+          <h3>✦ NUEVO</h3>
+          <ul>
+            <li><strong>WizHUD renovado:</strong> panel en partida más claro, con LB/RB para moverte por sus apartados sin salir del juego.</li>
+            <li><strong>Audio completo:</strong> salida, volumen y mezcla por aplicación desde dentro de WizDeck.</li>
+            <li><strong>Descargas claras:</strong> progreso, reintento y errores en español cuando algo no baja a la primera.</li>
+            <li><strong>Límite de carga:</strong> elige hasta dónde carga la batería, con confirmación y vuelta atrás.</li>
+          </ul>
+          <h3>✦ MEJORAS</h3>
+          <ul>
+            <li><strong>Inicio:</strong> la barra inferior ya no tapa las carátulas.</li>
+            <li><strong>Secciones con LB/RB:</strong> un toque, una sección, con el foco siempre visible.</li>
+            <li><strong>Biblioteca:</strong> seis columnas de carátulas sin cortes.</li>
+            <li><strong>Ficha del juego:</strong> sin etiquetas repetidas y con lo importante primero.</li>
+          </ul>
+          <h3 class="fix">⬡ CORRECCIÓN DE ERRORES</h3>
+          <ul>
+            <li><strong>Vuelta a consola:</strong> al regresar del escritorio se restaura la pantalla completa, el foco y las barras.</li>
+            <li><strong>Textos:</strong> «Descargar» y «Actualizar» en español en toda la interfaz.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="patch">
+        <summary><span class="patch-head"><span class="patch-ver">v0.7.68</span><span class="patch-date">19 de diciembre de 2026</span><span class="patch-arrow" aria-hidden="true">⌄</span></span></summary>
+        <div class="patch-body">
+          <p>Corrección centrada en el ayudante de energía: en algunas consolas arrancaba antes de estar listo y WizDeck lo retiraba sin explicar por qué. Cambios desde la v0.7.67.</p>
+          <h3>✦ ALIMENTACIÓN Y VENTILADORES</h3>
+          <ul>
+            <li><strong>Arranque con reintentos:</strong> el ayudante espera a estar listo de verdad antes de darse por bueno.</li>
+            <li><strong>Error claro:</strong> si algo falla, WizDeck dice en qué paso y no borra la pista del problema.</li>
+          </ul>
+          <h3 class="fix">⬡ CORRECCIÓN DE ERRORES</h3>
+          <ul>
+            <li><strong>Comprobación al instalar:</strong> tras instalar, WizDeck vuelve a comprobar el ayudante sin pedirte nada más.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="patch">
+        <summary><span class="patch-head"><span class="patch-ver">v0.7.62</span><span class="patch-date">19 de diciembre de 2026</span><span class="patch-arrow" aria-hidden="true">⌄</span></span></summary>
+        <div class="patch-body">
+          <p>Arranque directo en WizDeck y vuelta al juego más fiable tras abrir el panel en partida. Cambios desde la v0.7.61.</p>
+          <h3>✦ NUEVO</h3>
+          <ul>
+            <li><strong>App de inicio:</strong> WizDeck puede ser la pantalla que te recibe al encender en modo consola.</li>
+          </ul>
+          <h3 class="fix">⬡ CORRECCIÓN DE ERRORES</h3>
+          <ul>
+            <li><strong>Volver al juego:</strong> al cerrar el panel, el juego recupera el mando y la pantalla sin quedarse detrás.</li>
+            <li><strong>Luces:</strong> mejor detección de los anillos de los sticks, en validación en consola real.</li>
+          </ul>
+        </div>
+      </details>
     </section>
 
     <section class="faq" id="preguntas">
