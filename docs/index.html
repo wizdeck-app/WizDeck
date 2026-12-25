@@ -30,15 +30,9 @@
 <title>WizDeck — Tu ROG Ally como una consola | Lista de espera</title>
 <style>
   :root{
-    /* tokens semánticos por tema: cambiar un tema es cambiar estos valores */
-    --fondo:#04050d; --superficie:#0b0f26; --superficie-elevada:#121a3f;
-    --texto:#f4f6ff; --texto-secundario:#aebadd; --texto-tenue:#8b98c4;
-    --acento:#3fe0ff; --acento-azul:#2f7bff; --acento-violeta:#9d6bff;
-    --foco:#3fe0ff; --borde:rgba(122,162,255,.2); --peligro:#ffb4c8;
-    /* alias de los nombres anteriores, para no tocar el resto de la hoja */
-    --bg:var(--fondo); --panel:var(--superficie); --line:var(--borde);
-    --text:var(--texto); --muted:var(--texto-secundario); --faint:var(--texto-tenue);
-    --blue:var(--acento-azul); --cyan:var(--acento); --violet:var(--acento-violeta);
+    --bg:#04050d; --panel:#0b0f26; --line:rgba(122,162,255,.2);
+    --text:#f4f6ff; --muted:#aebadd; --faint:#8b98c4;
+    --blue:#2f7bff; --cyan:#3fe0ff; --violet:#9d6bff;
     --grad:linear-gradient(100deg,var(--violet),var(--blue) 48%,var(--cyan));
   }
   *{box-sizing:border-box}
@@ -51,8 +45,8 @@
     background:radial-gradient(1000px 560px at 15% -5%,rgba(47,123,255,.25),transparent 62%),
                radial-gradient(900px 560px at 90% 8%,rgba(157,107,255,.2),transparent 62%),
                linear-gradient(180deg,#070a1e,var(--bg) 40%,#03040a)}
-  a{color:var(--acento)}
-  :focus-visible{outline:3px solid var(--foco);outline-offset:3px;border-radius:10px}
+  a{color:var(--cyan)}
+  :focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:10px}
   img{display:block;max-width:100%}
   .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
 
@@ -101,10 +95,10 @@
     border:1px solid rgba(196,165,255,.72);background:rgba(124,58,237,.22);
     font-size:.82rem;font-weight:900;letter-spacing:.09em;color:#f1eaff;text-transform:uppercase;
     box-shadow:0 0 24px rgba(124,58,237,.28)}
-  .hero h1{margin:24px 0 0;font-size:clamp(4.7rem,6.7vw,7rem);line-height:.92;letter-spacing:-.055em;font-weight:950;text-wrap:balance}
+  .hero h1{margin:24px 0 0;font-size:clamp(4.7rem,6.7vw,7rem);line-height:.92;letter-spacing:-.055em;font-weight:950}
   .hero h1 .deck{background:linear-gradient(100deg,#a855f7,#6366f1 48%,#22d3ee);
     -webkit-background-clip:text;background-clip:text;color:transparent}
-  .tagline{margin:14px 0 0;font-size:clamp(2rem,3vw,2.9rem);line-height:1.05;letter-spacing:-.035em;font-weight:900;text-wrap:balance}
+  .tagline{margin:14px 0 0;font-size:clamp(2rem,3vw,2.9rem);line-height:1.05;letter-spacing:-.035em;font-weight:900}
   .hero .lead{margin:16px 0 0;max-width:34rem;font-size:clamp(1.12rem,1.7vw,1.35rem);color:#d6dcf7}
   .compat{display:flex;flex-wrap:wrap;margin-top:24px;color:#eef2ff;font-weight:750}
   .compat span{display:inline-flex;align-items:center;gap:9px;padding:2px 18px;border-left:1px solid rgba(174,186,221,.32)}
@@ -203,7 +197,7 @@
   /* capítulos */
   .chapter{padding:150px 0 0}
   .chapter .label{font-size:.95rem;font-weight:850;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
-  .chapter h2{margin:16px 0 0;font-size:clamp(2.5rem,6.4vw,5rem);line-height:1.02;letter-spacing:-.03em;font-weight:900;max-width:16ch;text-wrap:balance}
+  .chapter h2{margin:16px 0 0;font-size:clamp(2.5rem,6.4vw,5rem);line-height:1.02;letter-spacing:-.03em;font-weight:900;max-width:16ch}
   .chapter h2.gallery-title{font-size:clamp(2.4rem,5.6vw,4.4rem);max-width:18ch}
   .chapter .sub{margin-top:22px;max-width:42rem;font-size:clamp(1.05rem,2vw,1.3rem);color:var(--muted)}
   .media{margin-top:48px;border-radius:28px;overflow:hidden;border:1px solid rgba(140,175,255,.32);
@@ -261,7 +255,7 @@
   .wait-form select,.wait-form textarea,.wait-form input[type="email"]{width:100%;min-height:54px;padding:13px 15px;border-radius:14px;
     border:1px solid rgba(140,175,255,.42);background:#0a0f2c;color:var(--text);font:inherit}
   .wait-form textarea{min-height:104px;resize:vertical}
-  .wait-form select:focus,.wait-form textarea:focus,.wait-form input[type="email"]:focus{outline:3px solid var(--foco);outline-offset:2px}
+  .wait-form select:focus,.wait-form textarea:focus,.wait-form input[type="email"]:focus{outline:3px solid var(--cyan);outline-offset:2px}
   .choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .choice{display:flex;align-items:center;gap:11px;min-height:54px;padding:13px 15px;border-radius:14px;
     border:1px solid rgba(140,175,255,.34);background:rgba(122,162,255,.07);cursor:pointer;font-weight:750}
@@ -271,7 +265,7 @@
   .consent{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:16px;cursor:pointer;
     border:1px solid rgba(157,107,255,.42);background:rgba(124,58,237,.12);color:#eef2ff}
   .consent input{margin-top:2px}
-  .field-error{margin:8px 0 0;color:var(--peligro);font-weight:750;font-size:.94rem}
+  .field-error{margin:8px 0 0;color:#ffb4c8;font-weight:750;font-size:.94rem}
   .form-alert{margin:0 0 20px;padding:15px 17px;border-radius:15px;color:#ffe1ea;font-weight:750;
     border:1px solid rgba(255,120,160,.65);background:rgba(120,20,55,.32)}
   .privacy{margin:18px 0 0;color:var(--muted);font-size:.94rem}
@@ -377,7 +371,7 @@
     .mobile-cta small{display:block;font-size:.76rem;font-weight:750;opacity:.88;text-align:center}
     .mobile-cta.oculto{transform:translateY(90px);opacity:0;pointer-events:none}
     body{padding-bottom:92px}
-    .hero h1{font-size:clamp(3.2rem,16vw,5.4rem)}
+    .hero h1{font-size:clamp(3.9rem,16vw,5.4rem)}
     .tagline{font-size:clamp(1.75rem,8vw,2.3rem)}
     .chapter{padding-top:76px}
     .faq{padding-top:84px}
@@ -466,19 +460,17 @@
   .wiza-msg.tu a{color:#fff}
   .wiza-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
   .wiza-chip{border:1px solid var(--line);background:rgba(11,15,38,.85);color:#dbe4ff;border-radius:999px;padding:9px 15px;font:inherit;font-size:.94rem;font-weight:700;cursor:pointer;min-height:44px}
-  .wiza-chip:hover,.wiza-chip:focus-visible{border-color:var(--acento);color:#fff}
-  .wiza-chip:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+  .wiza-chip:hover,.wiza-chip:focus-visible{border-color:var(--cyan);color:#fff;outline:none}
   .wiza-form{display:flex;gap:10px;margin-top:14px}
   .wiza-form input{flex:1;min-width:0;background:rgba(4,5,13,.85);border:1px solid var(--line);border-radius:999px;color:var(--text);padding:13px 18px;font:inherit;font-size:1rem;min-height:50px}
-  .wiza-form input:focus{border-color:var(--acento);outline:3px solid var(--foco);outline-offset:2px}
+  .wiza-form input:focus{border-color:var(--cyan);outline:none}
   .wiza-form button{border:0;border-radius:999px;background:var(--grad);color:#fff;font:inherit;font-weight:900;padding:0 24px;cursor:pointer;min-height:50px}
   .wiza-nota{margin:12px 0 0;color:var(--faint);font-size:.9rem}
   @media (max-width:560px){.wiza-chat{padding:16px;border-radius:20px}.wiza-msg{max-width:94%}.wiza-form button{padding:0 18px}}
   @media (prefers-reduced-motion:reduce){.wiza-mini img{transition:none}}
   /* WIZA flotante estilo bot */
   .wiza-fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:80;width:64px;height:64px;border-radius:50%;border:2px solid rgba(63,224,255,.75);padding:0;cursor:pointer;background:#05070f;box-shadow:0 14px 36px rgba(0,0,0,.6),0 0 24px rgba(124,58,237,.55);transition:transform .2s ease}
-  .wiza-fab:hover,.wiza-fab:focus-visible{transform:scale(1.06)}
-  .wiza-fab:focus-visible{outline:3px solid var(--foco);outline-offset:3px}
+  .wiza-fab:hover,.wiza-fab:focus-visible{transform:scale(1.06);outline:none}
   .wiza-fab img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
   .wiza-fab .wiza-punto{position:absolute;right:2px;bottom:2px;width:15px;height:15px;border-radius:50%;background:#2ee66b;border:2px solid #05070f}
   /* Panel compacto y opaco: nunca deja ver la página a través */
@@ -638,7 +630,7 @@
     background:linear-gradient(120deg,#7c3aed,#2563eb);border:2px solid rgba(255,255,255,.7);
     box-shadow:0 10px 30px rgba(0,0,0,.55)}
   .compare{touch-action:pan-y}.compare input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4;margin:0;-webkit-appearance:none;appearance:none;background:transparent}
-  .compare input[type=range]:focus-visible{opacity:1;outline:3px solid var(--foco);outline-offset:-3px}
+  .compare input[type=range]:focus-visible{opacity:1;outline:3px solid var(--cyan);outline-offset:-3px}
 /* comparador: escritorio Windows 11 dibujado con CSS/SVG propio, sin assets de Microsoft */
   .compare{container-type:inline-size}
   .desktop-mock{position:absolute;inset:0;overflow:hidden;font-family:"Segoe UI",system-ui,sans-serif;
@@ -768,7 +760,7 @@ footer{margin-top:var(--sp-24)}
 .patch{border:1px solid rgba(96,150,255,.35);border-radius:24px;margin-top:24px;background:linear-gradient(160deg,rgba(20,40,110,.55),rgba(60,20,110,.45));overflow:hidden}
 .patch summary{cursor:pointer;list-style:none;padding:28px 32px;min-height:48px}
 .patch summary::-webkit-details-marker{display:none}
-.patch summary:focus-visible{outline:3px solid var(--foco);outline-offset:-3px}
+.patch summary:focus-visible{outline:3px solid #6fc3ff;outline-offset:-3px}
 .patch-head{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .patch-ver{font-size:1.5rem;font-weight:800;color:#fff}
 .patch-latest{border:1px solid #4da3ff;color:#9fd0ff;border-radius:999px;padding:4px 14px;font-size:.8rem;letter-spacing:.08em;font-weight:800}
@@ -784,20 +776,6 @@ footer{margin-top:var(--sp-24)}
 .patch-body li::before{content:"/ ";color:#6fc3ff;font-weight:800}
 @media(max-width:640px){.patch summary{padding:24px 16px}.patch-body{padding:0 16px 24px}.patchnotes .count{display:block;margin:8px 0 0}}
 @media(prefers-reduced-motion:reduce){.patch-arrow{transition:none}}
-  /* tanda 1 (2026-12-25): accesibilidad sin cambiar la identidad Vision */
-  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
-    clip:rect(0 0 0 0);white-space:nowrap;border:0}
-  .compare:focus-within .handle{width:4px;box-shadow:0 0 0 3px rgba(63,224,255,.35),0 0 22px rgba(63,224,255,.9)}
-  .compare:focus-within .handle::after{border-color:var(--foco);box-shadow:0 0 0 4px rgba(63,224,255,.35),0 10px 30px rgba(0,0,0,.55)}
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    .compare .handle,.compare .layer,.btn,.wiza-fab,.wiza-chip{transition:none}
-    .btn:hover,.wiza-fab:hover{transform:none}
-  }
-  @media (forced-colors:active){
-    :focus-visible,.compare input[type=range]:focus-visible{outline:3px solid Highlight}
-    .compare .handle{background:Highlight}
-  }
 </style>
 
 <script type="application/ld+json">
@@ -1142,8 +1120,7 @@ footer{margin-top:var(--sp-24)}
         <span class="tagc left">Escritorio</span>
         <span class="tagc right">WizDeck</span>
         <div class="handle" aria-hidden="true"></div>
-        <input type="range" id="compare-range" min="0" max="100" step="1" value="50" aria-label="Comparar escritorio y WizDeck" aria-describedby="compare-help" />
-        <span class="sr-only" id="compare-help">Usa las flechas izquierda y derecha para mover la comparación. Inicio y Fin van a los extremos.</span>
+        <input type="range" id="compare-range" min="0" max="100" value="50" aria-label="Comparar escritorio y WizDeck" />
       </div>
       <div class="compare-cards">
         <figure class="compare-card">
@@ -1796,18 +1773,8 @@ footer{margin-top:var(--sp-24)}
   var cmp=document.getElementById("compare");
   var range=document.getElementById("compare-range");
   if(cmp&&range){
-    function setSplit(v){ v=Math.max(2,Math.min(98,Math.round(Number(v)||50))); range.value=v; cmp.style.setProperty("--split",v+"%");
-      range.setAttribute("aria-valuetext",v+" % WizDeck, "+(100-v)+" % escritorio"); }
+    function setSplit(v){ v=Math.max(2,Math.min(98,Number(v)||50)); range.value=v; cmp.style.setProperty("--split",v+"%"); }
     range.addEventListener("input",function(){setSplit(range.value);});
-    range.addEventListener("keydown",function(e){
-      var v=Number(range.value)||50, paso=e.shiftKey?10:2;
-      if(e.key==="Home"){e.preventDefault();setSplit(2);}
-      else if(e.key==="End"){e.preventDefault();setSplit(98);}
-      else if(e.key==="PageDown"){e.preventDefault();setSplit(v-10);}
-      else if(e.key==="PageUp"){e.preventDefault();setSplit(v+10);}
-      else if(e.key==="ArrowLeft"||e.key==="ArrowDown"){e.preventDefault();setSplit(v-paso);}
-      else if(e.key==="ArrowRight"||e.key==="ArrowUp"){e.preventDefault();setSplit(v+paso);}
-    });
     cmp.addEventListener("pointerdown",function(e){ cmp.setPointerCapture(e.pointerId); move(e); });
     cmp.addEventListener("pointermove",function(e){ if(e.buttons) move(e); });
     function move(e){ var r=cmp.getBoundingClientRect(); setSplit((e.clientX-r.left)/r.width*100); }
